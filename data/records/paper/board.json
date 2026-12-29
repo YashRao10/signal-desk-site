@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-28",
- "marked_at": "2026-12-28T22:36:17+00:00",
+ "as_of": "2026-12-29",
+ "marked_at": "2026-12-29T22:31:13+00:00",
  "note": "Paper trades only. Percent returns, no dollars. Not financial advice.",
  "ranking": [
   "momentum",
@@ -15,8 +15,8 @@
   "desk": {
    "label": "Desk (passed review)",
    "weeks": 2,
-   "pct_return": -1.03,
-   "vs_voo": -2.23,
+   "pct_return": -1.4,
+   "vs_voo": -2.24,
    "beat_voo": "4/6",
    "best": "NVO",
    "worst": "MU",
@@ -25,66 +25,66 @@
      "symbol": "LLY",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -3.33,
-     "vs_voo": -4.73
+     "pct": -2.99,
+     "vs_voo": -4.04
     },
     {
      "symbol": "AMGN",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.01,
-     "vs_voo": 0.01
+     "pct": 1.39,
+     "vs_voo": 0.74
     },
     {
      "symbol": "MU",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": -6.73,
-     "vs_voo": -7.73
+     "pct": -10.96,
+     "vs_voo": -11.6
     },
     {
      "symbol": "ADBE",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 2.26,
-     "vs_voo": 1.26
+     "pct": 1.23,
+     "vs_voo": 0.59
     },
     {
      "symbol": "NVO",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 6.32,
-     "vs_voo": 5.32
+     "pct": 5.66,
+     "vs_voo": 5.02
     },
     {
      "symbol": "MA",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 3.45,
-     "vs_voo": 2.46
+     "pct": 3.69,
+     "vs_voo": 3.05
     }
    ],
    "sleeves": [
     {
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -3.3281,
-     "vs_voo": -4.733
+     "pct": -2.9949,
+     "vs_voo": -4.0445
     },
     {
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.262,
-     "vs_voo": 0.2657
+     "pct": 0.2021,
+     "vs_voo": -0.4403
     }
    ]
   },
   "research_all": {
    "label": "Research, all picks",
    "weeks": 2,
-   "pct_return": 0.41,
-   "vs_voo": -0.79,
-   "beat_voo": "6/10",
+   "pct_return": 0.04,
+   "vs_voo": -0.8,
+   "beat_voo": "7/10",
    "best": "NVO",
    "worst": "MU",
    "positions": [
@@ -92,93 +92,93 @@
      "symbol": "XOM",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 0.76,
-     "vs_voo": -0.65
+     "pct": 1.65,
+     "vs_voo": 0.6
     },
     {
      "symbol": "LLY",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -3.33,
-     "vs_voo": -4.73
+     "pct": -2.99,
+     "vs_voo": -4.04
     },
     {
      "symbol": "V",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 4.05,
-     "vs_voo": 2.65
+     "pct": 4.03,
+     "vs_voo": 2.98
     },
     {
      "symbol": "JNJ",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -5.93,
-     "vs_voo": -7.34
+     "pct": -5.71,
+     "vs_voo": -6.76
     },
     {
      "symbol": "MA",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 2.22,
-     "vs_voo": 0.81
+     "pct": 2.45,
+     "vs_voo": 1.4
     },
     {
      "symbol": "AMGN",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.01,
-     "vs_voo": 0.01
+     "pct": 1.39,
+     "vs_voo": 0.74
     },
     {
      "symbol": "MU",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": -6.73,
-     "vs_voo": -7.73
+     "pct": -10.96,
+     "vs_voo": -11.6
     },
     {
      "symbol": "ADBE",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 2.26,
-     "vs_voo": 1.26
+     "pct": 1.23,
+     "vs_voo": 0.59
     },
     {
      "symbol": "NVO",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 6.32,
-     "vs_voo": 5.32
+     "pct": 5.66,
+     "vs_voo": 5.02
     },
     {
      "symbol": "MA",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 3.45,
-     "vs_voo": 2.46
+     "pct": 3.69,
+     "vs_voo": 3.05
     }
    ],
    "sleeves": [
     {
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -0.4476,
-     "vs_voo": -1.8525
+     "pct": -0.1139,
+     "vs_voo": -1.1634
     },
     {
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.262,
-     "vs_voo": 0.2657
+     "pct": 0.2021,
+     "vs_voo": -0.4403
     }
    ]
   },
   "survey": {
    "label": "Survey-first picks",
    "weeks": 1,
-   "pct_return": -1.51,
-   "vs_voo": -2.91,
+   "pct_return": -1.5,
+   "vs_voo": -2.55,
    "beat_voo": "0/3",
    "best": "AMGN",
    "worst": "RY",
@@ -187,38 +187,38 @@
      "symbol": "AMGN",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 0.17,
-     "vs_voo": -1.24
+     "pct": 0.54,
+     "vs_voo": -0.51
     },
     {
      "symbol": "NVO",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -1.27,
-     "vs_voo": -2.67
+     "pct": -1.87,
+     "vs_voo": -2.92
     },
     {
      "symbol": "RY",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -3.42,
-     "vs_voo": -4.83
+     "pct": -3.17,
+     "vs_voo": -4.22
     }
    ],
    "sleeves": [
     {
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -1.5074,
-     "vs_voo": -2.9123
+     "pct": -1.5006,
+     "vs_voo": -2.5502
     }
    ]
   },
   "momentum": {
    "label": "Momentum baseline",
    "weeks": 2,
-   "pct_return": 1.66,
-   "vs_voo": 0.46,
+   "pct_return": 1.79,
+   "vs_voo": 0.94,
    "beat_voo": "8/10",
    "best": "V",
    "worst": "KO",
@@ -227,93 +227,93 @@
      "symbol": "PG",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 1.44,
-     "vs_voo": 0.03
+     "pct": 1.42,
+     "vs_voo": 0.37
     },
     {
      "symbol": "MA",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 2.22,
-     "vs_voo": 0.81
+     "pct": 2.45,
+     "vs_voo": 1.4
     },
     {
      "symbol": "AMGN",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 0.17,
-     "vs_voo": -1.24
+     "pct": 0.54,
+     "vs_voo": -0.51
     },
     {
      "symbol": "KO",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -2.63,
-     "vs_voo": -4.03
+     "pct": -2.76,
+     "vs_voo": -3.81
     },
     {
      "symbol": "V",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 4.05,
-     "vs_voo": 2.65
+     "pct": 4.03,
+     "vs_voo": 2.98
     },
     {
      "symbol": "V",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 3.3,
-     "vs_voo": 2.3
+     "pct": 3.27,
+     "vs_voo": 2.63
     },
     {
      "symbol": "PG",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.32,
-     "vs_voo": 0.32
+     "pct": 1.31,
+     "vs_voo": 0.66
     },
     {
      "symbol": "VZ",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 2.29,
-     "vs_voo": 1.3
+     "pct": 2.53,
+     "vs_voo": 1.89
     },
     {
      "symbol": "MA",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 3.45,
-     "vs_voo": 2.46
+     "pct": 3.69,
+     "vs_voo": 3.05
     },
     {
      "symbol": "AMGN",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.01,
-     "vs_voo": 0.01
+     "pct": 1.39,
+     "vs_voo": 0.74
     }
    ],
    "sleeves": [
     {
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 1.049,
-     "vs_voo": -0.3559
+     "pct": 1.1361,
+     "vs_voo": 0.0865
     },
     {
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 2.2741,
-     "vs_voo": 1.2778
+     "pct": 2.4369,
+     "vs_voo": 1.7946
     }
    ]
   },
   "lifestyle": {
    "label": "Lifestyle picks",
    "weeks": 1,
-   "pct_return": -2.16,
-   "vs_voo": -3.09,
+   "pct_return": -2.85,
+   "vs_voo": -3.42,
    "beat_voo": "0/3",
    "best": "AES",
    "worst": "RPM",
@@ -323,38 +323,38 @@
      "snapshot_id": "2026-W49-lifestyle",
      "week": "2026-11-30",
      "pct": -0.23,
-     "vs_voo": -1.16
+     "vs_voo": -0.81
     },
     {
      "symbol": "LULU",
      "snapshot_id": "2026-W49-lifestyle",
      "week": "2026-11-30",
-     "pct": -1.93,
-     "vs_voo": -2.86
+     "pct": -3.2,
+     "vs_voo": -3.77
     },
     {
      "symbol": "RPM",
      "snapshot_id": "2026-W49-lifestyle",
      "week": "2026-11-30",
-     "pct": -4.32,
-     "vs_voo": -5.25
+     "pct": -5.12,
+     "vs_voo": -5.69
     }
    ],
    "sleeves": [
     {
      "snapshot_id": "2026-W49-lifestyle",
      "week": "2026-11-30",
-     "pct": -2.1629,
-     "vs_voo": -3.0902
+     "pct": -2.8487,
+     "vs_voo": -3.4223
     }
    ]
   },
   "monkey": {
    "label": "Random monkey",
    "weeks": 2,
-   "pct_return": -0.31,
-   "vs_voo": -1.51,
-   "beat_voo": "5/10",
+   "pct_return": -1.33,
+   "vs_voo": -2.18,
+   "beat_voo": "3/10",
    "best": "NVO",
    "worst": "SKHY",
    "positions": [
@@ -362,92 +362,92 @@
      "symbol": "NEE",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -0.97,
-     "vs_voo": -2.37
+     "pct": -0.95,
+     "vs_voo": -2.0
     },
     {
      "symbol": "SKHY",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 1.79,
-     "vs_voo": 0.39
+     "pct": -1.79,
+     "vs_voo": -2.84
     },
     {
      "symbol": "KO",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -2.63,
-     "vs_voo": -4.03
+     "pct": -2.76,
+     "vs_voo": -3.81
     },
     {
      "symbol": "JNJ",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -5.93,
-     "vs_voo": -7.34
+     "pct": -5.71,
+     "vs_voo": -6.76
     },
     {
      "symbol": "TSM",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -1.49,
-     "vs_voo": -2.89
+     "pct": -3.05,
+     "vs_voo": -4.1
     },
     {
      "symbol": "NVO",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 6.32,
-     "vs_voo": 5.32
+     "pct": 5.66,
+     "vs_voo": 5.02
     },
     {
      "symbol": "VZ",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 2.29,
-     "vs_voo": 1.3
+     "pct": 2.53,
+     "vs_voo": 1.89
     },
     {
      "symbol": "NFLX",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 2.42,
-     "vs_voo": 1.42
+     "pct": -0.06,
+     "vs_voo": -0.71
     },
     {
      "symbol": "SKHY",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": -7.41,
-     "vs_voo": -8.4
+     "pct": -10.66,
+     "vs_voo": -11.31
     },
     {
      "symbol": "TTE",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 2.48,
-     "vs_voo": 1.48
+     "pct": 3.48,
+     "vs_voo": 2.84
     }
    ],
    "sleeves": [
     {
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": -1.8452,
-     "vs_voo": -3.2501
+     "pct": -2.8531,
+     "vs_voo": -3.9027
     },
     {
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.2205,
-     "vs_voo": 0.2243
+     "pct": 0.19,
+     "vs_voo": -0.4524
     }
    ]
   },
   "voo": {
    "label": "VOO benchmark",
    "weeks": 2,
-   "pct_return": 1.2,
+   "pct_return": 0.85,
    "vs_voo": null,
    "beat_voo": null,
    "best": "VOO",
@@ -457,14 +457,14 @@
      "symbol": "VOO",
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 1.4,
+     "pct": 1.05,
      "vs_voo": 0.0
     },
     {
      "symbol": "VOO",
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 1.0,
+     "pct": 0.64,
      "vs_voo": 0.0
     }
    ],
@@ -472,12 +472,12 @@
     {
      "snapshot_id": "2026-W49",
      "week": "2026-11-30",
-     "pct": 1.4049
+     "pct": 1.0496
     },
     {
      "snapshot_id": "2026-W52",
      "week": "2026-12-21",
-     "pct": 0.9963
+     "pct": 0.6424
     }
    ]
   }
@@ -487,18 +487,18 @@
    "against": "VOO",
    "weeks": 2,
    "weeks_needed": 12,
-   "weeks_ahead": 1,
+   "weeks_ahead": 0,
    "weeks_compared": 2,
-   "p_value": 1.0,
+   "p_value": 0.5,
    "label": "too early"
   },
   "research_all": {
    "against": "VOO",
    "weeks": 2,
    "weeks_needed": 12,
-   "weeks_ahead": 1,
+   "weeks_ahead": 0,
    "weeks_compared": 2,
-   "p_value": 1.0,
+   "p_value": 0.5,
    "label": "too early"
   },
   "survey": {
@@ -514,9 +514,9 @@
    "against": "VOO",
    "weeks": 2,
    "weeks_needed": 12,
-   "weeks_ahead": 1,
+   "weeks_ahead": 2,
    "weeks_compared": 2,
-   "p_value": 1.0,
+   "p_value": 0.5,
    "label": "too early"
   },
   "lifestyle": {
@@ -532,9 +532,9 @@
    "against": "VOO",
    "weeks": 2,
    "weeks_needed": 12,
-   "weeks_ahead": 1,
+   "weeks_ahead": 0,
    "weeks_compared": 2,
-   "p_value": 1.0,
+   "p_value": 0.5,
    "label": "too early"
   },
   "desk_vs_momentum": {

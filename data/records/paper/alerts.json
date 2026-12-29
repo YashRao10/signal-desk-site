@@ -1,13 +1,13 @@
 {
- "as_of": "2026-12-28",
- "level": "amber",
+ "as_of": "2026-12-29",
+ "level": "red",
  "alerts": [
   {
-   "level": "amber",
-   "rule": "WARN",
+   "level": "red",
+   "rule": "STOP",
    "book": "desk",
    "symbol": "MU",
-   "text": "MU is -6.7% from entry."
+   "text": "MU is -11.0% from entry, past the -8% stop. Review the thesis."
   },
   {
    "level": "amber",
@@ -21,14 +21,14 @@
    "rule": "WARN",
    "book": "research_all",
    "symbol": "JNJ",
-   "text": "JNJ is -5.9% from entry."
+   "text": "JNJ is -5.7% from entry."
   },
   {
-   "level": "amber",
-   "rule": "WARN",
+   "level": "red",
+   "rule": "STOP",
    "book": "research_all",
    "symbol": "MU",
-   "text": "MU is -6.7% from entry."
+   "text": "MU is -11.0% from entry, past the -8% stop. Review the thesis."
   },
   {
    "level": "amber",
@@ -39,32 +39,46 @@
   },
   {
    "level": "amber",
+   "rule": "WARN",
+   "book": "lifestyle",
+   "symbol": "RPM",
+   "text": "RPM is -5.1% from entry."
+  },
+  {
+   "level": "amber",
    "rule": "TRAIL",
    "book": "monkey",
    "symbol": "SKHY",
-   "text": "SKHY gave back 12.9 points from its best mark (+14.7%)."
+   "text": "SKHY gave back 16.4 points from its best mark (+14.7%)."
   },
   {
    "level": "amber",
    "rule": "WARN",
    "book": "monkey",
    "symbol": "JNJ",
-   "text": "JNJ is -5.9% from entry."
+   "text": "JNJ is -5.7% from entry."
   },
   {
    "level": "amber",
-   "rule": "WARN",
+   "rule": "TRAIL",
+   "book": "monkey",
+   "symbol": "TSM",
+   "text": "TSM gave back 10.0 points from its best mark (+7.0%)."
+  },
+  {
+   "level": "red",
+   "rule": "STOP",
    "book": "monkey",
    "symbol": "SKHY",
-   "text": "SKHY is -7.4% from entry."
+   "text": "SKHY is -10.7% from entry, past the -8% stop. Review the thesis."
   }
  ],
  "by_book": {
-  "desk": "amber",
-  "research_all": "amber",
+  "desk": "red",
+  "research_all": "red",
   "survey": "amber",
-  "lifestyle": "green",
+  "lifestyle": "amber",
   "momentum": "green",
-  "monkey": "amber"
+  "monkey": "red"
  }
 }
