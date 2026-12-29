@@ -61,11 +61,10 @@ Promise.all([get('data/records/paper/board.json'),get('data/records/paper/histor
   const gap=`${Math.abs(x).toFixed(2)} points ${x<0?'behind':'ahead of'} VOO`;
   document.getElementById('score').textContent=`Right now the AI Desk is ${gap} for the run so far. ${v.label==='too early'?'Too early to call a winner.':'Verdict: '+v.label+'.'} Prices as of ${last.as_of}.`;
   const w=document.getElementById('week');w.querySelector('span').textContent=`Week ${v.weeks} of ${v.weeks_needed} before a verdict`;w.querySelector('i').style.width=Math.min(100,v.weeks/v.weeks_needed*100)+'%';w.hidden=false;
-  // the latest mark against the one before it, for the AI Desk's own picks
-  const prev=h.points[h.points.length-2];if(!prev)return;
-  const moves=last.books.desk.positions.map(q=>{const o=prev.books.desk.positions.find(z=>z.symbol===q.symbol&&z.snapshot_id===q.snapshot_id);return o&&q.pct!=null&&o.pct!=null?[q.symbol,((1+q.pct/100)/(1+o.pct/100)-1)*100]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]);
+  // each of the AI Desk's picks since its own pick day, the same figure the Results tiles show
+  const moves=last.books.desk.positions.filter(q=>q.pct!=null).map(q=>[q.symbol,q.pct]).sort((a,b)=>b[1]-a[1]);
   if(moves.length<2)return;const f=([sym,m])=>`<b class="${m<0?'dn':'up'}">${sym.replace(/[<>&]/g,'')} ${m<0?'−':'+'}${Math.abs(m).toFixed(2)}%</b>`;
-  document.getElementById('day').innerHTML=`Since ${prev.as_of.replace(/[<>&]/g,'')}, among the AI Desk's picks: best ${f(moves[0])}, worst ${f(moves[moves.length-1])}.`;
+  document.getElementById('day').innerHTML=`Since pick day, among the AI Desk's picks: best ${f(moves[0])}, worst ${f(moves[moves.length-1])}.`;
 }).catch(e=>console.error(e));
 // the same stages the Results replay lights up, read from the latest week's saved records
 (async()=>{const hist=await get('data/records/paper/history.json'),desk=(hist.points[hist.points.length-1].books.desk||{}).positions||[];

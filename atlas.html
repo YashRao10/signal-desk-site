@@ -6,7 +6,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#03050a;color:#dbe7ff;
 .glass{background:#050a14d9;border:1px solid #1d2b4a;border-radius:12px}
 nav{position:fixed;z-index:3;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;white-space:nowrap}
 nav a{color:#dbe7ff;text-decoration:none;padding:6px 12px;border-radius:7px;font-weight:600}nav a.on{background:#14304a}
-#head{position:fixed;left:20px;top:64px;max-width:300px;pointer-events:none}#head a{color:#8ab4ff;pointer-events:auto}#head b{font-size:22px}#head div{color:#8a9bc0;font-size:12px}
+#head{position:fixed;z-index:1;left:12px;top:56px;max-width:300px;padding:8px 10px;background:#050a14e6;border-radius:12px;pointer-events:none}#head a{color:#8ab4ff;pointer-events:auto}#head b{font-size:22px}#head div{color:#8a9bc0;font-size:12px}
 #side{position:fixed;right:14px;top:64px;bottom:14px;width:300px;padding:12px;display:flex;flex-direction:column;gap:8px}
 #now{font-weight:700;font-size:17px}#where{color:#8a9bc0;font-size:12px;min-height:1em}
 #log{flex:1;min-height:0;font:11px/1.7 ui-monospace,Menlo,monospace;color:#8a9bc0;overflow:auto;white-space:pre-wrap}
@@ -117,7 +117,7 @@ async function go(){const me=++run;clearTimeout(resume);log.textContent='';trail
   await fly(at,k.n,900,me,true);if(me!==run)return;say(k.d.symbol+' · '+k.city,'head');at=k.n;
   for(const x of k.docs){await fly(at,x.g.position,350,me);if(me!==run)return;at=x.g.position.clone();tint(x,0x1d4a73,0x8fd8ff);say(x.doc.form+' filed '+x.doc.filed);
    for(const l of x.doc.lines){await wait(90);if(me!==run)return;say('  '+l)}}
-  if(!k.docs.length)say('  no readable filings','bad');
+  if(!k.docs.length)say('  not checked: no usable filing figures from this source','bad');
   k.d.checks.forEach(c=>say(c.text,c.ok?'good':'bad'));
   const ok=k.d.checks.length&&k.d.checks.every(c=>c.ok),col=ok?0x4ade80:0xfbbf24;
   k.pin.material.color.set(col);k.tag.className='tag '+(ok?'good':'bad');k.docs.forEach(x=>tint(x,ok?0x10331f:0x33280d,col));

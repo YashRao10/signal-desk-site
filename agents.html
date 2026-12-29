@@ -466,6 +466,7 @@ function drawScreen(t){buildWorldMap();const g=g2;g.setTransform(BX,0,0,BX,0,0);
   if(RUN.active&&!showList.length){g.fillStyle='#7f8ba3';g.font='600 28px -apple-system,sans-serif';g.fillText('Agents at work',X1+30,Y1+150);
     g.fillStyle=col;g.font='800 40px -apple-system,sans-serif';g.fillText(RUN.label||'',X1+30,Y1+205);
     g.fillStyle='#7f8ba3';g.font='500 20px -apple-system,sans-serif';g.fillText('The short list appears here when the review is done',X1+30,Y1+245)}
+  if(showList.some(s=>DESK&&DESK.sizing.some(z=>z.symbol===s&&z.watchlist))){g.fillStyle='#9fb0cc';g.font='600 15px -apple-system,sans-serif';g.fillText('WATCH = over the limit of 3 new picks a week: paper traded, no size',X1+18,Y1+H1-12)}
   const RH=51,RY=Y1+104,stab=DESK&&DESK.stability.survey&&DESK.stability.survey.reproducible?DESK.stability.survey.picks:[];
   const rowsT=showList.map(s=>({s,pk:picks.find(p=>p.symbol===s),w:null})).concat(allIn?WL.map(w=>({s:w.symbol,pk:null,w})):[]);
   rowsT.forEach((r,i)=>{const y=RY+i*RH,sz=DESK&&DESK.sizing.find(z=>z.symbol===r.s),db=DEB&&DEB.find(d=>d.symbol===r.s),st=stab.find(x=>x.symbol===r.s),wl=!!r.w;
@@ -474,7 +475,7 @@ function drawScreen(t){buildWorldMap();const g=g2;g.setTransform(BX,0,0,BX,0,0);
     g.fillStyle=wl?'#5f6b84':'#7f8ba3';g.font='700 18px ui-monospace,Menlo,monospace';g.fillText(String(i+1),X1+18,y);
     g.fillStyle=wl?'#8a96ad':'#ffffff';g.font=`800 ${wl?28:32}px -apple-system,Segoe UI,sans-serif`;g.fillText(r.s,X1+46,y+2);
     {let f=(wl?r.w.fills:r.pk.fills).join(' + ').replace('International','Intl');g.font='500 17px -apple-system,sans-serif';while(g.measureText(f).width>172)f=f.slice(0,-1);g.fillStyle=wl?'#8a96ad':'#3ee6a8';g.fillText(f,X1+190,y-2)}
-    if(wl){pill(g,X1+372,y-1,'WATCH','#ffb547',false)}else{g.fillStyle='#e6ecf7';g.font='700 19px ui-monospace,Menlo,monospace';g.fillText(sz&&!sz.watchlist?(sz.pct_of_account==null?'sized':`≤${sz.pct_of_account}%`):'·',X1+372,y-2)}
+    if(wl||(sz&&sz.watchlist)){pill(g,X1+372,y-1,'WATCH','#ffb547',false)}else{g.fillStyle='#e6ecf7';g.font='700 19px ui-monospace,Menlo,monospace';g.fillText(sz&&!sz.watchlist?(sz.pct_of_account==null?'sized':`≤${sz.pct_of_account}%`):'·',X1+372,y-2)}
     if(st){g.fillStyle='rgba(255,255,255,.08)';rr(g,X1+446,y-15,92,12,6);g.fill();g.fillStyle=st.share>=.8?'#3ee6a8':st.share>=.5?'#ffb547':'#ff5c7a';rr(g,X1+446,y-15,Math.max(8,92*st.share),12,6);g.fill();
       g.fillStyle='#9fb0cc';g.font='600 13px ui-monospace,Menlo,monospace';g.fillText(Math.round(st.share*100)+'%',X1+446,y+12)}
     else if(hasStab){g.fillStyle='#5f6b84';g.font='600 14px ui-monospace,Menlo,monospace';g.fillText(wl?'paper':'n/a',X1+446,y-2)}
