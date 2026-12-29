@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>YR Signal Desk: AI stock picks vs VOO</title>
+<meta name="description" content="AI agents research stocks on paper and get scored against VOO over 12 weeks. A test in progress, not advice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YR Signal Desk: AI stock picks vs VOO">
+<meta property="og:description" content="AI agents research stocks on paper and get scored against VOO over 12 weeks. A test in progress, not advice.">
+<meta property="og:url" content="https://yashrao10.github.io/signal-desk-site/">
+<meta property="og:image" content="https://yashrao10.github.io/signal-desk-site/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;padding:16px 20px;background:#04060b;color:#dfe7f5;font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+h1{margin:0;font-size:19px;letter-spacing:.12em}p{margin:4px 0 0;color:#8d9ab5}
+nav{display:inline-flex;gap:4px;padding:4px;border:1px solid rgba(92,200,255,.25);border-radius:10px;margin-bottom:12px;flex-wrap:wrap}
+nav a{color:#dfe7f5;text-decoration:none;padding:6px 10px;border-radius:7px;font-weight:600}@media(max-width:600px){nav{flex-wrap:nowrap}nav a{padding:6px 7px;font-size:11px;white-space:nowrap}}nav a.on{background:#14304a}
+#score{color:#dfe7f5;margin-top:10px;font-size:14px}.note{margin-top:14px;font-size:11px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin:14px 0}
+.card{position:relative;border:1px solid var(--c);border-radius:10px;padding:10px 12px;background:#0a1020}
+.card:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:36%;color:#5c6a88;font-size:16px}
+.card b{color:var(--c);display:block;font-size:14px;margin-bottom:4px}.card span{display:block;color:#aab6d0;font-size:12px;line-height:1.5}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.v{display:block;border:1px solid rgba(92,200,255,.3);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;background:#0a1020}
+.v:hover{border-color:#5cc8ff}
+#week{display:flex;gap:10px;align-items:center;margin-top:6px;color:#8d9ab5;font-size:12px}#week[hidden]{display:none}#week div{flex:1;max-width:320px;height:6px;border-radius:4px;background:#14203a;overflow:hidden}#week i{display:block;height:100%;background:linear-gradient(90deg,#5cc8ff,#a78bfa)}
+#day b.up{color:#3ee6a8}#day b.dn{color:#ff5d73}
+#picks{margin-top:14px;border:1px solid rgba(92,200,255,.3);border-radius:10px;background:#0a1020;padding:10px 12px}#picks[hidden]{display:none}#picks>a{float:right;color:#5cc8ff;text-decoration:none;font-size:12px}
+#picks table{width:100%;border-collapse:collapse;margin-top:6px;table-layout:fixed}#picks th{font-weight:500;color:#8d9ab5;font-size:11px;padding:2px 4px}#picks td{padding:2px 4px;text-align:center;font-weight:700}
+#picks i{display:block;border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:1px 0;font-style:normal;font-weight:500;font-size:11px;color:transparent;transition:all .35s}
+#picks i.ok{color:#3ee6a8;border-color:#3ee6a8}#picks i.mid{color:#ffb547;border-color:#ffb547}#picks i.no{color:#ff5d73;border-color:#ff5d73}
+@media(max-width:600px){#picks i{font-size:9px}#picks th{font-size:9px;padding:2px 1px}}.v video{display:block;width:100%;height:auto;aspect-ratio:1232/560;object-fit:cover}
+.v div.t{padding:9px 12px}.v b{font-size:14px}
+@media(max-width:900px){.flow,.views{grid-template-columns:1fr}.card::after{display:none}}
+</style></head><body>
+<nav><a class="on" href="index.html">Home</a><a href="results.html">Results</a><a href="agents.html">Meet the agents</a><a href="timeline.html">Timeline</a><a href="atlas.html">Atlas</a></nav>
+<h1>YR SIGNAL DESK</h1><p>Can a team of agents pick stocks better than just buying VOO? Paper money, scored every market day, with a random picker as the control.</p>
+<p id="score"></p>
+<div id="week" hidden><span></span><div><i></i></div></div>
+<p id="day"></p>
+<div class="flow">
+ <div class="card" style="--c:#5cc8ff"><b>1 · Survey</b><span>Reads accounts, read-only. Names the gaps.</span></div>
+ <div class="card" style="--c:#a78bfa"><b>2 · Research</b><span>Scans, scores and writes up the picks. AI writes, code scores.</span></div>
+ <div class="card" style="--c:#ffb547"><b>3 · Review</b><span>Bull, bear and skeptic argue. Numbers in the write-ups are traced back to the desk's data.</span></div>
+ <div class="card" style="--c:#3ee6a8"><b>4 · Paper trade</b><span>Bots buy with fake money. Scored against VOO, random and momentum.</span></div>
+ <div class="card" style="--c:#f5d76e"><b>5 · Risk, then you</b><span>Code limits raise flags. A person decides. No agent can trade.</span></div>
+</div>
+<div class="views">
+ <a class="v" href="results.html"><video src="home-results.mp4?v=5" poster="home-results.jpg" aria-label="The results board" muted loop playsinline preload="metadata"></video><div class="t"><b>Results →</b><p>Who is ahead, and by how much.</p></div></a>
+ <a class="v" href="agents.html"><video src="home-agents.mp4?v=5" poster="home-agents.jpg" aria-label="The 3D trading floor" muted loop playsinline preload="metadata"></video><div class="t"><b>Meet the agents →</b><p>The trading floor: who does what.</p></div></a>
+ <a class="v" href="timeline.html"><video src="home-timeline.mp4?v=5" poster="home-timeline.jpg" aria-label="Each bot's score drawn as a strand" muted loop playsinline preload="metadata"></video><div class="t"><b>Timeline →</b><p>How each bot got there, day by day.</p></div></a>
+ <a class="v" href="atlas.html"><video src="home-atlas.mp4?v=1" aria-label="A globe of this week's picks" muted loop playsinline preload="metadata"></video><div class="t"><b>Atlas →</b><p>This week's picks on a globe, checked against their filings.</p></div></a>
+</div>
+<section id="picks" hidden><b>This week's picks</b><a href="results.html">see the full run →</a><div></div></section>
+<p class="note">Paper trades only, not advice. The previews are recordings; open a page for the current numbers. Company figures come from a stock scanner. Tracing shows a write-up matches that data, not that the data is right: its exact definitions of return on equity and profit margin are not confirmed. Return on equity counts toward the score, up to 30%; margin does not.</p>
+<script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.v video').forEach(v=>v.play().catch(()=>{}));
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.json());
+Promise.all([get('data/records/paper/board.json'),get('data/records/paper/history.json')]).then(([b,h])=>{
+  const last=h.points[h.points.length-1],x=last.books.desk.vs_voo,v=b.verdicts.desk;
+  const gap=`${Math.abs(x).toFixed(2)} points ${x<0?'behind':'ahead of'} VOO`;
+  document.getElementById('score').textContent=`Right now the AI Desk is ${gap} for the run so far. ${v.label==='too early'?'Too early to call a winner.':'Verdict: '+v.label+'.'} Prices as of ${last.as_of}.`;
+  const w=document.getElementById('week');w.querySelector('span').textContent=`Week ${v.weeks} of ${v.weeks_needed} before a verdict`;w.querySelector('i').style.width=Math.min(100,v.weeks/v.weeks_needed*100)+'%';w.hidden=false;
+  // the latest mark against the one before it, for the AI Desk's own picks
+  const prev=h.points[h.points.length-2];if(!prev)return;
+  const moves=last.books.desk.positions.map(q=>{const o=prev.books.desk.positions.find(z=>z.symbol===q.symbol&&z.snapshot_id===q.snapshot_id);return o&&q.pct!=null&&o.pct!=null?[q.symbol,((1+q.pct/100)/(1+o.pct/100)-1)*100]:null}).filter(Boolean).sort((a,b)=>b[1]-a[1]);
+  if(moves.length<2)return;const f=([sym,m])=>`<b class="${m<0?'dn':'up'}">${sym.replace(/[<>&]/g,'')} ${m<0?'−':'+'}${Math.abs(m).toFixed(2)}%</b>`;
+  document.getElementById('day').innerHTML=`Since ${prev.as_of.replace(/[<>&]/g,'')}, among the AI Desk's picks: best ${f(moves[0])}, worst ${f(moves[moves.length-1])}.`;
+}).catch(e=>console.error(e));
+// the same stages the Results replay lights up, read from the latest week's saved records
+(async()=>{const hist=await get('data/records/paper/history.json'),desk=(hist.points[hist.points.length-1].books.desk||{}).positions||[];
+  const sid=desk.map(q=>q.snapshot_id.slice(0,8)).sort().pop();if(!sid)return;
+  const [rec,deb]=await Promise.all([get(`data/records/${sid}.json`),get(`data/records/preview/${sid}-debate.json`).catch(()=>[])]);
+  const rows=(Array.isArray(rec)?rec:rec.picks||rec.records||[]).filter(p=>p.lane==='research');if(!rows.length)return;
+  const cells=p=>{const v=p.review&&p.review.verdict,d=deb.find(x=>x.symbol===p.symbol),held=desk.some(q=>q.symbol===p.symbol&&q.snapshot_id.startsWith(sid));
+    const c=[['ok','yes'],p.writer&&p.writer.reason?['ok','yes']:['no','none'],d&&d.call?[d.call==='clear'?'ok':d.call==='weak'?'no':'mid',d.call]:['no','none'],v==='passed'?['ok','passed']:['no',v||'none'],held?['ok','bought']:['no','no buy']];
+    if(v!=='passed')c[4]=['no','stopped'];return c};
+  const box=document.getElementById('picks'),txt=t=>String(t).replace(/[&<>]/g,'');
+  box.querySelector('div').innerHTML='<table><tr><th></th>'+['Scored','Written','Debate','Checked','Paper'].map(x=>`<th>${x}</th>`).join('')+'</tr>'+rows.map(p=>`<tr><td>${txt(p.symbol)}</td>${cells(p).map(([,t])=>`<td><i>${txt(t)}</i></td>`).join('')}</tr>`).join('')+'</table>';
+  box.hidden=false;
+  const chips=[...box.querySelectorAll('tr')].slice(1).map(r=>[...r.querySelectorAll('i')]),lit=(r,c)=>chips[r][c].className=cells(rows[r])[c][0];
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){chips.forEach((r,n)=>r.forEach((_,c)=>lit(n,c)));return}
+  let step=0;const total=rows.length*5;
+  setInterval(()=>{if(step<total)lit(step%rows.length,Math.floor(step/rows.length));step++;if(step>total+18){chips.flat().forEach(e=>e.className='');step=0}},260)})().catch(e=>console.error(e));
+</script></body></html>

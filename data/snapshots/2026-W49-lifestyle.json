@@ -1,0 +1,177 @@
+{
+ "snapshot_id": "2026-W49-lifestyle",
+ "taken_at": "2026-11-30T23:30:00Z",
+ "source": {
+  "scans_version": "Lifestyle preview scan (unsaved): mcap 2-15B, RSI 50-70, avgvol>1M, margin>5%, ROE>10%, fwdPE 0-40, 2026-11-30"
+ },
+ "candidates": [
+  {
+   "symbol": "DKS",
+   "sector": "Retail Trade",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "TXT",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "RPM",
+   "sector": "Process Industries",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "CART",
+   "sector": "Transportation",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "MKC",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "BSY",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "GNRC",
+   "sector": "Producer Manufacturing",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "SNN",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ELS",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "TXRH",
+   "sector": "Consumer Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "LULU",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "RRC",
+   "sector": "Energy Minerals",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ALGN",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ALLY",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "DECK",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AR",
+   "sector": "Energy Minerals",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "NYT",
+   "sector": "Consumer Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "WSE",
+   "sector": "Commercial Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "GLPI",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "LTH",
+   "sector": "Consumer Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AES",
+   "sector": "Utilities",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "FLS",
+   "sector": "Producer Manufacturing",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "OGE",
+   "sector": "Utilities",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "TGTX",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  }
+ ]
+}

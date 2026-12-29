@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YR Signal Desk: timeline</title>
+<meta name="description" content="Each bot's daily gap to VOO, streaming from pick day. Paper trades only, not advice.">
+<style>
+html,body{margin:0;height:100%;background:#04060b;color:#dfe7f5;font:13px ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden}
+canvas{display:block;position:fixed;inset:0}
+#head{position:fixed;left:24px;top:18px;pointer-events:none}
+#head b{font-size:18px;letter-spacing:.12em}#head div{color:#7d8aa6;margin-top:4px;font-size:12px}
+#ctl{position:fixed;right:24px;top:18px;display:flex;gap:8px}
+#nav{position:fixed;left:50%;top:18px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border:1px solid rgba(92,200,255,.25);border-radius:10px;background:rgba(4,6,11,.8);white-space:nowrap}
+#nav a{color:#dfe7f5;text-decoration:none;padding:6px 12px;border-radius:7px;font-weight:600}#nav a.on{background:#14304a}
+#time{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);color:#7d8aa6;font-size:12px;white-space:nowrap;pointer-events:none}
+button{background:#121a2c;color:#dfe7f5;border:1px solid rgba(92,200,255,.35);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+button.on{background:#5cc8ff;color:#04060b}
+.lab{position:fixed;transform:translate(8px,-50%);white-space:nowrap;pointer-events:none;font-size:12px;text-shadow:0 0 6px #000,0 0 3px #000}
+#foot{position:fixed;left:24px;bottom:16px;color:#7d8aa6;font-size:11px;pointer-events:none;max-width:70vw}
+@media(max-width:1000px){#nav{top:66px}#head div{display:none}}
+@media(max-width:700px){#head{left:12px;top:10px}#nav{top:44px}#nav a{padding:6px 8px;font-size:11px}#ctl{left:50%;right:auto;transform:translateX(-50%);top:auto;bottom:104px}.lab{font-size:10px}#time{bottom:52px}#foot{left:12px;max-width:94vw;bottom:8px;font-size:10px}}
+</style></head><body>
+<div id="head"><b>YR SIGNAL DESK</b><div id="sub">loading the daily scores…</div></div>
+<nav id="nav"><a href="index.html">Home</a><a href="results.html">Results</a><a href="agents.html">Meet the agents</a><a class="on" href="timeline.html">Timeline</a><a href="atlas.html">Atlas</a></nav>
+<div id="ctl"><button id="mStr" class="on">strands</button><button id="mStk">stacked</button></div>
+<div id="time"><span id="date"></span></div>
+<div id="foot">Each strand is one bot's real daily gap to VOO. They start as one point on pick day. Above the gold line is ahead, below is behind. Paper trades only, not advice.</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import*as THREE from 'three';
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+const [H,LEDGER]=await Promise.all([get('data/records/paper/history.json'),get('data/records/paper/ledger.json')]);
+const HIST=H.points;
+// same gap-to-VOO rule as the Results page
+const vooAt=pt=>((pt.books.voo||{}).pct)||0;
+const VFILL=LEDGER.fills.filter(f=>f.book==='voo'),VREF=LEDGER.bench_refs||{};
+function vooFor(sid,pt){const vp=((pt.books.voo||{}).positions)||[],own=vp.find(q=>q.snapshot_id===sid);if(own)return own.pct;
+  const q=vp[0],f=q&&VFILL.find(x=>x.snapshot_id===q.snapshot_id);if(!f||!VREF[sid])return vooAt(pt);return ((1+q.pct/100)*f.index/VREF[sid]-1)*100}
+function bookVs(id,pt){const bk=pt.books[id];if(!bk||!bk.positions.length)return null;if(bk.vs_voo!=null)return bk.vs_voo;const w=[...new Set(bk.positions.map(q=>q.snapshot_id))];return bk.pct-w.reduce((a,x)=>a+vooFor(x,pt),0)/w.length}
+const BOTS=[['desk','AI Desk','#5cc8ff'],['survey','Survey','#ffb547'],['research_all','Research','#a78bfa'],['lifestyle','Lifestyle','#2dd4bf'],['momentum','Momentum','#ff8fd8'],['monkey','Random Monkey','#9aa5b8']]
+  .map(([id,name,c])=>({id,name,c,v:HIST.map(p=>bookVs(id,p))})).filter(b=>b.v.some(x=>x!=null));
+const N=HIST.length,X0=-4,X1=9,SY=.75;
+const all=BOTS.flatMap(b=>b.v.filter(x=>x!=null)),span=Math.max(...all.map(Math.abs),1);
+const k=Math.min(SY,4.6/span);
+document.getElementById('sub').textContent=`${N} daily marks · ${HIST[0].as_of} to ${HIST[N-1].as_of} · score is points ahead of or behind VOO`;
+
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setClearColor(0x04060b);document.body.prepend(ren.domElement);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,200);
+const glow=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.18,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const sprite=(color,size,op=1)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glow,color,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:op}));s.scale.setScalar(size);scene.add(s);return s};
+const lineMat=(color,opacity)=>new THREE.LineBasicMaterial({color,transparent:true,opacity,blending:THREE.AdditiveBlending,depthWrite:false});
+
+const SEG=240,TH=34;
+// value at any point along the run, smoothed between the daily marks (it still passes through every mark)
+function at(v,t){const p=t*(N-1),i=Math.min(N-2,Math.floor(p)),f=p-i,a=v[i]??v[i+1]??0,b=v[i+1]??a,e=f*f*(3-2*f);return a+(b-a)*e}
+BOTS.forEach((b,bi)=>{
+  b.z=(bi-(BOTS.length-1)/2);b.first=b.v.findIndex(x=>x!=null)/(N-1);
+  b.lines=[];
+  for(let j=0;j<TH;j++){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array((SEG+1)*3),3));
+    const l=new THREE.Line(g,lineMat(b.c,j===0?1:.13));l.userData={j,ph:Math.random()*6.28,fr:2+Math.random()*5,r:j===0?0:(Math.random()-.5),rz:j===0?0:(Math.random()-.5)};scene.add(l);b.lines.push(l)}
+  const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(new Float32Array((SEG+1)*6),3));
+  const idx=[];for(let i=0;i<SEG;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}fg.setIndex(idx);
+  b.fill=new THREE.Mesh(fg,new THREE.MeshBasicMaterial({color:b.c,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(b.fill);
+  b.base=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),lineMat(0xf5d76e,0));scene.add(b.base);
+  b.tip=sprite(b.c,.8);b.dots=Array.from({length:5},(_,i)=>({s:sprite(b.c,.22,.9),u:i/5+Math.random()*.1,v:.07+Math.random()*.05}));
+  b.el=document.createElement('div');b.el.className='lab';b.el.style.color=b.c;document.body.appendChild(b.el)});
+// VOO is the flat gold line everything is measured against
+const vooG=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(X0,0,0),new THREE.Vector3(X1,0,0)]);
+const voo=new THREE.Line(vooG,new THREE.LineDashedMaterial({color:0xf5d76e,dashSize:.25,gapSize:.18,transparent:true,opacity:.9}));voo.computeLineDistances();scene.add(voo);
+const vooEl=document.createElement('div');vooEl.className='lab';vooEl.style.color='#f5d76e';vooEl.textContent='VOO';document.body.appendChild(vooEl);
+// the incoming side: the data the picks were made from, drawn as threads into the point (decoration, no values)
+const feed=[];const FC=['#5cc8ff','#8ab4ff','#a78bfa','#ffb547','#ffd37a','#ff8fd8','#3ee6a8'];
+for(let i=0;i<130;i++){const c=FC[i%FC.length],y=(Math.random()-.5)*10,z=(Math.random()-.5)*7,
+  curve=new THREE.CubicBezierCurve3(new THREE.Vector3(-17,y,z),new THREE.Vector3(-11,y*.75,z*.7),new THREE.Vector3(-7,0,0),new THREE.Vector3(X0,0,0));
+  const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(90)),lineMat(c,.1));scene.add(l);
+  if(i%2===0)feed.push({curve,s:sprite(c,.2,.8),u:Math.random(),v:.1+Math.random()*.14})}
+const core=sprite(0xffe2b0,2.6),core2=sprite(0x5cc8ff,5.5,.35);core.position.set(X0,0,0);core2.position.set(X0,0,0);
+const dust=new Float32Array(2400*3);for(let i=0;i<2400;i++)dust.set([(Math.random()-.5)*60,(Math.random()-.5)*34,(Math.random()-.5)*30-6],i*3);
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dust,3));scene.add(new THREE.Points(dg,new THREE.PointsMaterial({size:.05,color:0x7f93c4,transparent:true,opacity:.6})));
+
+let mode=0,target=0;
+const dateEl=document.getElementById('date');
+// draws itself once, seven seconds from pick day to today, and stays there
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let day=still?N-1:0,shown=-1;
+const mS=document.getElementById('mStr'),mK=document.getElementById('mStk');
+const setMode=m=>{target=m;mS.classList.toggle('on',!m);mK.classList.toggle('on',!!m)};
+mS.onclick=()=>setMode(0);mK.onclick=()=>setMode(1);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+const V=new THREE.Vector3();
+function place(el,x,y,z,show){V.set(x,y,z).project(cam);el.style.display=show&&V.z<1?'':'none';el.style.left=(V.x*.5+.5)*innerWidth+'px';el.style.top=(-V.y*.5+.5)*innerHeight+'px'}
+let last=performance.now();
+function loop(now){requestAnimationFrame(loop);const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;const T=now/1000;
+  mode+=(target-mode)*Math.min(1,dt*3);
+  if(!still)day=Math.min(N-1,day+dt*(N-1)/7);
+  const g=day/(N-1),di=Math.floor(day+1e-6);
+  if(di!==shown){shown=di;dateEl.textContent=`${HIST[di].as_of} · day ${di+1} of ${N}`}
+  const labs=[];
+  for(const b of BOTS){
+    const layerZ=b.z*2.1*mode,layerY=-b.z*1.15*mode,yk=k*(1-.45*mode),zs=b.z*.22*(1-mode);
+    const point=(t,j)=>{const d=at(b.v,t),open=Math.min(1,t*5),u=j.userData,w=(1-mode*.85)*Math.pow(t,.6);
+      return [X0+(X1-X0)*t, d*yk*open+layerY*open+w*u.r*.55+Math.sin(t*u.fr+u.ph+T*.8)*.05*w*(u.j?1:0), (layerZ+zs*3)*open+w*u.rz*.9]};
+    for(const l of b.lines){const a=l.geometry.attributes.position.array;
+      for(let i=0;i<=SEG;i++){const p=point(Math.min(i/SEG,g),l);a.set(p,i*3)}l.geometry.attributes.position.needsUpdate=true;l.geometry.computeBoundingSphere();
+      if(l.userData.j)l.material.opacity=.13*(1-mode*.8)}
+    const main=b.lines[0],fa=b.fill.geometry.attributes.position.array;
+    for(let i=0;i<=SEG;i++){const t=Math.min(i/SEG,g),p=point(t,main),open=Math.min(1,t*5);fa.set([p[0],p[1],p[2],p[0],layerY*open,p[2]],i*6)}
+    b.fill.geometry.attributes.position.needsUpdate=true;b.fill.geometry.computeBoundingSphere();b.fill.material.opacity=.22*mode;
+    const bz=(layerZ+zs*3);b.base.geometry.setFromPoints([new THREE.Vector3(X0+2.6,layerY,bz),new THREE.Vector3(X1,layerY,bz)]);b.base.material.opacity=.45*mode;
+    const end=point(g,main);b.tip.position.set(...end);b.tip.scale.setScalar(.7+.12*Math.sin(T*3+b.z));
+    for(const d of b.dots){d.u=(d.u+d.v*dt)%1;const t=Math.min(d.u,g);d.s.position.set(...point(t,main));d.s.visible=d.u<=g}
+    const val=b.v[di];b.tip.visible=val!=null;if(val==null){b.el.style.display='none';continue}
+    b.el.textContent=`${innerWidth<700?b.name.replace('Random ',''):b.name} ${val>0?'+':val<0?'−':''}${Math.abs(val).toFixed(2)}`;labs.push({b,end})}
+  for(const f of feed){f.u=(f.u+f.v*dt)%1;f.curve.getPoint(f.u,f.s.position)}
+  core.scale.setScalar(2.4+.35*Math.sin(T*2));
+  voo.material.opacity=.9*(1-mode);
+  const tall=cam.aspect<.9,narrow=tall?1:Math.max(1,1.5/cam.aspect);
+  const sw=Math.sin(T*.15)*.6;
+  const fit=tall?19.5/(.768*cam.aspect):0,cx=tall?5:THREE.MathUtils.lerp(.8,2,mode);
+  cam.position.set(tall?cx+sw*.3:THREE.MathUtils.lerp(sw+mx*3,-9+mx*3,mode),THREE.MathUtils.lerp(1.2-my*2.5,7.5-my*2.5,mode),tall?fit:THREE.MathUtils.lerp(20,19,mode)*narrow);
+  cam.lookAt(cx,0,0);
+  ren.render(scene,cam);
+  // labels at the strand ends, pushed apart so close scores stay readable
+  cam.updateMatrixWorld();
+  for(const l of labs){place(l.b.el,...l.end,true);l.y=parseFloat(l.b.el.style.top)}
+  labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15){labs[i].y=labs[i-1].y+15;labs[i].b.el.style.top=labs[i].y+'px'}
+  place(vooEl,X1+.1,0,0,mode<.5)}
+requestAnimationFrame(loop);
+</script></body></html>

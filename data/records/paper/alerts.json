@@ -1,0 +1,70 @@
+{
+ "as_of": "2026-12-28",
+ "level": "amber",
+ "alerts": [
+  {
+   "level": "amber",
+   "rule": "WARN",
+   "book": "desk",
+   "symbol": "MU",
+   "text": "MU is -6.7% from entry."
+  },
+  {
+   "level": "amber",
+   "rule": "CONCENTRATE",
+   "book": "desk",
+   "symbol": null,
+   "text": "Health Technology is 50% of the book (limit 40%)."
+  },
+  {
+   "level": "amber",
+   "rule": "WARN",
+   "book": "research_all",
+   "symbol": "JNJ",
+   "text": "JNJ is -5.9% from entry."
+  },
+  {
+   "level": "amber",
+   "rule": "WARN",
+   "book": "research_all",
+   "symbol": "MU",
+   "text": "MU is -6.7% from entry."
+  },
+  {
+   "level": "amber",
+   "rule": "CONCENTRATE",
+   "book": "survey",
+   "symbol": null,
+   "text": "Health Technology is 67% of the book (limit 40%)."
+  },
+  {
+   "level": "amber",
+   "rule": "TRAIL",
+   "book": "monkey",
+   "symbol": "SKHY",
+   "text": "SKHY gave back 12.9 points from its best mark (+14.7%)."
+  },
+  {
+   "level": "amber",
+   "rule": "WARN",
+   "book": "monkey",
+   "symbol": "JNJ",
+   "text": "JNJ is -5.9% from entry."
+  },
+  {
+   "level": "amber",
+   "rule": "WARN",
+   "book": "monkey",
+   "symbol": "SKHY",
+   "text": "SKHY is -7.4% from entry."
+  }
+ ],
+ "by_book": {
+  "desk": "amber",
+  "research_all": "amber",
+  "survey": "amber",
+  "lifestyle": "green",
+  "momentum": "green",
+  "monkey": "amber"
+ }
+}

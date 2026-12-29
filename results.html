@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>YR Signal Desk Intake</title>
+<meta name="description" content="AI agents research stocks on paper and get scored against VOO over 12 weeks. A test in progress, not advice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YR Signal Desk: AI stock picks vs VOO">
+<meta property="og:description" content="AI agents research stocks on paper and get scored against VOO over 12 weeks. A test in progress, not advice.">
+<meta property="og:url" content="https://yashrao10.github.io/signal-desk-site/">
+<meta property="og:image" content="https://yashrao10.github.io/signal-desk-site/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#04060b;--pan:#080c15;--line:rgba(110,140,190,.16);--txt:#dfe7f5;--mut:#7d8aa6;--up:#3ee6a8;--dn:#ff5c7a;--cy:#5cc8ff;--am:#ffb547;--vi:#a78bfa;--pk:#ff8fd8;--gy:#9aa5b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+body{min-height:100vh;overflow-x:hidden}
+.top{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);background:#05080f;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px}
+.brand b{color:var(--cy)}
+.pill{padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut);font-size:10px;letter-spacing:.12em;white-space:nowrap}
+.pill.am{color:var(--am);border-color:rgba(255,181,71,.5)}.pill.gr{color:var(--up);border-color:rgba(62,230,168,.45)}.pill.rd{color:var(--dn);border-color:rgba(255,92,122,.5)}
+.pill.demo{color:#111;background:var(--am);border-color:var(--am);font-weight:700}
+.nav{display:flex;gap:4px;border:1px solid var(--line);border-radius:10px;padding:3px}.nav a{padding:6px 11px;border-radius:7px;color:var(--mut);text-decoration:none;font-weight:600}.nav a.on{background:rgba(92,200,255,.16);color:#fff}.nav a:hover{color:#fff}
+.mini{margin-left:8px;font:inherit;letter-spacing:0;color:var(--cy);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;cursor:pointer}
+.sp{flex:1}
+.clock{color:var(--mut)}.clock b{color:var(--txt)}
+button.run{font:inherit;font-size:11px;letter-spacing:.14em;color:#04131c;background:linear-gradient(90deg,var(--cy),#7ee0ff);border:0;border-radius:6px;padding:7px 13px;font-weight:700;cursor:pointer;box-shadow:0 0 18px rgba(92,200,255,.35)}
+button.run:disabled{opacity:.5;cursor:default}
+.tape{overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--line);background:#03050a;height:24px;line-height:24px}
+.tape div{display:inline-block;padding-left:100%;animation:tape 70s linear infinite}
+.tape span{margin-right:26px;color:var(--mut)}.tape span b{color:var(--txt);margin-right:6px}
+@keyframes tape{to{transform:translateX(-100%)}}
+.grid{display:grid;grid-template-columns:270px 1fr 300px;grid-template-rows:214px minmax(420px,calc(100vh - 290px)) auto;gap:10px;padding:10px;min-height:calc(100vh - 80px)}
+.p{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative;min-width:0}
+.h{font-size:10px;letter-spacing:.18em;color:var(--mut);margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.h i{flex:1;height:1px;background:var(--line)}
+.h em{font-style:normal;color:var(--cy)}
+#score{grid-row:1 / span 2;overflow:auto;min-height:0}
+#chartP{grid-column:2}
+#vortexP{grid-column:2;grid-row:2;padding:0;overflow:hidden;min-height:420px}
+#resP{grid-column:3;grid-row:1 / span 2;overflow:auto;min-height:0}
+#vaultP{grid-column:1 / span 2;grid-row:4;display:grid;grid-template-columns:320px 1fr;gap:12px}
+#termP{grid-column:3;grid-row:4}
+#luckP{grid-column:1 / -1;grid-row:3;display:grid;grid-template-columns:320px 1fr;gap:20px}
+.lrow{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:12px;align-items:center;height:34px}
+.lrow .nm{font-weight:600}.lrow .rs{font-size:11px;color:var(--mut)}.lrow .rs b{color:var(--txt);font-size:15px}
+.ltrk{position:relative;height:34px}
+.ltrk i{position:absolute;display:block}
+.ltrk .w{top:15px;height:4px;border-radius:2px;background:rgba(125,138,166,.28)}
+.ltrk .q{top:12px;height:10px;border-radius:3px;background:rgba(125,138,166,.45)}
+.ltrk .md{top:9px;height:16px;width:2px;background:var(--txt);opacity:.7}
+.ltrk .vo{top:0;bottom:0;width:0;border-left:1px dashed var(--am)}
+.ltrk .me{top:10px;width:14px;height:14px;border-radius:50%;margin-left:-7px;box-shadow:0 0 0 2px var(--pan)}
+.lax{position:relative;height:16px;color:var(--mut);font-size:10px}.lax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.kv div{border:1px solid var(--line);border-radius:7px;padding:7px 8px}
+.kv small{display:block;color:var(--mut);font-size:9px;letter-spacing:.14em;margin-bottom:3px}
+.kv b{font-size:15px}
+.bar{height:6px;border-radius:4px;background:#111a2b;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--vi))}
+.bot{display:grid;grid-template-columns:10px 1fr auto;gap:2px 8px;align-items:center;padding:7px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.bot:hover{background:rgba(92,200,255,.05)}
+.bot .d{width:9px;height:9px;border-radius:50%}
+.bot .n{font-weight:600}.bot .r{text-align:right;font-weight:700}
+.bot .m{grid-column:2 / span 2;color:var(--mut);font-size:10px}
+.up{color:var(--up)}.dn{color:var(--dn)}.fl{color:var(--gy)}
+#chart,#vault{width:100%;display:block}
+#chart{height:170px}
+#vc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vlab{position:absolute;pointer-events:none;font-size:10px;line-height:1.3;color:var(--mut);white-space:nowrap;transform:translate(-100%,-50%);text-align:right;padding-right:8px}
+.vlab b{display:block;color:var(--txt);font-size:10.5px}
+.vlab.flip{transform:translate(0,-50%);text-align:left;padding-right:0;padding-left:12px}
+.slab{position:absolute;pointer-events:none;font-size:10px;font-weight:700;transform:translate(-50%,-130%);text-shadow:0 0 6px #000}
+.vhud{position:absolute;left:12px;top:10px;pointer-events:none}
+.vhud .h{margin:0}
+.vhud .c{font-size:11px;color:var(--mut);margin-top:4px}.vhud .c b{color:var(--cy)}
+.vleg{position:absolute;right:12px;bottom:10px;pointer-events:none;text-align:right;color:var(--mut);font-size:10px;line-height:1.6}
+.tip{position:fixed;z-index:20;pointer-events:none;background:#0b1220;border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:11px;display:none;max-width:240px}
+#tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.tile{min-width:0;overflow:hidden;border-radius:5px;padding:6px 2px;text-align:center;cursor:pointer;border:1px solid transparent;font-size:10px;line-height:1.35}
+.tile b{display:block;font-size:11px}
+.tile.u{background:rgba(62,230,168,.13);border-color:rgba(62,230,168,.45);color:var(--up)}
+.tile.d{background:rgba(255,92,122,.13);border-color:rgba(255,92,122,.45);color:var(--dn)}
+.tile.f{background:rgba(154,165,184,.08);border-color:rgba(154,165,184,.25);color:var(--gy)}
+.tile small{display:block;color:var(--mut);font-size:9px}
+.alert{margin-top:12px;border-left:2px solid var(--am);padding:5px 8px;color:var(--am);font-size:10.5px;line-height:1.45}
+.alert.g{border-color:var(--up);color:var(--up)}
+#vault{height:230px;cursor:pointer}
+.vnote{color:var(--mut);line-height:1.6;font-size:11px}
+.vnote b{color:var(--txt)}
+#term{height:230px;overflow:hidden;font-size:10.5px;line-height:1.55;color:#9fb0cc}
+#term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#term .t{color:#4f5d78}#term .k{font-weight:700}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#070b14;border-left:1px solid var(--line);z-index:30;padding:20px;overflow:auto;transform:translateX(105%);transition:.3s}
+#panel.on{transform:none}
+#panel .x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+#panel h2{font-size:22px;margin-bottom:4px}
+#panel h3{font-size:10px;letter-spacing:.16em;color:var(--mut);margin:16px 0 6px}
+#panel p{line-height:1.55;color:#c4cee2;font-size:12px;font-family:-apple-system,system-ui,sans-serif}
+#panel table{width:100%;border-collapse:collapse}#panel td{padding:4px 0;border-bottom:1px dashed var(--line)}#panel td:last-child{text-align:right}
+.hrow{display:grid;grid-template-columns:10px 1fr auto auto;gap:6px;align-items:center;padding:6px 2px;border-bottom:1px dashed var(--line);font-size:11px}
+.hrow .d{width:8px;height:8px;border-radius:50%}.hrow b{font-weight:700}.hrow small{color:var(--mut);font-size:9.5px}
+.hnote{color:var(--mut);font-size:10.5px;line-height:1.5;margin-top:6px}
+.soon{display:grid;grid-template-columns:64px 1fr;gap:6px;padding:5px 2px;font-size:11px;border-bottom:1px dashed var(--line)}
+.soon span:first-child{color:var(--am);font-weight:700}
+.foot{padding:8px 16px 16px;color:var(--mut);font-size:10px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr 1fr;grid-template-rows:none}#score,#resP{overflow:visible}#score{grid-row:auto;grid-column:1}#chartP{grid-column:2}#vortexP{grid-column:1 / span 2;grid-row:auto;min-height:60vh}#resP{grid-column:1;grid-row:auto}#termP{grid-column:2;grid-row:auto}#vaultP,#luckP{grid-column:1 / span 2;grid-row:auto}}
+@media (max-width:700px){.vleg .more{display:none}.grid{grid-template-columns:1fr;padding:8px}#score,#chartP,#vortexP,#resP,#termP,#vaultP,#luckP{grid-column:1}#vaultP,#luckP{grid-template-columns:minmax(0,1fr)}.lrow{grid-template-columns:84px minmax(0,1fr) 84px;height:44px;font-size:11px}.vlab{display:none}.top{gap:8px}}
+@media (prefers-reduced-motion:reduce){.tape div{animation:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand">YR SIGNAL DESK</div>
+  <nav class="nav"><a href="index.html">Home</a><a class="on" href="results.html">Results</a><a href="agents.html">Meet the agents</a><a href="timeline.html">Timeline</a><a href="atlas.html">Atlas</a></nav>
+  <span class="pill">PAPER TRADES ONLY</span>
+  <span class="pill" id="riskPill">RISK ·</span>
+  <span class="pill" id="demoPill" hidden>DEMO NUMBERS</span>
+  <span class="sp"></span>
+  <span class="clock" id="clock"></span>
+  <button class="run" id="runBtn">REPLAY THE RUN</button>
+</div>
+<div class="tape"><div id="tape"></div></div>
+
+<div class="grid">
+  <section class="p" id="score">
+    <div class="h">SCOREBOARD <i></i></div>
+    <div style="color:var(--mut);font-size:10px" id="deskLbl">AI DESK VS VOO</div>
+    <div class="big" id="deskBig">+0.00</div>
+    <div style="color:var(--mut);font-size:10px" id="verdictTxt">VERDICT · too early</div>
+    <div class="bar"><i id="weekBar" style="width:8%"></i></div>
+    <div style="color:var(--mut);font-size:10px;margin:4px 0 10px" id="weekTxt">Week 1 of 12 before a verdict</div>
+    <div class="kv">
+      <div><small>AI STOCKS</small><b id="kPicks">0</b></div>
+      <div><small>AHEAD OF VOO</small><b id="kAhead">0</b></div>
+      <div><small>DATA POINTS</small><b id="kCalls">0</b></div>
+      <div><small>NUMBERS TRACED</small><b id="kTrace">0</b></div>
+      <div><small>MEDIAN EDGE</small><b id="kMedian">0</b></div>
+      <div><small>BIGGEST OUTLIER</small><b id="kOutlier" style="font-size:12px">—</b></div>
+    </div>
+    <div class="h">THE BOTS <i></i></div>
+    <div id="bots"></div>
+    <div id="alerts"></div>
+  </section>
+
+  <section class="p" id="chartP">
+    <div class="h">BOT LINES <i></i><em id="chartNote"></em><button class="mini" id="replay">▶ replay</button></div>
+    <canvas id="chart"></canvas>
+  </section>
+
+  <section class="p" id="vortexP">
+    <canvas id="vc"></canvas>
+    <div id="vlabs"></div>
+    <div class="vhud"><div class="h">THE INTAKE <em>colour mix = share of paper positions ahead of VOO</em></div><div class="c">ingested <b id="ing">0</b> · run <b id="runId">2026-W49</b></div></div>
+    <div class="vleg">spikes = each bot's picks · height = gap vs VOO<br><span class="up">green ahead</span> · <span class="dn">red behind</span> · <span class="fl">grey flat</span><br><span class="more">names = 10 biggest moves · drag to orbit<br>point at or click any spike<br>click a bot on the left to fly in</span></div>
+  </section>
+
+  <section class="p" id="resP">
+    <div class="h">RESULTS <i></i><em>latest 25</em></div>
+    <div id="tiles"></div>
+    <div class="h" id="h2hH" style="margin-top:14px"></div>
+    <div id="h2h"></div>
+    
+    <div class="h" id="lagH" style="margin-top:14px" hidden>WHY PICKS LAGGED <i></i></div>
+    <div class="vnote" id="lag"></div>
+    <div class="h" style="margin-top:14px">HOW TO READ <i></i></div>
+    <div class="vnote">Each tile is one paper position: the bot that holds it, the % move since its pick-day price, and the gap vs VOO over the same days. VOO is a fund that tracks the S&amp;P 500. No dollars anywhere. "Numbers traced" means a write-up matches the saved scanner data, not that the data itself was verified; the scanner's exact definitions are not confirmed.</div>
+  </section>
+
+  <section class="p" id="luckP" hidden>
+    <div>
+      <div class="h">SKILL OR LUCK? <i></i></div>
+      <div class="vnote" id="luckNote"></div>
+    </div>
+    <div id="luck"></div>
+  </section>
+
+  <section class="p" id="vaultP">
+    <div>
+      <div class="h">THE VAULT <i></i></div>
+      <div class="vnote" id="vaultNote">One loop per week, Monday at the top. Each dot is a daily mark of the AI desk: <span class="up">green</span> ahead of VOO, <span class="dn">red</span> behind. Faint dots are marks still to come. Twelve loops = enough weeks for the verdict test. Click a dot to open that day.</div>
+    </div>
+    <canvas id="vault"></canvas>
+  </section>
+
+  <section class="p" id="termP">
+    <div class="h">LIVE TAPE <i></i><em>from the run records</em></div>
+    <div id="term"></div>
+  </section>
+</div>
+<div class="foot">YR Signal Desk prototype. Paper trades and price moves only (dividends not counted), not financial advice. The agents cannot place trades; a person makes every real decision.</div>
+
+<div class="tip" id="tip"></div>
+<aside id="panel"><button class="x" id="px">×</button><div id="pbody"></div></aside>
+
+<script>
+(function(){
+  function show(msg){
+    if(window.__ready||document.getElementById('sdFail'))return;
+    var d=document.createElement('div');d.id='sdFail';
+    d.style.cssText='position:fixed;inset:0;z-index:99999;background:#05070d;color:#cfe3ff;font:14px/1.6 ui-monospace,Menlo,monospace;padding:40px;overflow:auto';
+    d.innerHTML='<h2 style="color:#ffb547;margin:0 0 12px">YR Signal Desk did not finish loading</h2><p>'+msg+'</p><p style="color:#8aa">Try a hard refresh (Cmd+Shift+R). If it keeps failing, the console (Cmd+Option+J) has the first error.</p><button onclick="location.reload()" style="padding:8px 16px;background:#5cc8ff;border:0;border-radius:6px;font:inherit;cursor:pointer">Reload</button>';
+    document.body.appendChild(d);
+  }
+  window.addEventListener('error',function(e){show('Error: '+String(e.message||e.error||'unknown').replace(/</g,'&lt;'))});
+  window.addEventListener('unhandledrejection',function(e){show('Error: '+String((e.reason&&e.reason.message)||e.reason||'unknown').replace(/</g,'&lt;'))});
+  setTimeout(function(){if(!window.__ready)show('The page started but nothing was drawn after 8 seconds (data or 3D library did not load).')},8000);
+})();
+</script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const QP=new URLSearchParams(location.search),DEMO=QP.get('demo')==='1';
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const $=id=>document.getElementById(id);
+const LEDGER=await get('data/records/paper/ledger.json');
+const WEEKS=[...new Set(((LEDGER&&LEDGER.fills)||[]).map(f=>f.snapshot_id.slice(0,8)))].sort();
+const QID=QP.get('id'),SID=/^\d{4}-W\d{2}$/.test(QID||'')?QID:WEEKS[WEEKS.length-1]||'2026-W49';
+const [BOARD,HIST0,ALERTS,REC,SURV,DESK,DEB,SNAP,PRICES,LUCK]=await Promise.all([
+  get('data/records/paper/board.json'),get('data/records/paper/history.json'),
+  get('data/records/paper/alerts.json'),get(`data/records/${SID}.json`),get(`data/records/preview/${SID}-survey.json`),
+  get(`data/records/desk/${SID}.json`),get(`data/records/preview/${SID}-debate.json`),get(`data/snapshots/${SID}.json`),
+  get(`data/snapshots/prices/${SID}.json`),get('data/records/paper/luck.json')]);
+$('runId').textContent=SID;
+const arr=x=>Array.isArray(x)?x:(x&&(x.picks||x.records))||[];
+
+/* ---------- bots (paper-trader books) ---------- */
+const BOTS=[
+  {id:'desk',name:'AI Desk',sub:'research picks the review team passed',c:'#5cc8ff'},
+  {id:'survey',name:'Survey Bot',sub:'picks from a private research brief',c:'#ffb547'},
+  {id:'research_all',name:'Research Bot',sub:'all research picks, before review',c:'#a78bfa'},
+  {id:'lifestyle',name:'Lifestyle Bot',sub:'higher-risk picks, from 11/30',c:'#2dd4bf'},
+  {id:'momentum',name:'Momentum Bot',sub:'trend only baseline',c:'#ff8fd8'},
+  {id:'monkey',name:'Random Monkey',sub:'random baseline',c:'#9aa5b8'},
+
+  {id:'voo',name:'VOO',sub:'the target to beat',c:'#ffffff'}];
+const BOT=Object.fromEntries(BOTS.map(b=>[b.id,b]));
+
+/* ---------- pick info (writer, skeptic, debate) ---------- */
+const INFO={};
+for(const p of [...arr(REC),...arr(SURV),...((DESK&&DESK.momentum)||[])]){
+  const k=p.symbol;(INFO[k]=INFO[k]||{symbol:k,picks:[]}).picks.push(p)}
+const LIFE=await get(`data/records/preview/${SID}-lifestyle.json`);
+for(const p of arr(LIFE))(INFO[p.symbol]=INFO[p.symbol]||{symbol:p.symbol,picks:[]}).picks.push(p);
+for(const w of WEEKS.filter(w=>w!==SID).reverse()){
+  const [r,v,l,k]=await Promise.all([get(`data/records/${w}.json`),get(`data/records/preview/${w}-survey.json`),get(`data/records/preview/${w}-lifestyle.json`),get(`data/records/desk/${w}.json`)]);
+  for(const p of [...arr(r),...arr(v),...arr(l),...((k&&k.momentum)||[])])(INFO[p.symbol]=INFO[p.symbol]||{symbol:p.symbol,picks:[]}).picks.push(p)}
+for(const d of arr(DEB)){(INFO[d.symbol]=INFO[d.symbol]||{symbol:d.symbol,picks:[]}).debate=d}
+
+/* ---------- history: real marks, or labelled demo walk ---------- */
+let HIST=(HIST0&&HIST0.points)||[];
+if(DEMO){$('demoPill').hidden=false;HIST=demoHistory(HIST[0])}
+function demoHistory(p0){
+  if(!p0)return [];let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  const out=[p0],syms={};for(const b in p0.books)for(const q of p0.books[b].positions)syms[q.symbol]=0;
+  const drift={};for(const k in syms)drift[k]=(rnd()-.5)*.25;
+  const d=new Date(p0.as_of+'T12:00:00Z');let voo=0;
+  for(let i=0;i<22;i++){
+    do d.setUTCDate(d.getUTCDate()+1);while([0,6].includes(d.getUTCDay()));
+    voo+=(rnd()-.47)*.9;for(const k in syms)syms[k]+=drift[k]+(rnd()-.5)*1.6;
+    const books={};for(const b in p0.books){
+      const pos=p0.books[b].positions.map(q=>({symbol:q.symbol,snapshot_id:q.snapshot_id,pct:b==='voo'?voo:syms[q.symbol]}));
+      books[b]={pct:pos.reduce((a,q)=>a+q.pct,0)/Math.max(1,pos.length),positions:pos}}
+    out.push({as_of:d.toISOString().slice(0,10),books})}
+  return out}
+const LAST=HIST[HIST.length-1]||{books:{}};
+const vooAt=pt=>((pt.books.voo||{}).pct)||0;
+// VOO over the same days as a pick. Side runs start at their own VOO price, kept in ledger.bench_refs.
+const VFILL=((LEDGER&&LEDGER.fills)||[]).filter(f=>f.book==='voo'),VREF=(LEDGER&&LEDGER.bench_refs)||{};
+function vooFor(sid,pt){const vp=((pt.books.voo||{}).positions)||[],own=vp.find(q=>q.snapshot_id===sid);if(own)return own.pct;
+  const q=vp[0],f=q&&VFILL.find(x=>x.snapshot_id===q.snapshot_id);if(!f||!VREF[sid])return vooAt(pt);
+  return (f.index*(1+q.pct/100)/VREF[sid]-1)*100}
+// each weekly sleeve counts once, however many picks it holds (same rule as bots/paper_trader.py)
+function bookVs(id,pt){const bk=pt.books[id];if(!bk||!bk.positions.length)return 0;if(bk.vs_voo!=null)return bk.vs_voo;const w=[...new Set(bk.positions.map(q=>q.snapshot_id))];return bk.pct-w.reduce((a,x)=>a+vooFor(x,pt),0)/w.length}
+
+/* positions now, with gap vs VOO */
+const POS=[];
+for(const b of BOTS){if(b.id==='voo')continue;const bk=LAST.books[b.id];if(!bk)continue;
+  for(const q of bk.positions)POS.push({bot:b.id,symbol:q.symbol,pct:q.pct,vs:q.pct-vooFor(q.snapshot_id,LAST),sid:q.snapshot_id})}
+const sgn=v=>v>0.05?'u':v<-0.05?'d':'f';
+const f2=v=>v==null||isNaN(v)?'n/a':(v>=0?'+':'')+v.toFixed(2);
+
+/* ---------- counts of real calls from the run ---------- */
+const cands=(SNAP&&SNAP.candidates)||[];
+const nPrices=Object.keys((PRICES&&PRICES.pick_day_prices)||{}).length;
+let traced=0,tracedOf=0;
+for(const p of [...arr(REC),...arr(SURV),...arr(LIFE)]){const m=/(\d+) of (\d+)/.exec((p.review||{}).fact_check_note||'');if(m){traced+=+m[1];tracedOf+=+m[2]}}
+for(const d of arr(DEB))for(const s of ['bull','bear']){const m=/(\d+) of (\d+)/.exec((d[s]||{}).note||'');if(m){traced+=+m[1];tracedOf+=+m[2]}}
+const nWriter=arr(REC).filter(p=>p.lane==='research').length+arr(SURV).length+arr(LIFE).length;
+const SOURCES=[
+  {id:'scan',name:'Robinhood scanner',n:cands.length,note:`${cands.length} candidates from 2 scans`,c:'#5cc8ff'},
+  {id:'quote',name:'Price quotes',n:nPrices,note:`${nPrices} pick-day closes`,c:'#7ee0ff'},
+  {id:'fund',name:'Fundamentals',n:cands.length,note:'ROE, margin, P/E, RSI',c:'#a78bfa'},
+  {id:'regime',name:'Macro regime',n:3,note:'FRED, approximate',c:'#ffb547'},
+  {id:'writer',name:'Writer + Skeptic',n:nWriter*2,note:`${nWriter*2} haiku calls`,c:'#ffd37a'},
+  {id:'debate',name:'Bull vs Bear',n:arr(DEB).length*2,note:`${arr(DEB).length*2} haiku calls`,c:'#ff8fd8'},
+  {id:'fact',name:'Fact checker',n:tracedOf,note:`${traced} of ${tracedOf} numbers traced`,c:'#3ee6a8'}];
+const totalCalls=SOURCES.reduce((a,s)=>a+s.n,0);
+
+/* ---------- top bar, tape, scoreboard ---------- */
+const lvl=(ALERTS&&ALERTS.level)||'green';
+$('riskPill').textContent='RISK · '+lvl.toUpperCase();$('riskPill').className='pill '+(lvl==='green'?'gr':lvl==='red'?'rd':'am');
+const tapeSyms=[...new Set(POS.map(p=>p.symbol))];
+$('tape').innerHTML=tapeSyms.map(s=>{const p=POS.find(q=>q.symbol===s);return `<span><b>${s}</b><span class="${p.pct>0.05?'up':p.pct<-0.05?'dn':'fl'}">${f2(p.pct)}%</span></span>`}).join('')+`<span><b>VOO</b>${f2(vooAt(LAST))}%</span><span>marked ${LAST.as_of||'not yet'}</span>`;
+
+function ET(){const s=new Date().toLocaleString('en-US',{timeZone:'America/New_York'});return new Date(s)}
+/*NEXTCLOSE*/function nextClose(n){const tgt=new Date(n);tgt.setHours(16,0,0,0);for(let g=0;g<14&&(tgt<=n||[0,6].includes(tgt.getDay()));g++)tgt.setDate(tgt.getDate()+1);return tgt}/*END_NEXTCLOSE*/
+function tick(){try{
+  const n=ET(),hm=n.getHours()*60+n.getMinutes(),wd=n.getDay(),open=wd>0&&wd<6&&hm>=570&&hm<960;
+  const tgt=nextClose(n);
+  const ms=tgt-n,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+  $('clock').innerHTML=`ET <b>${n.toTimeString().slice(0,5)}</b> · market <b>${open?'OPEN':'CLOSED'}</b> · next close in <b>${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</b>`}catch(e){console.error('clock',e)}}
+$('clock').innerHTML=`SNAPSHOT · prices as of <b>${LAST.as_of||''}</b> · not updated live`;
+
+const deskVs=bookVs('desk',LAST);
+$('deskBig').textContent=f2(deskVs)+' pts';$('deskBig').className='big '+({u:'up',d:'dn',f:'fl'})[sgn(deskVs)];
+const AI=new Set(['desk','survey','research_all','lifestyle']),UNIQ=[...new Map(POS.filter(p=>AI.has(p.bot)&&p.pct!=null).map(p=>[p.sid+p.symbol,p])).values()];
+$('kPicks').textContent=UNIQ.length;$('kAhead').textContent=UNIQ.filter(p=>p.vs>0.05).length+' / '+UNIQ.length;
+$('kTrace').textContent=`${traced}/${tracedOf}`;
+/* median edge: robust to a single outlier skewing the win-rate count above */
+const vsSorted=[...UNIQ.map(p=>p.vs)].sort((a,b)=>a-b);
+const median=vsSorted.length?(vsSorted.length%2?vsSorted[(vsSorted.length-1)/2]:(vsSorted[vsSorted.length/2-1]+vsSorted[vsSorted.length/2])/2):0;
+$('kMedian').textContent=f2(median)+' pts';$('kMedian').className=({u:'up',d:'dn',f:'fl'})[sgn(median)];
+const outlier=UNIQ.length?UNIQ.reduce((a,p)=>Math.abs(p.vs)>Math.abs(a.vs)?p:a):null;
+if(outlier){const ob=BOTS.find(b=>b.id===outlier.bot);$('kOutlier').textContent=`${outlier.symbol} ${f2(outlier.pct)}% (${ob?ob.name:outlier.bot})`;$('kOutlier').className=({u:'up',d:'dn',f:'fl'})[sgn(outlier.vs)]}
+const weeks=Math.max(1,...Object.values((BOARD&&BOARD.books)||{}).map(b=>b.weeks||1));
+$('deskLbl').textContent='AI DESK VS VOO · prices marked '+((typeof LAST!=='undefined'&&LAST&&LAST.as_of)||'not yet');$('weekBar').style.width=Math.min(100,weeks/12*100)+'%';$('weekTxt').textContent=`Week ${weeks} of 12 before a verdict · ${(BOARD&&BOARD.books&&BOARD.books.desk&&BOARD.books.desk.positions||[]).length} desk stock(s) scored`;
+const vd=(BOARD&&BOARD.verdicts&&BOARD.verdicts.desk)||{label:'too early'};$('verdictTxt').textContent='VERDICT · '+vd.label+' · weekly groups overlap, so this test can look more certain than it is';
+$('bots').innerHTML=BOTS.filter(b=>LAST.books[b.id]).map(b=>{const bk=LAST.books[b.id]||{pct:0};const v=b.id==='voo'?bk.pct:bookVs(b.id,LAST);
+  return `<div class="bot" data-bot="${b.id}"><span class="d" style="background:${b.c}"></span><span class="n">${b.name}</span><span class="r ${({u:'up',d:'dn',f:'fl'})[sgn(v)]}">${f2(v)}${b.id==='voo'?'%':' pts'}</span><span class="m">${b.sub} · ${(bk.positions||[]).length} held${(bk.positions||[]).length<3&&b.id!=='voo'?' · tiny sample':''}</span></div>`}).join('');
+const AL=(ALERTS&&ALERTS.alerts)||[],alRow=a=>`<div class="alert">${a.rule} · ${a.text}</div>`;
+$('alerts').innerHTML=AL.slice(0,3).map(alRow).join('')+(AL.length>3?`<details><summary style="cursor:pointer;color:var(--mut);font-size:10px">${AL.length-3} more flags</summary>${AL.slice(3).map(alRow).join('')}</details>`:'')||'<div class="alert g">No risk flags</div>';
+$('chartNote').textContent=HIST.length<2?'first mark pending':`${HIST.length} marks`;
+
+/* ---------- skill or luck: the bot's portfolio among every one it could have picked ---------- */
+if(LUCK&&!DEMO&&Object.keys(LUCK.books||{}).length){
+  const L=Object.entries(LUCK.books).filter(([id])=>BOT[id]).sort((a,b)=>b[1].beats_pct-a[1].beats_pct);
+  const vals=L.flatMap(([,x])=>[x.range.p5,x.range.p95,x.pct]).concat(LUCK.voo_pct),lo=Math.min(...vals)-.6,hi=Math.max(...vals)+.6,P=v=>(v-lo)/(hi-lo)*100;
+  $('luckP').hidden=false;
+  const d=LUCK.books.desk,se=LUCK.screen_effect;
+  $('luckNote').innerHTML=`The scans gave the bots <b>${LUCK.pool_size} stocks</b>. We scored every portfolio of the same size they could have picked from them. The dot is what the bot really picked. <b>50% is a coin flip.</b>`
+    +(d?`<br><br><span style="color:var(--am)">First week only, not the running score.</span> AI Desk: <b>${f2(d.pct-LUCK.voo_pct)} pts</b> vs VOO. The scans' pool gave <b>${f2(se)}</b>, the Desk's own choice added <b>${f2(d.pick_effect)}</b>.`:'')
+    +`<br><br>Picks from ${LUCK.snapshot_id}, scored ${LUCK.as_of}. This is not proof of anything yet.`;
+  const tk=[];const ts=innerWidth<700?4:2;for(let v=Math.ceil(lo/ts)*ts;v<=hi;v+=ts)tk.push(v);
+  $('luck').innerHTML=L.map(([id,x])=>{const r=x.range;return `<div class="lrow" title="${x.symbols.join(', ')}: ${f2(x.pct)}%. Middle half of portfolios: ${f2(r.p25)}% to ${f2(r.p75)}%"><span class="nm">${BOT[id].name}</span>`
+    +`<div class="ltrk"><i class="w" style="left:${P(r.p5)}%;width:${P(r.p95)-P(r.p5)}%"></i><i class="q" style="left:${P(r.p25)}%;width:${P(r.p75)-P(r.p25)}%"></i><i class="md" style="left:${P(r.p50)}%"></i><i class="vo" style="left:${P(LUCK.voo_pct)}%"></i><i class="me" style="left:${P(x.pct)}%;background:${BOT[id].c}"></i></div>`
+    +`<span class="rs">beats <b>${Math.round(x.beats_pct)}%</b> of ${x.portfolios.toLocaleString()}</span></div>`}).join('')
+    +`<div class="lrow" style="height:18px"><span></span><div class="lax">${tk.map(v=>`<span style="left:${P(v)}%">${v>0?'+':''}${v}%</span>`).join('')}</div><span></span></div>`
+    +`<div class="vnote" style="font-size:10px">thin bar: 90% of portfolios · thick bar: middle half · white line: the median · <span style="color:var(--am)">dashed: VOO</span></div>`}
+
+/* ---------- counter of ingested calls (animated) ---------- */
+let ingested=0;const bumpIng=()=>{ingested++;$('ing').textContent=ingested.toLocaleString();$('kCalls').textContent=Math.min(ingested,totalCalls)+' / '+totalCalls};
+
+
+const LSNAP=await get(`data/snapshots/${SID}-lifestyle.json`);
+$('h2h').hidden=$('h2hH').hidden=true;
+/* ---------- coming up (private view only) ---------- */
+
+
+/* ---------- results tiles ---------- */
+const latest=[...POS].sort((a,b)=>(b.sid||'').localeCompare(a.sid||'')||Math.abs(b.vs)-Math.abs(a.vs)).slice(0,25);
+$('tiles').innerHTML=latest.map((p,i)=>`<div class="tile ${sgn(p.vs)}" data-i="${i}"><b>${p.symbol}</b>${f2(p.pct)}%<small>${BOT[p.bot].name.split(' ')[0]} · ${f2(p.vs)}</small></div>`).join('');
+$('tiles').onclick=e=>{const t=e.target.closest('.tile');if(t)openPick(latest[+t.dataset.i].symbol)};
+$('bots').onclick=e=>{const t=e.target.closest('.bot');if(t)focusBot(t.dataset.bot)};
+
+/* ---------- price chart (bot lines vs VOO target) ---------- */
+const cv=$('chart'),cx=cv.getContext('2d');let REP=0;$('replay').onclick=()=>{REP=performance.now()};
+function drawChart(t){
+  const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio);if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  const pts=HIST.length?HIST:[{as_of:'',books:{}}],n=pts.length;
+  let lo=-1,hi=1;for(const p of pts)for(const b in p.books){lo=Math.min(lo,p.books[b].pct);hi=Math.max(hi,p.books[b].pct)}
+  const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
+  const L=44,R=W-70,T=10,B=H-20,X=i=>n<2?L+(R-L)*(i?1:0):L+(R-L)*i/(n-1),Y=v=>B-(v-lo)/(hi-lo)*(B-T);
+  cx.strokeStyle='rgba(110,140,190,.12)';cx.fillStyle='#4f5d78';cx.font='10px ui-monospace,monospace';cx.lineWidth=1;
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);cx.beginPath();cx.moveTo(L,y);cx.lineTo(R,y);cx.stroke();cx.fillText(f2(v)+'%',2,y+3)}
+  if(n>1){cx.fillText(pts[0].as_of.slice(5),L,H-4);cx.fillText(pts[n-1].as_of.slice(5),R-30,H-4)}
+  const ends=[];let k=1;if(REP){k=Math.min(1,(performance.now()-REP)/6000);if(k>=1)REP=0}
+  const line=(id,c,dash,w)=>{cx.save();cx.setLineDash(dash);cx.strokeStyle=c;cx.lineWidth=w;cx.shadowColor=c;cx.shadowBlur=dash.length?0:10;cx.beginPath();cx.rect(0,0,k<1?L+(R-L)*k:W,H);cx.clip();cx.beginPath();
+    const ys=pts.map(p=>p.books[id]&&p.books[id].pct!=null?p.books[id].pct:null);if(ys.every(v=>v===null)){cx.restore();return Y(0)}const ex=n<2?[ys[0],ys[0]]:ys;let pen=false;ex.forEach((v,i)=>{if(v===null)return;const x=X(i),y=Y(v);pen?cx.lineTo(x,y):cx.moveTo(x,y);pen=true});cx.stroke();cx.restore();
+    const yv=Y(ex[ex.length-1]??0);ends.push({y:yv,c,t:id==='voo'?'VOO target':BOT[id].name.split(' ')[0]});return yv};
+  for(const b of BOTS)if(b.id!=='voo')line(b.id,b.c,[],b.id==='desk'?2.4:1.3);
+  line('voo','#ffb547',[5,4],1.4);
+  // end labels: keep 11px apart, then slide the stack back inside the chart
+  ends.sort((a,b)=>a.y-b.y);ends.forEach((e,i)=>{e.ly=i?Math.max(e.y,ends[i-1].ly+11):e.y});
+  for(let i=ends.length-1,max=H-4;i>=0;i--){ends[i].ly=Math.min(ends[i].ly,max);max=ends[i].ly-11}
+  if(k<1){cx.fillStyle='#cdd6e8';cx.fillText(pts[Math.round(k*(n-1))].as_of,L+8,T+10);return}
+  for(const e of ends){cx.fillStyle=e.c;cx.fillText(e.t,R+8,e.ly+3)}
+  const yd=Y(((LAST.books.desk||{}).pct)||0),pr=3+2*Math.abs(Math.sin(t*3));cx.fillStyle='#5cc8ff';cx.shadowColor='#5cc8ff';cx.shadowBlur=14;cx.beginPath();cx.arc(R,yd,pr,0,7);cx.fill();cx.shadowBlur=0;
+  if(n<2){cx.fillStyle='#7d8aa6';cx.fillText('All bots start level at the pick-day close. Lines move after the first daily mark.',L+8,T+14)}}
+
+/* ---------- the vortex ---------- */
+const host=$('vortexP'),vc=$('vc');
+const ren=new THREE.WebGLRenderer({canvas:vc,antialias:true,alpha:false});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setClearColor(0x04060b);
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x04060b,.022);
+const cam=new THREE.PerspectiveCamera(45,1,.1,200);cam.position.set(.6,8.5,17);
+const ctl=new OrbitControls(cam,vc);ctl.enableDamping=true;ctl.enablePan=false;ctl.enableZoom=false;ctl.minDistance=9;ctl.maxDistance=32;ctl.maxPolarAngle=Math.PI*.47;ctl.target.set(-1.4,-1.1,0);
+const RO=6,RI=.55;
+// swirling particle disc that drains to the centre
+const N=7000,g=new THREE.BufferGeometry(),a0=new Float32Array(N),aA=new Float32Array(N),aS=new Float32Array(N),aY=new Float32Array(N),aZ=new Float32Array(N);
+for(let i=0;i<N;i++){a0[i]=Math.random();aA[i]=Math.random()*Math.PI*2;aS[i]=.35+Math.random()*.9;aY[i]=(Math.random()-.5);aZ[i]=.6+Math.random()*1.8}
+g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));
+for(const [k,v] of Object.entries({a0,aA,aS,aY,aZ}))g.setAttribute(k,new THREE.BufferAttribute(v,1));
+const share=POS.length?POS.filter(p=>p.vs>0.05).length/POS.length:.5,flat=POS.every(p=>Math.abs(p.vs)<=.05);
+const U={uT:{value:0},uBoost:{value:0},uUp:{value:flat?-1:share}};
+const disc=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.NormalBlending,
+vertexShader:`attribute float a0,aA,aS,aY,aZ;uniform float uT,uBoost,uUp;varying vec3 vC;varying float vA;
+void main(){float k=fract(a0+uT*.018*aS*(1.+uBoost*2.5));float r=mix(${RO.toFixed(1)},${RI.toFixed(2)},pow(k,1.6));
+float ang=aA+uT*aS*.25+5.5/(r+.4);float y=-3.2*pow(1.-r/${RO.toFixed(1)},2.2)+aY*.35*(r/${RO.toFixed(1)})+sin(ang*4.+uT)*.06;
+vec3 p=vec3(cos(ang)*r,y,sin(ang)*r);vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aZ*(1.+uBoost*.4)*80./-mv.z;
+vec3 rim=uUp<0.?vec3(.36,.78,1.):(fract(aA*7.13)<uUp?vec3(.24,.9,.62):vec3(1.,.33,.46));rim=mix(rim,vec3(.36,.78,1.),.25*(1.-smoothstep(2.,5.,r)));vec3 core=vec3(1.,.82,.45);
+vC=mix(core,rim,smoothstep(.6,4.5,r));vA=smoothstep(${RI.toFixed(2)},1.4,r)*smoothstep(${RO.toFixed(1)},${(RO-1.2).toFixed(1)},r)*.5;}`,
+fragmentShader:`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.0,d));}`}));
+scene.add(disc);
+// glowing core + rings
+const glowTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,230,180,1)');gr.addColorStop(.25,'rgba(255,181,71,.6)');gr.addColorStop(1,'rgba(255,181,71,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)})();
+const core=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,depthWrite:false}));core.position.y=-3;core.scale.setScalar(3.2);scene.add(core);
+for(const [r,o] of [[RO+.15,.35],[RO+.9,.18],[3.2,.12]]){const m=new THREE.Mesh(new THREE.RingGeometry(r,r+.025,160),new THREE.MeshBasicMaterial({color:0x5cc8ff,transparent:true,opacity:o,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));m.rotation.x=-Math.PI/2;m.position.y=r>4?0:-1.2;scene.add(m)}
+// spikes: one per paper position, grouped by bot around the rim
+const spikes=[],arcs={},labHost=$('vlabs');const botsWithPos=BOTS.filter(b=>POS.some(p=>p.bot===b.id));
+const arcSpan=Math.PI*1.55,arcStart=-Math.PI*.78+Math.PI;// keep the left side clear for the feed lines
+let slot=0;const nSlots=POS.length+botsWithPos.length-1;
+for(const b of botsWithPos){const mine=POS.filter(p=>p.bot===b.id);const a1=arcStart+arcSpan*slot/nSlots;
+  for(const p of mine){const ang=arcStart+arcSpan*slot/nSlots,s=sgn(p.vs),col=s==='u'?0x3ee6a8:s==='d'?0xff5c7a:0x9aa5b8;
+    const h=.7+Math.min(4,Math.abs(p.vs)*.45),x=Math.cos(ang)*(RO+.35),z=Math.sin(ang)*(RO+.35);
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,h,6),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.9,blending:THREE.AdditiveBlending}));
+    m.position.set(x,h/2*(s==='d'?-1:1),z);scene.add(m);
+    const tip=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:col,blending:THREE.AdditiveBlending,depthWrite:false}));tip.scale.setScalar(.55);tip.position.set(x,h*(s==='d'?-1:1),z);scene.add(tip);
+    const base=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:new THREE.Color(b.c)}));base.position.set(x,0,z);scene.add(base);
+    const el=document.createElement('div');el.className='slab';el.style.color=b.c;el.textContent=p.symbol;labHost.appendChild(el);
+    spikes.push({p,tip,el,base:h,m,dot:base});slot++}
+  const a2=arcStart+arcSpan*(slot-1)/nSlots,arc=new THREE.Mesh(new THREE.RingGeometry(RO+.62,RO+.72,48,1,a1-.05,a2-a1+.1),new THREE.MeshBasicMaterial({color:new THREE.Color(b.c),transparent:true,opacity:.75,side:THREE.DoubleSide}));
+  arc.rotation.x=Math.PI/2;scene.add(arc);arcs[b.id]=arc;slot++}
+// feed lines from each data source into the rim
+const feeds=SOURCES.map((s,i)=>{const k=i/(SOURCES.length-1)-.5,start=new THREE.Vector3(-13.5,3.1-i*1.3,k*7),endA=Math.PI+k*.9,end=new THREE.Vector3(Math.cos(endA)*RO,0,Math.sin(endA)*RO);
+  const curve=new THREE.CubicBezierCurve3(start,new THREE.Vector3(-12,start.y*.7,start.z*.8),new THREE.Vector3(-8.5,.8,end.z*1.2),end);
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(80)),new THREE.LineBasicMaterial({color:new THREE.Color(s.c),transparent:true,opacity:.28}));scene.add(line);
+  const node=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:new THREE.Color(s.c),blending:THREE.AdditiveBlending,depthWrite:false}));node.position.copy(start);node.scale.setScalar(.9);scene.add(node);
+  const el=document.createElement('div');el.className='vlab';el.innerHTML=`<b style="color:${s.c}">${s.name}</b>${s.note}`;labHost.appendChild(el);
+  return {s,curve,line,start,el,rate:Math.max(.4,Math.log2(1+s.n))}});
+const totRate=feeds.reduce((a,f)=>a+f.rate,0);
+const PN=420,pg=new THREE.BufferGeometry(),pp=new Float32Array(PN*3),pc=new Float32Array(PN*3);pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+const pkt=[];const pick=()=>{let r=Math.random()*totRate;for(const f of feeds){r-=f.rate;if(r<=0)return f}return feeds[0]};
+for(let i=0;i<PN;i++){const f=pick(),c=new THREE.Color(f.s.c);pkt.push({f,u:Math.random(),v:.08+Math.random()*.12});pc.set([c.r,c.g,c.b],i*3)}
+const packets=new THREE.Points(pg,new THREE.PointsMaterial({size:.16,vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false,map:glowTex}));scene.add(packets);
+
+function resize(){const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?24:17;cam.zoom=w<600?1:.92;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(host);resize();
+const V=new THREE.Vector3();
+function place(el,v){V.copy(v).project(cam);if(V.z>1){el.style.display='none';return}el.style.display='';el.style.left=(V.x*.5+.5)*host.clientWidth+'px';el.style.top=(-V.y*.5+.5)*host.clientHeight+'px'}
+
+// spike labels that would sit on top of each other are pushed outward (up for ahead, down for behind)
+function declutter(){const done=[];
+  for(const s of [...spikes].sort((a,b)=>parseFloat(a.el.style.left)-parseFloat(b.el.style.left))){
+    if(s.el.style.display==='none')continue;
+    const x=parseFloat(s.el.style.left),w=s.p.symbol.length*7+5,dir=s.p.vs<-.05?1:-1;let y=parseFloat(s.el.style.top)+(dir>0?18:0);
+    for(let i=0;i<10&&done.some(d=>Math.abs(d.x-x)<(d.w+w)/2&&Math.abs(d.y-y)<12);i++)y+=12*dir;
+    done.push({x,y,w});s.el.style.top=y+'px'}}
+// only the biggest moves are labelled (one per stock); every other spike names itself on hover
+{const seen=new Set(),top=[...spikes].sort((a,b)=>Math.abs(b.p.vs)-Math.abs(a.p.vs)).filter(s=>!seen.has(s.p.symbol)&&seen.add(s.p.symbol)).slice(0,10);
+  for(const s of spikes)s.el.style.visibility=top.includes(s)?'':'hidden'}
+// hover + click on spikes
+const tip=$('tip');let hover=null;
+vc.addEventListener('pointermove',e=>{const r=vc.getBoundingClientRect();hover=null;let best=18;
+  for(const s of spikes){if(focus&&s.p.bot!==focus)continue;V.copy(s.tip.position).project(cam);const x=(V.x*.5+.5)*r.width,y=(-V.y*.5+.5)*r.height,d=Math.hypot(x-(e.clientX-r.left),y-(e.clientY-r.top));if(d<best){best=d;hover=s}}
+  if(hover){const p=hover.p;tip.style.display='block';tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+10+'px';tip.innerHTML=`<b>${p.symbol}</b> · ${BOT[p.bot].name}<br>${f2(p.pct)}% since pick · ${f2(p.vs)} vs VOO`;vc.style.cursor='pointer'}else{tip.style.display='none';vc.style.cursor=''}});
+vc.addEventListener('pointerleave',()=>{tip.style.display='none'});
+let down=null;vc.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+vc.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5&&hover)openPick(hover.p.symbol)});
+
+/* ---------- fly in: click a bot, the camera moves to its picks and the rest dim ---------- */
+let focus=null,home=null,flight=null;
+const topLabels=new Set(spikes.filter(s=>s.el.style.visibility!=='hidden'));
+const fbar=document.createElement('div');
+fbar.style.cssText='display:none;position:absolute;left:50%;top:42px;transform:translateX(-50%);z-index:6;background:rgba(4,6,11,.9);border:1px solid rgba(92,200,255,.35);border-radius:10px;padding:7px 12px;font-size:11px;color:var(--txt);width:max-content;max-width:94%;text-align:center;line-height:2';
+if(innerWidth<700)fbar.style.top='62px';
+fbar.innerHTML='<span></span> <button data-a="more">details</button> <button data-a="back">back</button>';
+for(const b of fbar.querySelectorAll('button'))b.style.cssText='margin-left:8px;background:#121a2c;color:var(--txt);border:1px solid rgba(92,200,255,.35);border-radius:6px;padding:3px 9px;font:inherit;cursor:pointer';
+$('vortexP').appendChild(fbar);
+fbar.onclick=e=>{const a=e.target.dataset.a;if(a==='more')openBot(focus);if(a==='back')unfocus()};
+function dim(id){
+  for(const s of spikes){const on=!id||s.p.bot===id;s.m.material.opacity=on?.9:.06;s.tip.material.opacity=on?1:.06;s.dot.material.transparent=true;s.dot.material.opacity=on?1:.1;
+    s.el.style.visibility=(id?on:topLabels.has(s))?'':'hidden'}
+  for(const [k,a] of Object.entries(arcs))a.material.opacity=!id||k===id?.75:.08}
+function fly(pos,target){flight={t0:performance.now(),p0:cam.position.clone(),c0:ctl.target.clone(),p1:pos,c1:target}}
+function focusBot(id){
+  const mine=spikes.filter(s=>s.p.bot===id);if(!mine.length){openBot(id);return}
+  if(RUN.on)return;
+  if(id===focus){unfocus();return}
+  if(!focus)home={p:cam.position.clone(),c:ctl.target.clone()};
+  focus=id;ctl.minDistance=3;
+  const c=new THREE.Vector3();for(const s of mine)c.add(s.tip.position.clone().setY(s.tip.position.y/2));c.divideScalar(mine.length);
+  const spread=Math.max(...mine.map(s=>Math.hypot(s.tip.position.x-c.x,s.tip.position.z-c.z)),1);
+  const out=new THREE.Vector3(c.x,0,c.z).normalize(),narrow=Math.max(1,1.4/cam.aspect),d=(6+spread*1.5)*narrow;
+  fly(c.clone().addScaledVector(out,d*.9).add(new THREE.Vector3(0,d*.45,0)),c);
+  dim(id);
+  const ahead=mine.filter(s=>s.p.vs>0.05).length;
+  fbar.querySelector('span').innerHTML=`<b style="color:${BOT[id].c}">${BOT[id].name}</b> · ${mine.length} pick${mine.length>1?'s':''} · ${ahead} ahead of VOO`;
+  fbar.style.display='block';
+  const r=$('vortexP').getBoundingClientRect();if(r.bottom<120||r.top>innerHeight-120)$('vortexP').scrollIntoView({behavior:'smooth',block:'center'})}
+function unfocus(){if(!focus)return;focus=null;fly(home.p,home.c);dim(null);fbar.style.display='none';setTimeout(()=>{if(!focus)ctl.minDistance=9},1300)}
+addEventListener('keydown',e=>{if(e.key==='Escape')unfocus()});
+
+/* ---------- the vault spiral ---------- */
+const vv=$('vault'),vx=vv.getContext('2d');let vaultDots=[];
+const MON0=(()=>{const d=new Date(((HIST[0]||{}).as_of||'2026-11-27')+'T12:00:00Z');do d.setUTCDate(d.getUTCDate()+1);while(d.getUTCDay()!==1);return d})();
+function dayIndex(iso){const d=new Date(iso+'T12:00:00Z'),days=Math.round((d-MON0)/864e5);if(days<0)return -1;return Math.floor(days/7)*5+Math.min(4,days%7)}
+function drawVault(t){
+  const W=vv.clientWidth,H=vv.clientHeight,dpr=Math.min(2,devicePixelRatio);if(vv.width!==W*dpr){vv.width=W*dpr;vv.height=H*dpr}
+  vx.setTransform(dpr,0,0,dpr,0,0);vx.clearRect(0,0,W,H);const cxp=W/2,cyp=H/2,R=Math.min(W,H)/2-14,r0=R*.12,step=(R-r0)/12;
+  const pos=i=>{const a=-Math.PI/2+(i+.5)/5*Math.PI*2,r=r0+step*(i+.5)/5;return [cxp+Math.cos(a)*r,cyp+Math.sin(a)*r]};
+  vx.strokeStyle='rgba(92,200,255,.12)';vx.lineWidth=1;vx.beginPath();for(let i=0;i<=60;i+=.25){const [x,y]=pos(i);i?vx.lineTo(x,y):vx.moveTo(x,y)}vx.stroke();
+  for(let w=0;w<12;w++){const a=-Math.PI/2+w/12*Math.PI*2+t*.05;vx.fillStyle='rgba(223,231,245,.55)';vx.beginPath();vx.arc(cxp+Math.cos(a)*(R+6),cyp+Math.sin(a)*(R+6),1.6,0,7);vx.fill()}
+  for(let i=0;i<60;i++){const [x,y]=pos(i);vx.fillStyle='rgba(125,138,166,.18)';vx.beginPath();vx.arc(x,y,2,0,7);vx.fill()}
+  vaultDots=[];
+  HIST.forEach((p,k)=>{let i=dayIndex(p.as_of);const pre=i<0;if(pre)i=-.6;const [x,y]=pre?[cxp,cyp]:pos(i);const v=bookVs('desk',p),s=sgn(v);
+    const c=s==='u'?'#3ee6a8':s==='d'?'#ff5c7a':'#5cc8ff',rad=k===HIST.length-1?4+1.5*Math.abs(Math.sin(t*3)):3.2;
+    vx.fillStyle=c;vx.shadowColor=c;vx.shadowBlur=10;vx.beginPath();vx.arc(x,y,rad,0,7);vx.fill();vx.shadowBlur=0;vaultDots.push({x,y,p})});
+  vx.fillStyle='#7d8aa6';vx.font='10px ui-monospace,monospace';vx.textAlign='center';vx.fillText('MON',cxp,cyp-R-2>8?cyp-R+2:10);vx.fillText('pick day',cxp,cyp+16);vx.textAlign='left'}
+vv.addEventListener('click',e=>{const r=vv.getBoundingClientRect();let best=12,hit=null;for(const d of vaultDots){const q=Math.hypot(d.x-(e.clientX-r.left),d.y-(e.clientY-r.top));if(q<best){best=q;hit=d}}if(hit)openMark(hit.p)});
+
+/* ---------- live tape from the real records ---------- */
+const EV=[];const ev=(ts,k,c,txt)=>ts&&EV.push({ts,k,c,txt});
+if(SNAP)ev(SNAP.taken_at,'SNAPSHOT','#5cc8ff',`${SNAP.snapshot_id} · ${cands.length} candidates · ${(SNAP.source||{}).scans_version||''}`);
+for(const p of [...arr(REC),...arr(SURV),...arr(LIFE)]){ev(p.made_at,'PICK','#a78bfa',`${p.lane} ${p.symbol} score ${(+p.composite_score||0).toFixed(3)} · ${p.sector||''}`);
+  if(p.writer&&p.writer.filled_at)ev(p.writer.filled_at,'WRITER','#ffd37a',`${p.symbol} case written (haiku)`);
+  if(p.review&&p.review.filled_at){ev(p.review.filled_at,'FACT','#3ee6a8',`${p.symbol} ${p.review.fact_check_note}`);ev(p.review.filled_at,'SKEPTIC',p.review.verdict==='passed'?'#3ee6a8':'#ff5c7a',`${p.symbol} ${p.review.verdict}`)}}
+if(DESK){for(const p of DESK.momentum||[])ev(p.made_at,'MOMENTUM','#ff8fd8',`${p.symbol} trend ${(p.scores||{}).trend}`);
+  for(const s of DESK.sizing||[])ev(DESK.made_at,'SIZER','#ffb547',`${s.symbol}${s.pct_of_account==null?' sized':' '+s.pct_of_account+'% max · stop '+s.stop_pct+'%'}`)}
+for(const d of arr(DEB))ev(DESK&&DESK.made_at,'DEBATE','#ff8fd8',`${d.symbol} bull ${(d.bull||{}).note||''} · bear ${(d.bear||{}).note||''}`);
+for(const f of (LEDGER&&LEDGER.fills)||[])ev(f.opened_at,'FILL',BOT[f.book]?BOT[f.book].c:'#fff',`${BOT[f.book]?BOT[f.book].name:f.book} buys ${f.symbol} w ${f.weight.toFixed(2)} @ pick-day close`);
+for(const a of (ALERTS&&ALERTS.alerts)||[])ev((BOARD||{}).marked_at,'RISK','#ffb547',`${a.rule} ${a.text}`);
+for(const p of HIST)ev(p.as_of+'T21:00:00Z','MARK','#5cc8ff',`${p.as_of} desk ${f2(((p.books.desk||{}).pct)||0)}% · VOO ${f2(vooAt(p))}%${DEMO?' (demo)':''}`);
+EV.sort((a,b)=>a.ts.localeCompare(b.ts));
+const RUN={on:false,act:-1,flash:new Set()};
+const term=$('term');let ei=0,tFast=false;
+function pushLine(){if(RUN.on){setTimeout(pushLine,400);return}if(!EV.length)return;const e=EV[ei%EV.length];ei++;const d=document.createElement('div');
+  d.innerHTML=`<span class="t">${e.ts.slice(5,16).replace('T',' ')}</span> <span class="k" style="color:${e.c}">${e.k.padEnd(8,' ').replace(/ /g,'&nbsp;')}</span> ${esc(e.txt)}`;term.appendChild(d);
+  while(term.children.length>40)term.firstChild.remove();term.scrollTop=term.scrollHeight;bumpIng();setTimeout(pushLine,tFast?90:650+Math.random()*700)}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}
+pushLine();
+
+/* ---------- run replay ---------- */
+let boost=0;
+const runBtn=$('runBtn'),runBar=document.createElement('div');
+runBar.style.cssText='display:none;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;background:rgba(4,6,11,.88);border:1px solid rgba(92,200,255,.35);border-radius:10px;padding:7px 14px;font-size:11px;color:var(--txt);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;pointer-events:none';
+$('vortexP').appendChild(runBar);
+/* pick tracker: during a replay each research pick lights up stage by stage, from this week's saved records */
+const trk=document.createElement('div');trk.id='trk';trk.style.display='none';$('vortexP').appendChild(trk);
+{const st=document.createElement('style');st.textContent=`#trk{position:absolute;right:10px;top:46px;z-index:5;background:rgba(4,6,11,.9);border:1px solid rgba(92,200,255,.35);border-radius:10px;padding:8px 12px;font-size:11px;pointer-events:none}
+#trk table{border-collapse:collapse}#trk th{font-weight:500;color:var(--mut);font-size:10px;padding:0 6px 4px}#trk td{padding:3px 6px;text-align:center}#trk td:first-child{text-align:left;font-weight:700}
+#trk i{display:inline-block;min-width:52px;padding:2px 6px;border-radius:5px;font-style:normal;border:1px solid rgba(255,255,255,.12);color:transparent;transition:all .35s}
+#trk i.ok{color:#3ee6a8;border-color:#3ee6a8;box-shadow:0 0 8px rgba(62,230,168,.45)}#trk i.mid{color:#ffb547;border-color:#ffb547;box-shadow:0 0 8px rgba(255,181,71,.4)}#trk i.no{color:#ff5d73;border-color:#ff5d73}
+@media(max-width:700px){#trk{left:6px;right:6px;top:40px;padding:6px}#trk table{width:100%}#trk th,#trk td{padding:2px}#trk i{min-width:0;width:100%;padding:2px 0;font-size:9px}}`;document.head.appendChild(st)}
+const TRK_AT={fund:0,writer:1,debate:2,fact:3},TRK_END=4;
+function trkCells(p){const v=p.review&&p.review.verdict,d=(INFO[p.symbol]||{}).debate,held=(((LAST.books||{}).desk||{}).positions||[]).some(q=>q.symbol===p.symbol&&q.snapshot_id===SID);
+  const c=[['ok','yes'],p.writer&&p.writer.reason?['ok','yes']:['no','none'],d&&d.call?[d.call==='clear'?'ok':d.call==='weak'?'no':'mid',d.call]:['no','none'],v==='passed'?['ok','passed']:['no',v||'none'],held?['ok','bought']:['no','no buy']];
+  if(v!=='passed')c[4]=['no','stopped'];return c}
+let trkPicks=[];
+function trkStart(){trkPicks=arr(REC).filter(p=>p.lane==='research');if(!trkPicks.length)return;
+  trk.innerHTML='<table><tr><th></th>'+['Scored','Written','Debate','Checked','Paper'].map(h=>`<th>${h}</th>`).join('')+'</tr>'+trkPicks.map(p=>`<tr><td>${esc(p.symbol)}</td>${trkCells(p).map(([,t])=>`<td><i>${esc(t)}</i></td>`).join('')}</tr>`).join('')+'</table>';trk.style.display='block'}
+function trkLight(col){trkPicks.forEach((p,r)=>setTimeout(()=>{const el=trk.querySelectorAll('tr')[r+1];if(el&&RUN.on)el.querySelectorAll('i')[col].className=trkCells(p)[col][0]},250+r*260))}
+function setIng(n){ingested=n;$('ing').textContent=n.toLocaleString();$('kCalls').textContent=Math.min(n,totalCalls)+' / '+totalCalls}
+function termLine(k,c,txt){const d=document.createElement('div');d.innerHTML=`<span class="t">RUN</span> <span class="k" style="color:${c}">${k.padEnd(8,' ').replace(/ /g,'&nbsp;')}</span> ${esc(txt)}`;term.appendChild(d);while(term.children.length>40)term.firstChild.remove();term.scrollTop=term.scrollHeight}
+const STEP_KINDS={scan:['SNAPSHOT'],fund:['PICK'],writer:['WRITER','SKEPTIC'],debate:['DEBATE'],fact:['FACT']};
+const STEP_SAY={scan:'pulling candidates from the saved scans',quote:'pick-day closes for every pick + VOO',fund:'ROE, margin, P/E and RSI per candidate',regime:'reading the macro regime (approximate)',writer:'writing each case, then the Skeptic reviews it',debate:'a bull and a bear argue each core pick',fact:'tracing every number back to the data'};
+function runBots(){
+  if(RUN.on)return;unfocus();RUN.on=true;RUN.flash.clear();runBtn.disabled=true;runBtn.textContent='REPLAYING';term.innerHTML='';setIng(0);trkStart();
+  const STEP_MS=2600;let cum=0,i=0;
+  const step=()=>{
+    if(i>=SOURCES.length)return finish();
+    const s=SOURCES[i],idx=i,from=cum,to=cum+s.n,t0=performance.now();
+    RUN.act=idx;boost=1;runBar.style.display='block';if(s.id in TRK_AT)trkLight(TRK_AT[s.id]);
+    runBar.innerHTML=`<b>STEP ${idx+1} OF ${SOURCES.length}</b> · <span style="color:${s.c}">${s.name}</span> · ${STEP_SAY[s.id]||s.note}`;
+    termLine(s.name.toUpperCase(),s.c,s.note);
+    const lines=(STEP_KINDS[s.id]?EV.filter(e=>STEP_KINDS[s.id].includes(e.k)):[]).slice(0,4);
+    lines.forEach((e,n)=>setTimeout(()=>{if(RUN.on)termLine(e.k,e.c,e.txt)},400+n*STEP_MS*.17));
+    const iv=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/(STEP_MS*.85));setIng(Math.round(from+(to-from)*k));if(k>=1)clearInterval(iv)},60);
+    cum=to;i++;setTimeout(step,STEP_MS)};
+  const finish=()=>{
+    const ps=[...new Set([...arr(SURV),...arr(REC).filter(p=>p.lane==='research')].filter(p=>p.review&&p.review.verdict==='passed').map(p=>p.symbol))];
+    RUN.act=-1;RUN.flash=new Set(ps);setIng(totalCalls);trkLight(TRK_END);
+    runBar.innerHTML=`<b style="color:var(--up)">RUN COMPLETE</b> · passed review: ${ps.join(' · ')||'none'} · ${traced} of ${tracedOf} numbers traced`;
+    termLine('DONE','#3ee6a8',`passed review: ${ps.join(', ')||'none'} · research to decide on, not advice`);
+    setTimeout(()=>{RUN.on=false;RUN.flash.clear();runBar.style.display='none';if(innerWidth<=700)trk.style.display='none';runBtn.disabled=false;runBtn.textContent='REPLAY THE RUN'},7000)};
+  step()}
+runBtn.onclick=runBots;
+
+/* ---------- detail panel ---------- */
+const panel=$('panel');$('px').onclick=()=>panel.classList.remove('on');
+function openPick(sym){const I=INFO[sym]||{picks:[]},held=POS.filter(p=>p.symbol===sym);let h=`<h2>${sym}</h2><div style="color:var(--mut)">${held.map(p=>BOT[p.bot].name).join(' · ')}</div>`;
+  h+='<h3>PAPER RESULT</h3><table>'+held.map(p=>`<tr><td>${BOT[p.bot].name}</td><td class="${({u:'up',d:'dn',f:'fl'})[sgn(p.vs)]}">${f2(p.pct)}% · ${f2(p.vs)} vs VOO</td></tr>`).join('')+'</table>';
+  for(const p of I.picks){if(p.writer&&p.writer.reason)h+=`<h3>WRITER (${p.lane})</h3><p>${esc(p.writer.reason)}</p><h3>RISK</h3><p>${esc(p.writer.risk||'')}</p>`;
+    if(p.review&&p.review.verdict)h+=`<h3>REVIEW · ${p.review.verdict.toUpperCase()}</h3><p>${esc(p.review.skeptic_note||'')}</p><p style="color:var(--up)">${esc(p.review.fact_check_note||'')}</p>`;
+    if(p.lane==='monkey')h+='<h3>WHY</h3><p>Drawn at random by the Monkey bot, the baseline the AI has to beat.</p>';
+    if(p.lane==='momentum')h+=`<h3>WHY</h3><p>Strongest trend score this week (${(p.scores||{}).trend}). Baseline: did the AI just ride momentum?</p>`}
+  if(I.debate)h+=`<h3>BULL</h3><p>${esc(I.debate.bull.case)}</p><h3>BEAR</h3><p>${esc(I.debate.bear.case)}</p>`;
+  h+='<p style="color:var(--mut);margin-top:16px">Paper trade only. Not financial advice.</p>';$('pbody').innerHTML=h;panel.classList.add('on')}
+function openBot(id){const b=BOT[id],bk=(LAST.books[id])||{positions:[]},bv=BOARD&&BOARD.books&&BOARD.books[id];
+  let h=`<h2 style="color:${b.c}">${b.name}</h2><div style="color:var(--mut)">${b.sub}</div><h3>HOLDINGS</h3><table>`+bk.positions.map(q=>`<tr><td>${q.symbol}</td><td>${f2(q.pct)}%</td></tr>`).join('')+'</table>';
+  if(bv)h+=`<h3>RECORD</h3><table><tr><td>Weeks</td><td>${bv.weeks}</td></tr><tr><td>Beat VOO</td><td>${bv.beat_voo||'n/a'}</td></tr><tr><td>Best / worst</td><td>${bv.best||''} / ${bv.worst||''}</td></tr></table>`;
+  const v=BOARD&&BOARD.verdicts&&BOARD.verdicts[id];if(v)h+=`<h3>VERDICT</h3><p>${v.label} (${v.weeks} of ${v.weeks_needed} weeks)</p>`;$('pbody').innerHTML=h;panel.classList.add('on')}
+function openMark(p){let h=`<h2>${p.as_of}</h2><div style="color:var(--mut)">daily mark${DEMO?' · demo numbers':''}</div><h3>BOTS</h3><table>`+BOTS.map(b=>{const bk=p.books[b.id];if(!bk)return '';const v=b.id==='voo'?bk.pct:bookVs(b.id,p);return `<tr><td style="color:${b.c}">${b.name}</td><td class="${({u:'up',d:'dn',f:'fl'})[sgn(v)]}">${f2(bk.pct)}%${b.id==='voo'?'':` · ${f2(v)} vs VOO`}</td></tr>`}).join('')+'</table>';$('pbody').innerHTML=h;panel.classList.add('on')}
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock();let frame=0;
+function loop(){requestAnimationFrame(loop);window.__ready=true;const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;frame++;
+  boost=Math.max(0,boost-dt/12);U.uT.value=t;U.uBoost.value=boost;core.scale.setScalar(3+Math.sin(t*2)*.25+boost*1.5);
+  for(let i=0;i<PN;i++){const k=pkt[i];k.u+=k.v*dt*(1+boost*3)*(RUN.on&&RUN.act>=0?(k.f===feeds[RUN.act]?2.5:.25):1);if(k.u>=1){k.u=0;if(Math.random()<.5)bumpIngLite()}const q=k.f.curve.getPoint(k.u);pp.set([q.x,q.y,q.z],i*3)}
+  pg.attributes.position.needsUpdate=true;
+  for(const f of feeds){const live=RUN.on&&RUN.act>=0,me=live&&feeds[RUN.act]===f;f.line.material.opacity=focus?.04:live?(me?.95:.07):.22+.2*boost+.06*Math.sin(t*2+f.rate);f.el.style.opacity=focus?0:live&&!me?.3:1;place(f.el,f.start);
+    // keep the label on screen: if it would run off the left edge, put it to the right of its dot
+    if(frame%10===0||f.flip===undefined){const flip=parseFloat(f.el.style.left)<f.el.offsetWidth+8;if(flip!==f.flip){f.flip=flip;f.el.classList.toggle('flip',flip)}}}
+  for(const s of spikes){s.tip.scale.setScalar(RUN.flash.has(s.p.symbol)?1.2+.35*Math.sin(t*8):.5+.1*Math.sin(t*3+s.base));place(s.el,s.tip.position)}
+  declutter();
+  if(flight){const k=Math.min(1,(performance.now()-flight.t0)/1200),e=k*k*(3-2*k);cam.position.lerpVectors(flight.p0,flight.p1,e);ctl.target.lerpVectors(flight.c0,flight.c1,e);if(k===1)flight=null}
+  ctl.update();ren.render(scene,cam);
+  if(frame%2===0){drawChart(t);drawVault(t)}}
+let lite=0;function bumpIngLite(){if(RUN.on)return;lite++;if(lite%7===0){ingested++;$('ing').textContent=ingested.toLocaleString()}}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){ctl.autoRotate=false}else{ctl.autoRotate=false}
+loop();
+window.__intake={POS,SOURCES,HIST,EV};
+/* why picks lagged: every pick 2 points or more behind VOO, with the likely cause the post-mortem named */
+get('data/records/paper/postmortem.json').then(m=>{if(!m||!m.laggers||!m.laggers.length)return;
+  const L={STOCK:'the company itself',SECTOR:'its sector',EARNINGS:'earnings',TREND:'broken trend',MARKET:'the market',HIGH:'bought at the high'},l=m.lesson;
+  $('lag').innerHTML=m.laggers.slice(0,5).map(x=>`<p style="margin:0 0 6px"><b>${esc(x.symbol)}</b> <span class="dn">${f2(x.vs_voo)} vs VOO</span><br>${esc(x.text)}</p>`).join('')+(l?`<p style="margin:0;color:var(--am)">Most common cause: ${esc(L[l.cause]||l.cause.toLowerCase())}, ${l.count} of ${l.of}.</p>`:'');$('lagH').hidden=false}).catch(e=>console.error(e));
+</script>
+</body>
+</html>

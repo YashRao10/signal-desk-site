@@ -1,0 +1,62 @@
+[
+ {
+  "symbol": "AMGN",
+  "call": "contested",
+  "bull": {
+   "case": "Case argued and checked: 10 of 10 numbers traced to the snapshot.",
+   "note": "10 of 10 numbers traced to the snapshot"
+  },
+  "bear": {
+   "case": "Case argued and checked: 7 of 7 numbers traced to the snapshot.",
+   "note": "7 of 7 numbers traced to the snapshot"
+  }
+ },
+ {
+  "symbol": "MU",
+  "call": "contested",
+  "bull": {
+   "case": "Case argued and checked: 9 of 9 numbers traced to the snapshot.",
+   "note": "9 of 9 numbers traced to the snapshot"
+  },
+  "bear": {
+   "case": "Case argued and checked: 6 of 6 numbers traced to the snapshot.",
+   "note": "6 of 6 numbers traced to the snapshot"
+  }
+ },
+ {
+  "symbol": "ADBE",
+  "call": "contested",
+  "bull": {
+   "case": "Case argued and checked: 8 of 8 numbers traced to the snapshot.",
+   "note": "8 of 8 numbers traced to the snapshot"
+  },
+  "bear": {
+   "case": "Case argued and checked: 5 of 5 numbers traced to the snapshot.",
+   "note": "5 of 5 numbers traced to the snapshot"
+  }
+ },
+ {
+  "symbol": "NVO",
+  "call": "contested",
+  "bull": {
+   "case": "Case argued and checked: 5 of 5 numbers traced to the snapshot.",
+   "note": "5 of 5 numbers traced to the snapshot"
+  },
+  "bear": {
+   "case": "Case argued and checked: 9 of 9 numbers traced to the snapshot.",
+   "note": "9 of 9 numbers traced to the snapshot"
+  }
+ },
+ {
+  "symbol": "MA",
+  "call": "contested",
+  "bull": {
+   "case": "Case argued and checked: 10 of 10 numbers traced to the snapshot.",
+   "note": "10 of 10 numbers traced to the snapshot"
+  },
+  "bear": {
+   "case": "Case argued and checked: 7 of 7 numbers traced to the snapshot.",
+   "note": "7 of 7 numbers traced to the snapshot"
+  }
+ }
+]

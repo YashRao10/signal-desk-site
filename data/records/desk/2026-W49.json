@@ -1,0 +1,246 @@
+{
+ "snapshot_id": "2026-W49",
+ "week": "2026-11-30",
+ "made_at": "2026-11-29T04:37:37Z",
+ "stability": {
+  "research": {
+   "reproducible": false,
+   "runs": 0,
+   "picks": [
+    {
+     "symbol": "XOM",
+     "share": null,
+     "label": "n/a"
+    },
+    {
+     "symbol": "LLY",
+     "share": null,
+     "label": "n/a"
+    },
+    {
+     "symbol": "V",
+     "share": null,
+     "label": "n/a"
+    },
+    {
+     "symbol": "JNJ",
+     "share": null,
+     "label": "n/a"
+    },
+    {
+     "symbol": "MA",
+     "share": null,
+     "label": "n/a"
+    }
+   ],
+   "challengers": [],
+   "default_ranking": [
+    "IBM",
+    "UNP",
+    "PEP",
+    "SKHY",
+    "AMGN"
+   ],
+   "note": "The default weights no longer give these picks, so the scoring rules or data changed after they were made."
+  },
+  "survey": {
+   "reproducible": true,
+   "runs": 500,
+   "spread": 0.5,
+   "top_n": 3,
+   "picks": [
+    {
+     "symbol": "AMGN",
+     "share": 1.0,
+     "label": "robust"
+    },
+    {
+     "symbol": "NVO",
+     "share": 0.798,
+     "label": "mostly"
+    },
+    {
+     "symbol": "RY",
+     "share": 0.768,
+     "label": "mostly"
+    }
+   ],
+   "challengers": [
+    {
+     "symbol": "LIN",
+     "share": 0.232
+    },
+    {
+     "symbol": "LLY",
+     "share": 0.162
+    },
+    {
+     "symbol": "JNJ",
+     "share": 0.04
+    }
+   ],
+   "pool": 7
+  }
+ },
+ "sizing": [
+  {
+   "symbol": "AMGN",
+   "watchlist": false,
+   "why": [
+    "sized by a fixed risk rule, shown in the private view"
+   ]
+  },
+  {
+   "symbol": "NVO",
+   "watchlist": false,
+   "why": [
+    "sized by a fixed risk rule, shown in the private view"
+   ]
+  },
+  {
+   "symbol": "RY",
+   "watchlist": false,
+   "why": [
+    "sized by a fixed risk rule, shown in the private view"
+   ]
+  },
+  {
+   "symbol": "LLY",
+   "watchlist": true,
+   "why": [
+    "watchlist: over the weekly budget of 3 new ideas, still paper traded and graded"
+   ]
+  }
+ ],
+ "momentum": [
+  {
+   "pick_id": "2026-W49-momentum-PG",
+   "snapshot_id": "2026-W49",
+   "week": "2026-11-30",
+   "made_at": "2026-11-29T04:37:37Z",
+   "lane": "momentum",
+   "symbol": "PG",
+   "slot": 1,
+   "composite_score": 3.993,
+   "sector": "Consumer Non-Durables",
+   "scores": {
+    "trend": 3.993
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W49-momentum-MA",
+   "snapshot_id": "2026-W49",
+   "week": "2026-11-30",
+   "made_at": "2026-11-29T04:37:37Z",
+   "lane": "momentum",
+   "symbol": "MA",
+   "slot": 2,
+   "composite_score": 3.983,
+   "sector": "Finance",
+   "scores": {
+    "trend": 3.983
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W49-momentum-AMGN",
+   "snapshot_id": "2026-W49",
+   "week": "2026-11-30",
+   "made_at": "2026-11-29T04:37:37Z",
+   "lane": "momentum",
+   "symbol": "AMGN",
+   "slot": 3,
+   "composite_score": 3.981,
+   "sector": "Health Technology",
+   "scores": {
+    "trend": 3.981
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W49-momentum-KO",
+   "snapshot_id": "2026-W49",
+   "week": "2026-11-30",
+   "made_at": "2026-11-29T04:37:37Z",
+   "lane": "momentum",
+   "symbol": "KO",
+   "slot": 4,
+   "composite_score": 3.974,
+   "sector": "Consumer Non-Durables",
+   "scores": {
+    "trend": 3.974
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W49-momentum-V",
+   "snapshot_id": "2026-W49",
+   "week": "2026-11-30",
+   "made_at": "2026-11-29T04:37:37Z",
+   "lane": "momentum",
+   "symbol": "V",
+   "slot": 5,
+   "composite_score": 3.972,
+   "sector": "Finance",
+   "scores": {
+    "trend": 3.972
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  }
+ ],
+ "watchlist": [
+  {
+   "symbol": "LLY",
+   "sector": "Health Technology",
+   "fills": [],
+   "note": "backfilled past the 2-per-sector cap"
+  },
+  {
+   "symbol": "LIN",
+   "sector": "Process Industries",
+   "fills": [],
+   "note": null
+  }
+ ]
+}

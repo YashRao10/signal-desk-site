@@ -1,0 +1,219 @@
+{
+ "snapshot_id": "2026-W49",
+ "taken_at": "2026-11-27T22:05:00Z",
+ "source": {
+  "scans_version": "QM v2 (ROE>15%, fwdPE 0-30) + Quality on Sale v1, 2026-11-27"
+ },
+ "candidates": [
+  {
+   "symbol": "LLY",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "V",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "JNJ",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "MA",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "KO",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "PG",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AZN",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AMGN",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "LIN",
+   "sector": "Process Industries",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "IBM",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "PEP",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "VZ",
+   "sector": "Communications",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "NEE",
+   "sector": "Utilities",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "UNP",
+   "sector": "Transportation",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "NVO",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "MSFT",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "NVDA",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "GOOGL",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "TSM",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "JPM",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "MU",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "XOM",
+   "sector": "Energy Minerals",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "SKHY",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ASML",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ORCL",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "MS",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "RY",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": "2026-12-03"
+   }
+  },
+  {
+   "symbol": "CAT",
+   "sector": "Producer Manufacturing",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AMAT",
+   "sector": "Producer Manufacturing",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "NFLX",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  }
+ ]
+}

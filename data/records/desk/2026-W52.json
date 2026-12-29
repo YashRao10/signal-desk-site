@@ -1,0 +1,209 @@
+{
+ "snapshot_id": "2026-W52",
+ "week": "2026-12-21",
+ "made_at": "2026-12-21T23:52:20Z",
+ "stability": {
+  "research": {
+   "reproducible": true,
+   "runs": 500,
+   "spread": 0.5,
+   "top_n": 5,
+   "picks": [
+    {
+     "symbol": "AMGN",
+     "share": 0.918,
+     "label": "robust"
+    },
+    {
+     "symbol": "MU",
+     "share": 0.84,
+     "label": "robust"
+    },
+    {
+     "symbol": "ADBE",
+     "share": 0.734,
+     "label": "mostly"
+    },
+    {
+     "symbol": "NVO",
+     "share": 0.766,
+     "label": "mostly"
+    },
+    {
+     "symbol": "MA",
+     "share": 0.51,
+     "label": "mostly"
+    }
+   ],
+   "challengers": [
+    {
+     "symbol": "BMY",
+     "share": 0.49
+    },
+    {
+     "symbol": "LLY",
+     "share": 0.276
+    },
+    {
+     "symbol": "V",
+     "share": 0.224
+    }
+   ]
+  }
+ },
+ "sizing": [
+  {
+   "symbol": "AMGN",
+   "watchlist": false,
+   "why": [
+    "sized by a fixed risk rule, shown in the private view"
+   ]
+  },
+  {
+   "symbol": "MU",
+   "watchlist": false,
+   "why": [
+    "sized by a fixed risk rule, shown in the private view"
+   ]
+  },
+  {
+   "symbol": "ADBE",
+   "watchlist": false,
+   "why": [
+    "sized by a fixed risk rule, shown in the private view"
+   ]
+  },
+  {
+   "symbol": "NVO",
+   "watchlist": true,
+   "why": [
+    "watchlist: over the weekly budget of 3 new ideas, still paper traded and graded"
+   ]
+  },
+  {
+   "symbol": "MA",
+   "watchlist": true,
+   "why": [
+    "watchlist: over the weekly budget of 3 new ideas, still paper traded and graded"
+   ]
+  }
+ ],
+ "momentum": [
+  {
+   "pick_id": "2026-W52-momentum-V",
+   "snapshot_id": "2026-W52",
+   "week": "2026-12-21",
+   "made_at": "2026-12-21T23:52:20Z",
+   "lane": "momentum",
+   "symbol": "V",
+   "slot": 1,
+   "composite_score": 3.981,
+   "sector": "Finance",
+   "scores": {
+    "trend": 3.981
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W52-momentum-PG",
+   "snapshot_id": "2026-W52",
+   "week": "2026-12-21",
+   "made_at": "2026-12-21T23:52:20Z",
+   "lane": "momentum",
+   "symbol": "PG",
+   "slot": 2,
+   "composite_score": 3.971,
+   "sector": "Consumer Non-Durables",
+   "scores": {
+    "trend": 3.971
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W52-momentum-VZ",
+   "snapshot_id": "2026-W52",
+   "week": "2026-12-21",
+   "made_at": "2026-12-21T23:52:20Z",
+   "lane": "momentum",
+   "symbol": "VZ",
+   "slot": 3,
+   "composite_score": 3.971,
+   "sector": "Communications",
+   "scores": {
+    "trend": 3.971
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W52-momentum-MA",
+   "snapshot_id": "2026-W52",
+   "week": "2026-12-21",
+   "made_at": "2026-12-21T23:52:20Z",
+   "lane": "momentum",
+   "symbol": "MA",
+   "slot": 4,
+   "composite_score": 3.966,
+   "sector": "Finance",
+   "scores": {
+    "trend": 3.966
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2026-W52-momentum-AMGN",
+   "snapshot_id": "2026-W52",
+   "week": "2026-12-21",
+   "made_at": "2026-12-21T23:52:20Z",
+   "lane": "momentum",
+   "symbol": "AMGN",
+   "slot": 5,
+   "composite_score": 3.963,
+   "sector": "Health Technology",
+   "scores": {
+    "trend": 3.963
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  }
+ ],
+ "watchlist": []
+}

@@ -1,0 +1,4840 @@
+{
+ "points": [
+  {
+   "as_of": "2026-11-27",
+   "books": {
+    "desk": {
+     "pct": 0.0,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.0
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.0,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.0
+      }
+     ]
+    },
+    "survey": {
+     "pct": 0.0,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.0
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 0.0,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.0
+      }
+     ]
+    },
+    "monkey": {
+     "pct": 0.0,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.0
+      }
+     ]
+    },
+    "voo": {
+     "pct": 0.0,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-11-30",
+   "books": {
+    "desk": {
+     "pct": 0.12,
+     "vs_voo": -0.35,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.12
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.1192,
+       "vs_voo": -0.3541
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -0.24,
+     "vs_voo": -0.71,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 0.79
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.12
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.15
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -1.67
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.28
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.2389,
+       "vs_voo": -0.7122
+      }
+     ]
+    },
+    "survey": {
+     "pct": -0.72,
+     "vs_voo": -1.2,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.63
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.18
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -0.71
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.7217,
+       "vs_voo": -1.195
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -0.7,
+     "vs_voo": -1.17,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.03
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.28
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.63
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.46
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.15
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.7001,
+       "vs_voo": -1.1734
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": 0.0,
+     "vs_voo": 0.0,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 0.0
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 0.0
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": 0.0,
+       "vs_voo": 0.0
+      }
+     ]
+    },
+    "monkey": {
+     "pct": 1.33,
+     "vs_voo": 0.86,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": 0.01
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 6.48
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.46
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -1.67
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 3.31
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.3339,
+       "vs_voo": 0.8606
+      }
+     ]
+    },
+    "voo": {
+     "pct": 0.47,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.47
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.4733
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-01",
+   "books": {
+    "desk": {
+     "pct": -0.99,
+     "vs_voo": -2.46,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -0.99
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.9911,
+       "vs_voo": -2.4557
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -0.99,
+     "vs_voo": -2.45,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.24
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -0.99
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -1.01
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -3.43
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.74
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.9878,
+       "vs_voo": -2.4525
+      }
+     ]
+    },
+    "survey": {
+     "pct": -1.42,
+     "vs_voo": -2.88,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.55
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.66
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -2.05
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.4193,
+       "vs_voo": -2.884
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -1.46,
+     "vs_voo": -2.92,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": -0.49
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.74
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.55
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.49
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -1.01
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.4575,
+       "vs_voo": -2.9221
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": 0.8,
+     "vs_voo": -0.18,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 0.1
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 2.81
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.5
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": 0.8047,
+       "vs_voo": -0.182
+      }
+     ]
+    },
+    "monkey": {
+     "pct": 2.63,
+     "vs_voo": 1.17,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": 0.95
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 12.13
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.49
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -3.43
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 6.99
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 2.6311,
+       "vs_voo": 1.1664
+      }
+     ]
+    },
+    "voo": {
+     "pct": 1.46,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 1.46
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.4646
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-02",
+   "books": {
+    "desk": {
+     "pct": 1.4,
+     "vs_voo": 0.01,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 1.4
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.4005,
+       "vs_voo": 0.0054
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.41,
+     "vs_voo": -0.98,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.81
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 1.4
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.83
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.89
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.93
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.4147,
+       "vs_voo": -0.9804
+      }
+     ]
+    },
+    "survey": {
+     "pct": 0.52,
+     "vs_voo": -0.88,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.78
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.29
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -0.52
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.5183,
+       "vs_voo": -0.8768
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 0.31,
+     "vs_voo": -1.09,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.88
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.93
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.78
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.89
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.83
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.3067,
+       "vs_voo": -1.0885
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": 1.43,
+     "vs_voo": 0.51,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": null
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 2.85
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 0.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": 1.4253,
+       "vs_voo": 0.5078
+      }
+     ]
+    },
+    "monkey": {
+     "pct": 2.4,
+     "vs_voo": 1.0,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": 2.98
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 9.87
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.89
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.89
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 4.92
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 2.3988,
+       "vs_voo": 1.0037
+      }
+     ]
+    },
+    "voo": {
+     "pct": 1.4,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 1.4
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.3951
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-04",
+   "books": {
+    "desk": {
+     "pct": 2.22,
+     "vs_voo": 2.29,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 2.22
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 2.225,
+       "vs_voo": 2.2907
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.28,
+     "vs_voo": 0.34,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.3
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 2.22
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.3
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.61
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.16
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.2767,
+       "vs_voo": 0.3424
+      }
+     ]
+    },
+    "survey": {
+     "pct": 0.95,
+     "vs_voo": 1.01,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 2.36
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.39
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.09
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.9452,
+       "vs_voo": 1.0109
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 0.57,
+     "vs_voo": 0.64,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 1.77
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.16
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 2.36
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.75
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.3
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.5696,
+       "vs_voo": 0.6353
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": 1.78,
+     "vs_voo": 2.32,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": null
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 1.52
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 2.04
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": 1.7822,
+       "vs_voo": 2.3186
+      }
+     ]
+    },
+    "monkey": {
+     "pct": 2.14,
+     "vs_voo": 2.2,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": 2.91
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 10.69
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.75
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.61
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.45
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 2.1374,
+       "vs_voo": 2.2031
+      }
+     ]
+    },
+    "voo": {
+     "pct": -0.07,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.07
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.0657
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-07",
+   "books": {
+    "desk": {
+     "pct": 2.58,
+     "vs_voo": 3.62,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 2.58
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 2.578,
+       "vs_voo": 3.6223
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.62,
+     "vs_voo": 1.67,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.24
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 2.58
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.92
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.77
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 1.15
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.6212,
+       "vs_voo": 1.6656
+      }
+     ]
+    },
+    "survey": {
+     "pct": 0.15,
+     "vs_voo": 1.2,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.51
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.35
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -0.7
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.153,
+       "vs_voo": 1.1974
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 0.95,
+     "vs_voo": 2.0,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 2.26
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 1.15
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.51
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.08
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.92
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.9527,
+       "vs_voo": 1.9971
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -1.69,
+     "vs_voo": -0.18,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": null
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -4.08
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": 0.69
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -1.6945,
+       "vs_voo": -0.184
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.13,
+     "vs_voo": 0.92,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": 2.45
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 4.33
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.08
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.77
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -3.56
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.1262,
+       "vs_voo": 0.9182
+      }
+     ]
+    },
+    "voo": {
+     "pct": -1.04,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.04
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.0444
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-08",
+   "books": {
+    "desk": {
+     "pct": 2.22,
+     "vs_voo": 2.8,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 2.22
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 2.2192,
+       "vs_voo": 2.803
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.87,
+     "vs_voo": 1.45,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.59
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 2.22
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 1.8
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.82
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 1.54
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.8664,
+       "vs_voo": 1.4501
+      }
+     ]
+    },
+    "survey": {
+     "pct": 0.23,
+     "vs_voo": 0.81,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.46
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.84
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": 0.06
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.2252,
+       "vs_voo": 0.809
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 1.37,
+     "vs_voo": 1.96,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 2.44
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 1.54
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.46
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.38
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 1.8
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.372,
+       "vs_voo": 1.9557
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -3.17,
+     "vs_voo": -2.12,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": null
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -4.91
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -1.43
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -3.1701,
+       "vs_voo": -2.118
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.05,
+     "vs_voo": 0.54,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": 0.53
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 6.88
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.38
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -2.82
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -4.45
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.0476,
+       "vs_voo": 0.5362
+      }
+     ]
+    },
+    "voo": {
+     "pct": -0.58,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.58
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.5838
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-09",
+   "books": {
+    "desk": {
+     "pct": 1.11,
+     "vs_voo": 1.67,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 1.11
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.1101,
+       "vs_voo": 1.6678
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.73,
+     "vs_voo": 1.29,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.94
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": 1.11
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 2.38
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -3.24
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 1.48
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.7346,
+       "vs_voo": 1.2922
+      }
+     ]
+    },
+    "survey": {
+     "pct": 0.59,
+     "vs_voo": 1.14,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.65
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": 1.14
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -1.04
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.5859,
+       "vs_voo": 1.1435
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 1.26,
+     "vs_voo": 1.82,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 2.12
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 1.48
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 1.65
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.35
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 2.38
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.2579,
+       "vs_voo": 1.8155
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -0.69,
+     "vs_voo": 0.34,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": null
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -1.33
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.05
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -0.689,
+       "vs_voo": 0.337
+      }
+     ]
+    },
+    "monkey": {
+     "pct": 0.81,
+     "vs_voo": 1.37,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -0.04
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 12.11
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.35
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -3.24
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -3.44
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.8093,
+       "vs_voo": 1.3669
+      }
+     ]
+    },
+    "voo": {
+     "pct": -0.56,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.56
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.5576
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-10",
+   "books": {
+    "desk": {
+     "pct": -1.62,
+     "vs_voo": 1.84,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -1.62
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.6231,
+       "vs_voo": 1.8436
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -1.63,
+     "vs_voo": 1.84,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 0.52
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -1.62
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.16
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -6.67
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.53
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.6277,
+       "vs_voo": 1.839
+      }
+     ]
+    },
+    "survey": {
+     "pct": -2.01,
+     "vs_voo": 1.46,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.51
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.23
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.29
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.0073,
+       "vs_voo": 1.4594
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -0.53,
+     "vs_voo": 2.93,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.5
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.53
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.51
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.29
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.16
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.5332,
+       "vs_voo": 2.9335
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -5.0,
+     "vs_voo": -1.08,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": null
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -6.8
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -3.2
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -4.9994,
+       "vs_voo": -1.0779
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -3.18,
+     "vs_voo": 0.29,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -2.97
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 4.24
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.29
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -6.67
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -8.23
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.1812,
+       "vs_voo": 0.2856
+      }
+     ]
+    },
+    "voo": {
+     "pct": -3.47,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.47
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.4668
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-11",
+   "books": {
+    "desk": {
+     "pct": -1.3,
+     "vs_voo": 1.89,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -1.3
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.3028,
+       "vs_voo": 1.8907
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -2.64,
+     "vs_voo": 0.56,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -4.78
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -1.3
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.08
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -6.17
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.86
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.6379,
+       "vs_voo": 0.5556
+      }
+     ]
+    },
+    "survey": {
+     "pct": -1.7,
+     "vs_voo": 1.49,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.41
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.95
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.74
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.7008,
+       "vs_voo": 1.4927
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -0.91,
+     "vs_voo": 2.28,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.13
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -0.86
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.41
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.32
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.08
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.9089,
+       "vs_voo": 2.2846
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -2.06,
+     "vs_voo": 1.59,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -5.32
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.63
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -2.0605,
+       "vs_voo": 1.589
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -2.77,
+     "vs_voo": 0.43,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -5.79
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 7.82
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.32
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -6.17
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -6.37
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.7666,
+       "vs_voo": 0.4269
+      }
+     ]
+    },
+    "voo": {
+     "pct": -3.19,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.19
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.1935
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-14",
+   "books": {
+    "desk": {
+     "pct": -2.14,
+     "vs_voo": 2.15,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -2.14
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.1402,
+       "vs_voo": 2.1462
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -3.06,
+     "vs_voo": 1.23,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -5.6
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -2.14
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.18
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -5.79
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -1.57
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.0573,
+       "vs_voo": 1.2292
+      }
+     ]
+    },
+    "survey": {
+     "pct": -3.18,
+     "vs_voo": 1.11,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.18
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.81
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.91
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.1811,
+       "vs_voo": 1.1054
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -1.15,
+     "vs_voo": 3.14,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": -0.09
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -1.57
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.18
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.09
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.18
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.1514,
+       "vs_voo": 3.135
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -3.54,
+     "vs_voo": 1.19,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -7.35
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -3.04
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -3.5437,
+       "vs_voo": 1.1936
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -4.01,
+     "vs_voo": 0.27,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -5.5
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 3.85
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.09
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -5.79
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -8.55
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.0148,
+       "vs_voo": 0.2716
+      }
+     ]
+    },
+    "voo": {
+     "pct": -4.29,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.29
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.2864
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-15",
+   "books": {
+    "desk": {
+     "pct": -3.24,
+     "vs_voo": 2.27,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.24
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.2416,
+       "vs_voo": 2.2661
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -5.16,
+     "vs_voo": 0.35,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -8.44
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.24
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -2.91
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.19
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -4.02
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -5.1605,
+       "vs_voo": 0.3472
+      }
+     ]
+    },
+    "survey": {
+     "pct": -3.75,
+     "vs_voo": 1.76,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -2.13
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.89
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -6.24
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.7522,
+       "vs_voo": 1.7555
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -2.76,
+     "vs_voo": 2.75,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": -0.57
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -4.02
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -2.13
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.15
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -2.91
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.7553,
+       "vs_voo": 2.7524
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -5.51,
+     "vs_voo": 0.44,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -10.44
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -5.87
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -5.5142,
+       "vs_voo": 0.4386
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -6.0,
+     "vs_voo": -0.49,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -6.77
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": -1.72
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.15
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.19
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -10.16
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -5.9958,
+       "vs_voo": -0.4881
+      }
+     ]
+    },
+    "voo": {
+     "pct": -5.51,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -5.51
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -5.5077
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-16",
+   "books": {
+    "desk": {
+     "pct": -4.79,
+     "vs_voo": -0.31,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.79
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.7903,
+       "vs_voo": -0.3098
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -5.48,
+     "vs_voo": -1.0,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -8.41
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.79
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -2.48
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -8.02
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -3.7
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -5.4806,
+       "vs_voo": -1.0001
+      }
+     ]
+    },
+    "survey": {
+     "pct": -3.82,
+     "vs_voo": 0.66,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.53
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.59
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -6.34
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.8175,
+       "vs_voo": 0.663
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -2.43,
+     "vs_voo": 2.05,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": -0.05
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -3.7
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.53
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.4
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -2.48
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.4331,
+       "vs_voo": 2.0474
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -5.88,
+     "vs_voo": -0.95,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -10.39
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -7.02
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -5.8822,
+       "vs_voo": -0.9518
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -3.3,
+     "vs_voo": 1.18,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -5.77
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 7.35
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.4
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -8.02
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -5.65
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.2986,
+       "vs_voo": 1.1819
+      }
+     ]
+    },
+    "voo": {
+     "pct": -4.48,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.48
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.4805
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-17",
+   "books": {
+    "desk": {
+     "pct": -4.79,
+     "vs_voo": -3.49,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.79
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.7864,
+       "vs_voo": -3.4875
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -4.73,
+     "vs_voo": -3.43,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -6.27
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.79
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -1.33
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -8.17
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -3.11
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.7327,
+       "vs_voo": -3.4338
+      }
+     ]
+    },
+    "survey": {
+     "pct": -2.71,
+     "vs_voo": -1.41,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.41
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.08
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.64
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.7107,
+       "vs_voo": -1.4117
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -2.02,
+     "vs_voo": -0.72,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": -0.55
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -3.11
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.41
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.71
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -1.33
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.0221,
+       "vs_voo": -0.7232
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -5.33,
+     "vs_voo": -3.56,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -8.51
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -7.24
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -5.3288,
+       "vs_voo": -3.5649
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.28,
+     "vs_voo": 1.02,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -4.26
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 14.65
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.71
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -8.17
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.06
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.2836,
+       "vs_voo": 1.0154
+      }
+     ]
+    },
+    "voo": {
+     "pct": -1.3,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.3
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.2989
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-18",
+   "books": {
+    "desk": {
+     "pct": -5.47,
+     "vs_voo": -5.6,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.47
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -5.4701,
+       "vs_voo": -5.5978
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -3.82,
+     "vs_voo": -3.95,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -3.73
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.47
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.33
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.78
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -1.79
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.8197,
+       "vs_voo": -3.9474
+      }
+     ]
+    },
+    "survey": {
+     "pct": -3.83,
+     "vs_voo": -3.96,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.3
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -6.21
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.59
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.8343,
+       "vs_voo": -3.9619
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -1.02,
+     "vs_voo": -1.15,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.83
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -1.79
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.3
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.13
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": -0.33
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.0236,
+       "vs_voo": -1.1512
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -5.38,
+     "vs_voo": -5.04,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -10.25
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -5.66
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -5.3794,
+       "vs_voo": -5.0354
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.79,
+     "vs_voo": -0.92,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -3.17
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 10.68
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.13
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.78
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 0.43
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.7929,
+       "vs_voo": -0.9205
+      }
+     ]
+    },
+    "voo": {
+     "pct": 0.13,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.13
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.1277
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-21",
+   "books": {
+    "desk": {
+     "pct": -5.63,
+     "vs_voo": -6.04,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.63
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -5.6292,
+       "vs_voo": -6.0428
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -3.3,
+     "vs_voo": -3.71,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -2.67
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.63
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.69
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.67
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -1.22
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.3013,
+       "vs_voo": -3.7148
+      }
+     ]
+    },
+    "survey": {
+     "pct": -4.29,
+     "vs_voo": -4.7,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.83
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -7.13
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.9
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.2879,
+       "vs_voo": -4.7014
+      }
+     ]
+    },
+    "momentum": {
+     "pct": -1.2,
+     "vs_voo": -1.61,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.12
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": -1.22
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.83
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.75
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 0.69
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.2006,
+       "vs_voo": -1.6142
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -5.53,
+     "vs_voo": -5.47,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -10.98
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -5.37
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -5.5283,
+       "vs_voo": -5.4688
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.86,
+     "vs_voo": -1.28,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -3.2
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 9.92
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.75
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.67
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": 1.39
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.8637,
+       "vs_voo": -1.2773
+      }
+     ]
+    },
+    "voo": {
+     "pct": 0.41,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.41
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.4136
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-22",
+   "books": {
+    "desk": {
+     "pct": -2.45,
+     "vs_voo": -2.21,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.09
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": -0.66
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -3.26
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 1.62
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 1.66
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 1.65
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -5.0942,
+       "vs_voo": -5.0613
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 0.2033,
+       "vs_voo": 0.639
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -1.02,
+     "vs_voo": -0.78,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -0.93
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -5.09
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 2.1
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.68
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.43
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": -0.66
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -3.26
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 1.62
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 1.66
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 1.65
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.234,
+       "vs_voo": -2.2012
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 0.2033,
+       "vs_voo": 0.639
+      }
+     ]
+    },
+    "survey": {
+     "pct": -3.8,
+     "vs_voo": -3.76,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.48
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -5.59
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.32
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.7971,
+       "vs_voo": -3.7643
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 0.08,
+     "vs_voo": 0.31,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 0.64
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.43
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -1.48
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.24
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 2.1
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W52",
+       "pct": 1.36
+      },
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W52",
+       "pct": 0.53
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 0.48
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 1.65
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": -0.66
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.51,
+       "vs_voo": -0.4772
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 0.6707,
+       "vs_voo": 1.1064
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -4.94,
+     "vs_voo": -4.43,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -9.22
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -5.36
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -4.9379,
+       "vs_voo": -4.4342
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -1.18,
+     "vs_voo": -0.95,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -2.24
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 4.9
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.24
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.68
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -1.76
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 1.66
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 0.48
+      },
+      {
+       "symbol": "NFLX",
+       "snapshot_id": "2026-W52",
+       "pct": 0.24
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W52",
+       "pct": -4.57
+      },
+      {
+       "symbol": "TTE",
+       "snapshot_id": "2026-W52",
+       "pct": 1.36
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.2025,
+       "vs_voo": -2.1697
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": -0.1673,
+       "vs_voo": 0.2684
+      }
+     ]
+    },
+    "voo": {
+     "pct": -0.23,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": -0.03
+      },
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W52",
+       "pct": -0.44
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.0328
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": -0.4357
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-23",
+   "books": {
+    "desk": {
+     "pct": -1.93,
+     "vs_voo": -2.56,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.54
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 0.8
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -3.7
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 1.19
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 2.99
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 2.16
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -4.5426,
+       "vs_voo": -5.3802
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 0.689,
+       "vs_voo": 0.2577
+      }
+     ]
+    },
+    "research_all": {
+     "pct": -0.52,
+     "vs_voo": -1.16,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": -0.6
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -4.54
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 2.54
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.03
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.94
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 0.8
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -3.7
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 1.19
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 2.99
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 2.16
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.737,
+       "vs_voo": -2.5746
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 0.689,
+       "vs_voo": 0.2577
+      }
+     ]
+    },
+    "survey": {
+     "pct": -2.66,
+     "vs_voo": -3.5,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.04
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -4.36
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.58
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.6604,
+       "vs_voo": -3.4979
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 0.81,
+     "vs_voo": 0.17,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 1.31
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 0.94
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": -0.04
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.93
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 2.54
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W52",
+       "pct": 1.8
+      },
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W52",
+       "pct": 1.2
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 1.32
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 2.16
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 0.8
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.1641,
+       "vs_voo": -0.6735
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.4535,
+       "vs_voo": 1.0222
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -3.43,
+     "vs_voo": -3.79,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -5.5
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -4.55
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -3.43,
+       "vs_voo": -3.7926
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.14,
+     "vs_voo": -0.77,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -1.67
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 6.86
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.93
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -7.03
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -0.99
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 2.99
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 1.32
+      },
+      {
+       "symbol": "NFLX",
+       "snapshot_id": "2026-W52",
+       "pct": 2.66
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W52",
+       "pct": -2.79
+      },
+      {
+       "symbol": "TTE",
+       "snapshot_id": "2026-W52",
+       "pct": 1.23
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.3519,
+       "vs_voo": -2.1895
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.0799,
+       "vs_voo": 0.6487
+      }
+     ]
+    },
+    "voo": {
+     "pct": 0.63,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 0.84
+      },
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W52",
+       "pct": 0.43
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 0.8376
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 0.4312
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-24",
+   "books": {
+    "desk": {
+     "pct": -0.78,
+     "vs_voo": -2.17,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.08
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 1.34
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -4.89
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 3.34
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 3.87
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 3.99
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.0814,
+       "vs_voo": -4.6834
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.5301,
+       "vs_voo": 0.3375
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.5,
+     "vs_voo": -0.89,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 0.01
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.08
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 4.16
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -6.46
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 2.75
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 1.34
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -4.89
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 3.34
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 3.87
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 3.99
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.5254,
+       "vs_voo": -2.1274
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.5301,
+       "vs_voo": 0.3375
+      }
+     ]
+    },
+    "survey": {
+     "pct": -2.08,
+     "vs_voo": -3.68,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.5
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.54
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.19
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -2.0793,
+       "vs_voo": -3.6812
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 1.9,
+     "vs_voo": 0.5,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 2.04
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 2.75
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.5
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.33
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 4.16
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W52",
+       "pct": 3.41
+      },
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W52",
+       "pct": 1.92
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 2.25
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 3.99
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 1.34
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.2234,
+       "vs_voo": -0.3786
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 2.5811,
+       "vs_voo": 1.3886
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -2.99,
+     "vs_voo": -4.11,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -4.74
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -3.99
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -2.9883,
+       "vs_voo": -4.1117
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.13,
+     "vs_voo": -1.53,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -1.14
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 4.13
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -3.33
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -6.46
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -1.45
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 3.87
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 2.25
+      },
+      {
+       "symbol": "NFLX",
+       "snapshot_id": "2026-W52",
+       "pct": 4.04
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W52",
+       "pct": -5.28
+      },
+      {
+       "symbol": "TTE",
+       "snapshot_id": "2026-W52",
+       "pct": 2.07
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.6509,
+       "vs_voo": -3.2529
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.3898,
+       "vs_voo": 0.1973
+      }
+     ]
+    },
+    "voo": {
+     "pct": 1.4,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 1.6
+      },
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W52",
+       "pct": 1.19
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.602
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.1926
+      }
+     ]
+    }
+   }
+  },
+  {
+   "as_of": "2026-12-28",
+   "books": {
+    "desk": {
+     "pct": -1.03,
+     "vs_voo": -2.23,
+     "positions": [
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.33
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 1.01
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -6.73
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 2.26
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 6.32
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 3.45
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -3.3281,
+       "vs_voo": -4.733
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.262,
+       "vs_voo": 0.2657
+      }
+     ]
+    },
+    "research_all": {
+     "pct": 0.41,
+     "vs_voo": -0.79,
+     "positions": [
+      {
+       "symbol": "XOM",
+       "snapshot_id": "2026-W49",
+       "pct": 0.76
+      },
+      {
+       "symbol": "LLY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.33
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 4.05
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -5.93
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 2.22
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 1.01
+      },
+      {
+       "symbol": "MU",
+       "snapshot_id": "2026-W52",
+       "pct": -6.73
+      },
+      {
+       "symbol": "ADBE",
+       "snapshot_id": "2026-W52",
+       "pct": 2.26
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 6.32
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 3.45
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -0.4476,
+       "vs_voo": -1.8525
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.262,
+       "vs_voo": 0.2657
+      }
+     ]
+    },
+    "survey": {
+     "pct": -1.51,
+     "vs_voo": -2.91,
+     "positions": [
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.17
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W49",
+       "pct": -1.27
+      },
+      {
+       "symbol": "RY",
+       "snapshot_id": "2026-W49",
+       "pct": -3.42
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.5074,
+       "vs_voo": -2.9123
+      }
+     ]
+    },
+    "momentum": {
+     "pct": 1.66,
+     "vs_voo": 0.46,
+     "positions": [
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W49",
+       "pct": 1.44
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W49",
+       "pct": 2.22
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W49",
+       "pct": 0.17
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.63
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W49",
+       "pct": 4.05
+      },
+      {
+       "symbol": "V",
+       "snapshot_id": "2026-W52",
+       "pct": 3.3
+      },
+      {
+       "symbol": "PG",
+       "snapshot_id": "2026-W52",
+       "pct": 1.32
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 2.29
+      },
+      {
+       "symbol": "MA",
+       "snapshot_id": "2026-W52",
+       "pct": 3.45
+      },
+      {
+       "symbol": "AMGN",
+       "snapshot_id": "2026-W52",
+       "pct": 1.01
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.049,
+       "vs_voo": -0.3559
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 2.2741,
+       "vs_voo": 1.2778
+      }
+     ]
+    },
+    "lifestyle": {
+     "pct": -2.16,
+     "vs_voo": -3.09,
+     "positions": [
+      {
+       "symbol": "AES",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -0.23
+      },
+      {
+       "symbol": "LULU",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -1.93
+      },
+      {
+       "symbol": "RPM",
+       "snapshot_id": "2026-W49-lifestyle",
+       "pct": -4.32
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49-lifestyle",
+       "week": "2026-11-30",
+       "pct": -2.1629,
+       "vs_voo": -3.0902
+      }
+     ]
+    },
+    "monkey": {
+     "pct": -0.31,
+     "vs_voo": -1.51,
+     "positions": [
+      {
+       "symbol": "NEE",
+       "snapshot_id": "2026-W49",
+       "pct": -0.97
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W49",
+       "pct": 1.79
+      },
+      {
+       "symbol": "KO",
+       "snapshot_id": "2026-W49",
+       "pct": -2.63
+      },
+      {
+       "symbol": "JNJ",
+       "snapshot_id": "2026-W49",
+       "pct": -5.93
+      },
+      {
+       "symbol": "TSM",
+       "snapshot_id": "2026-W49",
+       "pct": -1.49
+      },
+      {
+       "symbol": "NVO",
+       "snapshot_id": "2026-W52",
+       "pct": 6.32
+      },
+      {
+       "symbol": "VZ",
+       "snapshot_id": "2026-W52",
+       "pct": 2.29
+      },
+      {
+       "symbol": "NFLX",
+       "snapshot_id": "2026-W52",
+       "pct": 2.42
+      },
+      {
+       "symbol": "SKHY",
+       "snapshot_id": "2026-W52",
+       "pct": -7.41
+      },
+      {
+       "symbol": "TTE",
+       "snapshot_id": "2026-W52",
+       "pct": 2.48
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": -1.8452,
+       "vs_voo": -3.2501
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 1.2205,
+       "vs_voo": 0.2243
+      }
+     ]
+    },
+    "voo": {
+     "pct": 1.2,
+     "vs_voo": null,
+     "positions": [
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W49",
+       "pct": 1.4
+      },
+      {
+       "symbol": "VOO",
+       "snapshot_id": "2026-W52",
+       "pct": 1.0
+      }
+     ],
+     "sleeves": [
+      {
+       "snapshot_id": "2026-W49",
+       "week": "2026-11-30",
+       "pct": 1.4049
+      },
+      {
+       "snapshot_id": "2026-W52",
+       "week": "2026-12-21",
+       "pct": 0.9963
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

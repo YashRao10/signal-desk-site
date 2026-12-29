@@ -1,0 +1,232 @@
+[
+ {
+  "pick_id": "2026-W52-research-AMGN",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "research",
+  "symbol": "AMGN",
+  "slot": 1,
+  "composite_score": 0.7975,
+  "sector": "Health Technology",
+  "scores": {
+   "fundamentals": 0.8729,
+   "technicals": 0.7645,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "AMGN came through a quality and momentum scan.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "10 of 10 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2026-W52-research-MU",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "research",
+  "symbol": "MU",
+  "slot": 2,
+  "composite_score": 0.7873,
+  "sector": "Electronic Technology",
+  "scores": {
+   "fundamentals": 1.0,
+   "technicals": 0.5795,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "MU came up on a quality and momentum scan.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "10 of 10 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2026-W52-research-ADBE",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "research",
+  "symbol": "ADBE",
+  "slot": 3,
+  "composite_score": 0.7825,
+  "sector": "Technology Services",
+  "scores": {
+   "fundamentals": 1.0,
+   "technicals": 0.564,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "Figures are shown in the private view.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "6 of 6 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2026-W52-research-NVO",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "research",
+  "symbol": "NVO",
+  "slot": 4,
+  "composite_score": 0.7796,
+  "sector": "Health Technology",
+  "scores": {
+   "fundamentals": 0.9686,
+   "technicals": 0.5925,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "That mix is why the quality on sale scan flagged it.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "8 of 8 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2026-W52-research-MA",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "research",
+  "symbol": "MA",
+  "slot": 5,
+  "composite_score": 0.7704,
+  "sector": "Finance",
+  "scores": {
+   "fundamentals": 0.7457,
+   "technicals": 0.8305,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "MA was picked by the quality momentum scan.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "12 of 12 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2026-W52-monkey-NVO",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "monkey",
+  "symbol": "NVO",
+  "slot": 1,
+  "composite_score": null,
+  "sector": "Health Technology",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2026-W52-monkey-VZ",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "monkey",
+  "symbol": "VZ",
+  "slot": 2,
+  "composite_score": null,
+  "sector": "Communications",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2026-W52-monkey-NFLX",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "monkey",
+  "symbol": "NFLX",
+  "slot": 3,
+  "composite_score": null,
+  "sector": "Technology Services",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2026-W52-monkey-SKHY",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "monkey",
+  "symbol": "SKHY",
+  "slot": 4,
+  "composite_score": null,
+  "sector": "Electronic Technology",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2026-W52-monkey-TTE",
+  "snapshot_id": "2026-W52",
+  "week": "2026-12-21",
+  "made_at": "2026-12-21T23:51:01Z",
+  "lane": "monkey",
+  "symbol": "TTE",
+  "slot": 5,
+  "composite_score": null,
+  "sector": "Energy Minerals",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ }
+]

@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>YR Signal Desk: meet the agents</title>
+<meta name="description" content="AI agents research stocks on paper and get scored against VOO over 12 weeks. A test in progress, not advice.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YR Signal Desk: meet the agents">
+<meta property="og:description" content="AI agents research stocks on paper and get scored against VOO over 12 weeks. A test in progress, not advice.">
+<meta property="og:url" content="https://yashrao10.github.io/signal-desk-site/agents.html">
+<meta property="og:image" content="https://yashrao10.github.io/signal-desk-site/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#05070d;--panel:rgba(11,16,28,.9);--line:rgba(120,150,200,.18);--txt:#e6ecf7;--mut:#8b98b3;--up:#3ee6a8;--dn:#ff5c7a;--cy:#5cc8ff;--am:#ffb547;--vi:#a78bfa}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--txt);font-family:-apple-system,'Segoe UI',system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;display:block}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+header .sub{display:none}header h1{font-size:30px!important}header .chips{margin-top:6px}
+header{position:fixed;bottom:14px;left:16px;z-index:4;max-width:440px;pointer-events:none;padding:12px 16px 14px;border-radius:16px;background:linear-gradient(135deg,rgba(5,7,13,.82),rgba(5,7,13,.55));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(120,150,200,.15)}
+#nav{position:fixed;top:14px;left:16px;z-index:7;display:flex;gap:4px;background:rgba(5,7,13,.8);border:1px solid var(--line);border-radius:10px;padding:4px;font-size:12px;font-weight:600}
+#nav a{padding:7px 12px;border-radius:7px;color:var(--mut);text-decoration:none}#nav a.on{background:rgba(92,200,255,.16);color:#fff}#nav a:hover{color:#fff}
+.hb{pointer-events:auto;margin:8px 8px 0 0;background:rgba(5,7,13,.6);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px 12px;font-size:12px;cursor:pointer}
+#list{display:none;max-width:640px;margin:0 auto;padding:70px 16px 40px}
+html.aslist,.aslist body{overflow:auto;height:auto}.aslist #c,.aslist header,.aslist #steps,.aslist #hint,.aslist #panel,.aslist body::before{display:none}.aslist #list{display:block}
+#list h1{font-size:28px}#list .lead{color:var(--mut);font-size:15px;line-height:1.55;margin:10px 0 6px}
+#list h3{font-size:12px;letter-spacing:.12em;color:var(--am);margin:24px 0 8px}
+#list details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-bottom:8px}
+#list summary{padding:13px 14px;cursor:pointer;font-size:16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}#list summary::-webkit-details-marker{display:none}
+#list summary::after{content:'+';margin-left:auto;color:var(--mut);font-weight:400}#list details[open] summary::after{content:'–'}
+#list .in{padding:0 14px 14px;font-size:14px;line-height:1.55;color:#cdd6e8}#list ul{padding-left:18px;margin-bottom:10px}#list .in h4{font-size:11px;color:var(--mut);margin:10px 0 4px}#list .in a[href="#"]{display:none}
+#list .k{font-size:10px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 7px;font-weight:500}#list .k.ai{color:var(--am);border-color:var(--am)}
+.lab.agent{transition:opacity .25s}
+body::before{content:'';position:fixed;left:0;top:0;width:620px;height:230px;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 0 0,rgba(3,5,10,.92) 0%,rgba(3,5,10,.75) 45%,rgba(3,5,10,0) 75%)}
+.eyebrow{font-size:11px;letter-spacing:.22em;color:var(--am)}
+h1{font-size:34px;line-height:1.06;letter-spacing:-.02em;margin-top:8px}
+h1 span{background:linear-gradient(95deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:13px;margin-top:8px;line-height:1.5}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chip{font-size:10px;letter-spacing:.1em;padding:4px 9px;border:1px solid var(--line);color:var(--mut);border-radius:999px;background:rgba(5,7,13,.5)}
+.chip.warn{border-color:var(--am);color:var(--am)}
+#steps{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;backdrop-filter:blur(8px);max-width:calc(100% - 32px);overflow-x:auto}
+@media(min-width:1000px){#steps{left:auto;right:16px;transform:none;max-width:calc(100% - 490px)}}
+#steps button{background:none;border:1px solid transparent;color:var(--mut);border-radius:9px;padding:7px 11px;font-size:12px;cursor:pointer;white-space:nowrap}
+#steps button.on{color:var(--txt);border-color:var(--cy);background:rgba(92,200,255,.1)}
+#steps button b{color:var(--am);margin-right:5px;font-weight:600}
+#panel{position:fixed;top:20px;right:20px;bottom:84px;z-index:6;width:400px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;backdrop-filter:blur(10px);overflow:auto;transform:translateX(30px);opacity:0;pointer-events:none;transition:.35s}
+#panel.on{transform:none;opacity:1;pointer-events:auto}
+#panel .x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+#panel .lv-green{color:#3ee6a8}#panel .lv-amber{color:#ffb547}#panel .lv-red{color:#ff5c7a}
+#panel .team{font-size:10px;letter-spacing:.18em;color:var(--mut)}
+#panel h2{font-size:24px;margin-top:4px;display:flex;align-items:center;gap:8px}
+#panel .ai{font-size:9px;letter-spacing:.12em;color:var(--am);border:1px solid var(--am);border-radius:999px;padding:2px 7px}
+#panel .code{font-size:9px;letter-spacing:.12em;color:var(--cy);border:1px solid var(--cy);border-radius:999px;padding:2px 7px}
+#panel h4{font-size:10px;letter-spacing:.18em;color:var(--mut);margin:16px 0 6px}
+#panel p,#panel li{font-size:13px;line-height:1.55;color:#cdd6e8}
+#panel ul{padding-left:18px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:rgba(255,255,255,.02)}
+.card b{font-size:14px}.card .m{font-size:12px;color:var(--mut)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:6px;background:rgba(255,255,255,.05)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:11px;color:var(--mut)}
+.legend span::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:var(--c)}
+.tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:6px;margin:2px 4px 0 0;border:1px solid var(--line);color:var(--mut)}
+.tag.gap{color:var(--cy);border-color:rgba(92,200,255,.5)}.tag.excess{color:var(--dn);border-color:rgba(255,92,122,.5)}
+.tag.drift{color:var(--am);border-color:rgba(255,181,71,.5)}.tag.ok{color:var(--up);border-color:rgba(62,230,168,.5)}
+.v-passed{color:var(--up)}.v-dropped,.v-blocked_fact_check{color:var(--dn)}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.nav button{background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12px}
+.lab{font-size:11px;letter-spacing:.12em;color:var(--txt);background:rgba(5,7,13,.78);border:1px solid var(--line);padding:4px 9px;border-radius:7px;white-space:nowrap;cursor:pointer;pointer-events:auto;display:flex;align-items:center;gap:6px}
+.lab:hover{border-color:var(--cy)}
+.lab .n{color:var(--am);font-weight:700}
+.lab.zone{cursor:default;pointer-events:none;color:var(--mut);font-size:10px;letter-spacing:.2em;border-style:dashed}
+#hint{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:4;font-size:12px;color:var(--mut)}
+#runBtn{pointer-events:auto;margin-top:14px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(95deg,#1d6fa5,#5b3fb0);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 0 24px rgba(92,200,255,.35)}
+#runBtn:hover{filter:brightness(1.15)}#runBtn[disabled]{opacity:.55;cursor:default}
+#runBtn .dot{width:10px;height:10px;border-radius:50%;background:#3ee6a8;box-shadow:0 0 10px #3ee6a8}
+#runNote{display:none}
+#skipBtn{pointer-events:auto;margin-left:8px;background:none;border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:9px 12px;font-size:12px;cursor:pointer;display:none}
+.say{font-size:11px;color:#e6ecf7;background:rgba(10,16,30,.92);border:1px solid var(--cy);border-radius:10px;padding:6px 10px;max-width:220px;white-space:normal;line-height:1.35;pointer-events:none;box-shadow:0 0 14px rgba(92,200,255,.35);transform:translateY(-18px)}
+.say b{color:var(--am)}
+@media(max-width:760px){header{left:16px;right:16px;top:62px;bottom:auto}h1{font-size:22px}.sub{display:none}#panel{left:12px;right:12px;width:auto;top:auto;bottom:76px;max-height:58%}#hint{display:none}}
+</style>
+<style>html.embed body>:not(canvas):not(script){display:none!important}</style>
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<nav id="nav"><a href="index.html">Home</a><a href="results.html">Results</a><a class="on" href="agents.html">Meet the agents</a><a href="timeline.html">Timeline</a><a href="atlas.html">Atlas</a></nav>
+<main id="list"></main>
+<canvas id="c" aria-label="3D trading floor with one desk per agent"></canvas>
+<header>
+  <div class="eyebrow mono">YR SIGNAL DESK</div>
+  <h1 title="Each desk is an agent. They study a portfolio, find what it needs, research stocks that fill those needs, and hand over a short list. Click any agent.">The agents <span>at work.</span></h1>
+  <div class="sub" hidden>Each desk is an agent. They study a portfolio, find what it needs, research stocks that fill those needs, and hand over a short list. Click any agent, or follow the steps below.</div>
+  <div class="chips"><span class="chip warn mono" id="weekChip">PREVIEW · NOT ADVICE</span><span class="chip mono" id="regChip"></span></div>
+  <button id="runBtn" title="Replays this week's real run, step by step, ending with the short list on the board. Research to decide on, not advice."><span class="dot"></span>REPLAY THE RUN</button><button id="skipBtn">Skip</button><br>
+  <button id="resetBtn" class="hb">Reset view</button><button id="wealthBtn" class="hb">How a pick gets made</button><button id="debateBtn" class="hb">Bull vs Bear</button><button id="youBtn" class="hb" hidden>Your accounts</button>
+  <div id="runNote">Replays this week's real run, step by step, ending with the short list on the board. Research to decide on, not advice. No money moves unless you place the trade.</div>
+</header>
+<div id="panel" role="dialog" aria-live="polite"><button class="x" id="px" aria-label="Close">×</button><div id="pbody"></div></div>
+<div id="hint">Drag to look around · point at a robot for its name · click it to see its work</div>
+<div id="steps" aria-label="Steps"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+// ---------- DATA ----------
+const QP=new URLSearchParams(location.search),get=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+// newest week on the paper ledger, unless ?id= asks for another one
+const LEDG=(await get('data/records/paper/ledger.json'))||{};
+const QID=QP.get('id'),SID=/^\d{4}-W\d{2}$/.test(QID||'')?QID:(LEDG.fills||[]).map(f=>f.snapshot_id.slice(0,8)).sort().pop()||'2026-W49';
+const [SV,PICKS,RES,SNAP,REG,OFF]=await Promise.all([null,(async()=>{const sv=await get(`data/records/preview/${SID}-survey.json`);if(sv)return sv;const mn=await get(`data/records/${SID}.json`);return Array.isArray(mn)?mn.filter(p=>p.lane==='research').map(p=>({...p,fills:p.fills||[],account:p.account||null})):null})(),
+  get(`data/records/preview/${SID}-survey-research.json`),get(`data/snapshots/${SID}.json`),get(`data/snapshots/regime/${SID}.json`),get(`data/records/${SID}.json`)]);
+const [DESK,ALERTS,DEB,PM,EARN]=await Promise.all([get(`data/records/desk/${SID}.json`),get('data/records/paper/alerts.json'),get(`data/records/preview/${SID}-debate.json`),get('data/records/paper/postmortem.json'),null]);
+const regime=REG&&REG.regime&&REG.regime.label?REG.regime:null;
+document.getElementById('regChip').textContent=regime?`REGIME: ${regime.label.toUpperCase()} · APPROX.`:'';
+document.getElementById('regChip').hidden=!regime;
+const [SCB,SCH_]=await Promise.all([get('data/records/paper/board.json'),get('data/records/paper/history.json')]);
+if(SCB){const c=document.getElementById('weekChip');c.dataset.snap=SCB.as_of}
+const BOOK_ORDER=['desk','research_all','survey','momentum','monkey','voo'],BOOK_COL={desk:'#3ee6a8',research_all:'#5cc8ff',survey:'#b18cff',momentum:'#ff8a5c',monkey:'#ffb547',voo:'#cdd6e8'};
+const sgn=v=>v==null?'n/a':(v>0?'+':'')+v.toFixed(2)+'%';
+const WEEK=(PICKS&&PICKS[0]&&PICKS[0].week)||(DESK&&DESK.week)||SID;
+document.getElementById('weekChip').textContent=`WEEK OF ${WEEK} · PREVIEW · NOT ADVICE`+` · SNAPSHOT ${SCB?SCB.as_of:''}`;
+const acct=p=>p.account?`for the ${p.account} account · `:'';   // the public copy has no account names
+const NOSV='<p>The portfolio it reads is private, so its contents are not shown here.</p>';
+const pct=x=>`${x}%`;
+const fillsTxt=(p,sep)=>p.fills&&p.fills.length?`fills ${p.fills.join(sep)}`:'';
+var RUN={active:false,step:0,revealed:[],label:'',timers:[]};
+const BCOL={'Technology':'#5cc8ff','Broad US market':'#8b98b3','International':'#a78bfa','Utilities and power':'#ffb547','Energy':'#ff8a4c','Healthcare':'#3ee6a8','Consumer':'#f472b6','Financials':'#facc15','Industrials':'#94a3b8','Defense and aerospace':'#64748b','Cash-like':'#cbd5e1','Gold and materials':'#d4a373','Real estate':'#22d3ee','Communications':'#c084fc','Other':'#475569'};
+function bar(b){const e=Object.entries(b);return `<div class="bar">${e.map(([k,v])=>`<i style="width:${v}%;background:${BCOL[k]||'#475569'}" title="${k} ${v}%"></i>`).join('')}</div>
+  <div class="legend">${e.slice(0,6).map(([k,v])=>`<span style="--c:${BCOL[k]||'#475569'}">${k} ${v}%</span>`).join('')}</div>`}
+const needs=SV?SV.plan.needs:[];const picks=PICKS||[];
+const kindLabel={gap:'GAP',excess:'TOO MUCH',overlap:'OVERLAP',drift:'OFF ITS JOB',ok:'ON TRACK'};
+
+// ---------- AGENTS: what they do + what they found this week ----------
+const A=[
+ {id:'surveyor',step:1,name:'Surveyor',team:'Survey',kind:'code',pos:[-24,-8],
+  does:['Reads the brokerage accounts, read-only','Groups every holding by sector, stocks vs funds','Finds stocks held in more than one account'],
+  week:()=>!SV?NOSV:''},
+ {id:'planner',step:2,name:'Planner',team:'Survey',kind:'code',pos:[-14,-8],
+  does:['Compares each account with the job it is meant to do','Lists gaps, things that are too heavy, and drift','Tells Research where to look and what not to add'],
+  week:()=>!SV?NOSV+(RES?`<p style="margin-top:8px">It told Research to look in <b>${RES.targets.join(' and ')}</b> and to skip <b>${RES.avoid.join(', ')}</b>.</p>`:''):needs.map(n=>`<div class="card"><span class="tag ${n.kind}">${kindLabel[n.kind]||n.kind}</span><span class="tag">${n.account==='all'?'all accounts':(SV.accounts[n.account]||{}).label||n.account}</span><p style="margin-top:4px">${n.text}</p></div>`).join('')
+   +(SV?`<h4 class="mono">HANDED TO RESEARCH</h4><p>Look in: <b>${SV.plan.research_targets.join(', ')||'nothing'}</b><br>Do not add: <b>${SV.plan.avoid_adding.join(', ')||'nothing'}</b></p>`:'')},
+ {id:'scout',step:3,name:'Scout',team:'Research',kind:'code',pos:[-4,-8],
+  does:['Runs the saved Robinhood scans: Quality Momentum and Quality on Sale','Keeps the 15 largest from each','Keeps only stocks that fill a gap the Planner named'],
+  week:()=>RES?`<p>Searched ${RES.searched} candidates. Looked in <b>${RES.targets.join(' and ')}</b>, skipped anything in <b>${RES.avoid.join(', ')}</b>.</p>`
+   +RES.found.map(f=>`<div class="card"><b>${f.symbol}</b> <span class="m">${f.sector}</span><br>${f.fills.map(x=>`<span class="tag gap">fills ${x}</span>`).join('')}</div>`).join(''):'<p>No research file.</p>'},
+ {id:'fund',step:4,name:'Fundamentals',team:'Research',kind:'code',pos:[-8,2],
+  does:['Scores quality and value: return on equity, margins, forward P/E','Smooth scale, so candidates do not tie'],week:()=>scoreList('fundamentals')},
+ {id:'tech',step:4,name:'Technicals',team:'Research',kind:'code',pos:[-2,4],
+  does:['Scores trend: RSI, above or below the 50 and 200 day averages'],week:()=>scoreList('technicals')},
+ {id:'macro',step:4,name:'Macro',team:'Research',kind:'code',pos:[4,2],
+  does:['Reads the market regime from the Regime Classifier','Favors sectors that usually do well in it'],week:()=>`<p>${regime?`Regime: <b>${regime.label}</b> (data to ${regime.as_of}, sector match is approximate). Favors ${regime.best_sectors.join(', ')}.`:'Regime not set this week.'}</p>`+scoreList('macro_fit')},
+ {id:'fit',step:4,name:'Portfolio fit',team:'Research',kind:'code',pos:[-14,2],
+  does:['Lowers the score of stocks the portfolio already holds'],week:()=>SV?scoreList('portfolio_fit'):NOSV},
+ {id:'writer',step:5,name:'Writer',team:'Research',kind:'ai',pos:[8,-8],
+  does:['Writes why each pick is worth a look, and which gap it fills','Writes what would make the pick wrong','May only use numbers from the data'],
+  week:()=>picks.map(p=>`<div class="card"><b>${p.symbol}</b> <span class="m">${acct(p)}${fillsTxt(p,', ')}</span><p style="margin-top:6px">${p.writer.reason}</p><p style="margin-top:6px;color:var(--mut)"><b style="color:var(--txt)">Wrong if:</b> ${p.writer.risk}</p></div>`).join('')},
+ {id:'skeptic',step:6,name:'Skeptic',team:'Review',kind:'ai',pos:[22,-10],
+  does:['Works behind the firewall, can only read the research team\'s work','Argues against each pick','Drops it if the danger in the data is not covered'],
+  week:()=>picks.map(p=>`<div class="card"><b>${p.symbol}</b> <span class="v-${p.review.verdict} mono">${(p.review.verdict||'').replace('_',' ')}</span><p style="margin-top:4px">${p.review.skeptic_note||'(skipped: blocked earlier)'}</p></div>`).join('')},
+ {id:'facts',step:6,name:'Fact checker',team:'Review',kind:'code',pos:[22,-2],
+  does:['Checks every number and date in the Writer\'s text against the real data','Blocks the pick if anything does not trace'],
+  week:()=>{let t=0,c=0;picks.forEach(p=>{const m=/(\d+) of (\d+)/.exec(p.review.fact_check_note||'');if(m){t+=+m[1];c+=+m[2]}});
+   return `<p>Traced <b>${t} of ${c}</b> numbers this week.</p><p style="color:var(--mut)">It also caught a bug in itself: it first read the earnings date 2026-12-03 as loose numbers and blocked RY by mistake. Fixed and tested, then RY was reviewed again.</p>`}},
+ {id:'score',step:7,name:'Scorekeeper',team:'Review',kind:'code',pos:[30,4],
+  does:['Grades every pick against VOO at 1, 3 and 6 months','Never edits a pick after it is made'],week:()=>'<p>Every pick is marked against VOO each night. The scores are on the <a href="results.html" style="color:var(--cy)">Results page</a>.</p>'},
+ {id:'monkey',step:7,name:'Random Monkey',team:'Baseline',kind:'code',pos:[-26,8],
+  does:['Picks at random from the same list','If the agents cannot beat it, the scorecard says so'],week:()=>`<p>This week it drew ${(OFF||[]).filter(r=>r.lane==='monkey').map(r=>r.symbol).join(', ')||'5 at random'}.</p>`},
+ {id:'stability',step:4,name:'Stability tester',team:'Research',kind:'code',pos:[0,0],
+  does:['Shakes the scoring weights 500 times (each one 0.5x to 1.5x) and re-ranks the same stocks','A pick that stays in the top list in most runs is robust; one that needs the exact weights is a coin flip','Refuses to report if it cannot first reproduce the real picks'],
+  week:()=>{if(!DESK)return '<p>Not run for this week.</p>';const st=DESK.stability;
+   const lane=(k,t)=>{const x=st[k];if(!x)return '';if(!x.reproducible)return `<h4 class="mono">${t}</h4><p style="color:var(--mut)">${x.note}</p>`;
+     return `<h4 class="mono">${t} · ${x.runs} RUNS</h4>`+x.picks.map(r=>`<div class="card"><b>${r.symbol}</b> <span class="tag ${r.label==='robust'?'ok':r.label==='fragile'?'excess':'drift'}">${r.label.toUpperCase()}</span> <span class="m mono">in the top ${x.top_n} in ${Math.round(r.share*100)}% of runs</span>${bar({kept:Math.round(r.share*100),out:100-Math.round(r.share*100)})}</div>`).join('')
+     +(x.challengers.length?`<p style="margin-top:6px;color:var(--mut)">Next in line: ${x.challengers.map(c=>`${c.symbol} (${Math.round(c.share*100)}%)`).join(', ')}</p>`:'')};
+   return lane('survey','THIS WEEK\'S PICKS')+lane('research','FIRST RESEARCH LIST')}},
+ {id:'bull',step:6,name:'Bull',team:'Review',kind:'ai',pos:[0,0],
+  does:['Makes the strongest honest case FOR each pick, from the same facts','Any number it cites must trace to the data, or its case is thrown out','Idea from TradingAgents (UCLA/MIT): debate before deciding'],
+  week:()=>debateWeek('bull')+'<p style="margin-top:8px"><a href="#" onclick="window.__openDebate();return false" style="color:var(--cy)">Open the debate wall</a></p>'},
+ {id:'bear',step:6,name:'Bear',team:'Review',kind:'ai',pos:[0,0],
+  does:['Makes the strongest honest case AGAINST each pick','The Referee (plain code) labels each pick clear, contested or weak; it never picks a winner by rhetoric'],
+  week:()=>debateWeek('bear')},
+ {id:'momentum',step:7,name:'Momentum baseline',team:'Baseline',kind:'code',pos:[0,0],
+  does:['Buys the 5 strongest trends from the same list: above the 200 and 50 day averages, nearest the 52 week high','No fundamentals, no review','Studies found AI picks mostly ride momentum. If the desk cannot beat this book, it has no edge'],
+  week:()=>DESK?`<p>This week it holds <b>${DESK.momentum.map(m=>m.symbol).join(', ')}</b>.</p>`+(SCB&&SCB.books.momentum?`<p>Book: <b>${sgn(SCB.books.momentum.pct_return)}</b> · vs VOO ${sgn(SCB.books.momentum.vs_voo).replace('%',' pts')}</p>`:''):'<p>Not run for this week.</p>'},
+ {id:'paper',step:7,name:'Paper Trader',team:'Desk',kind:'code',pos:[0,0],
+  does:['Buys every book\'s picks with fake money at the pick-day close','Marks all books to market and keeps an append-only ledger','Feeds the Results page'],
+  week:()=>SCB?`<p>${Object.keys(SCB.books).length} books open, marked ${SCB.as_of}.</p>`+BOOK_ORDER.filter(b=>SCB.books[b]).map(b=>`<div class="card"><b style="color:${BOOK_COL[b]}">${SCB.books[b].label}</b> <span class="m mono">${sgn(SCB.books[b].pct_return)} · ${SCB.books[b].positions.map(p=>p.symbol).join(' ')}</span></div>`).join('')+'<p style="margin-top:8px"><a href="#" onclick="window.__openScore();return false" style="color:var(--cy)">Open the Gains and wealth wall</a></p>':'<p>No paper books yet.</p>'},
+ {id:'postmortem',step:7,name:'Post-mortem',team:'Desk',kind:'code',pos:[0,0],
+  does:['Reads every pick that fell 2 points or more behind VOO','Names the likely cause from pick-day data only: the market fell, earnings, a broken trend, bought at the high, a sector move, or the company itself','Counts which cause keeps coming back, so the desk can learn from it'],
+  week:()=>!PM?'<p>Runs after each mark.</p>':PM.laggers.length?(PM.lesson?`<p>Most common cause so far: <b>${PM.lesson.cause}</b> (${PM.lesson.count} of ${PM.lesson.of}).</p>`:'')+PM.laggers.map(r=>`<div class="card"><b>${r.symbol}</b> <span class="m mono">${sgn(r.pct)} · vs VOO ${sgn(r.vs_voo).replace('%',' pts')}</span>${r.causes.map(c=>`<span class="tag drift">${c}</span>`).join('')}<p style="margin-top:4px">${r.text}</p></div>`).join(''):`<p>No pick is 2 points behind VOO yet (marked ${PM.as_of}).</p>`},
+ {id:'risk',step:8,name:'Risk Watcher',team:'Risk',kind:'code',pos:[0,0],
+  does:['Limits live in code, not in a prompt: stop at -8%, warn at -5%, trailing 10 points, breaker at -10% for a book, 5 points behind VOO, sector over 40%, earnings within 7 days','Raises flags and lights the beacon. Never sells anything'],
+  week:()=>ALERTS?`<p>Light: <b class="lv-${ALERTS.level}">${ALERTS.level.toUpperCase()}</b> · marked ${ALERTS.as_of}</p>`+(ALERTS.alerts.length?ALERTS.alerts.map(x=>`<div class="card"><span class="tag ${x.level==='red'?'excess':'drift'}">${x.rule}</span><span class="tag">${(SCB&&SCB.books[x.book]||{}).label||x.book}</span><p style="margin-top:4px">${x.text}</p></div>`).join(''):'<p>No alerts.</p>'):'<p>Runs after each mark.</p>'},
+ {id:'sizer',step:8,name:'Position Sizer',team:'Risk',kind:'code',pos:[0,0],
+  does:['Suggests how big a pick could be, as a percent of the account it is for','0.5% risk per idea over an 8% stop, capped at 5% per name','Halved before earnings, capped at 3% if you already hold it elsewhere','At most 3 new ideas a week (overtrading sank most models in Alpha Arena); halved again in defensive mode when VOO is down 5%'],
+  week:()=>DESK?DESK.sizing.map(z=>`<div class="card"><b>${z.symbol}</b> <span class="m mono">${z.watchlist?'WATCHLIST · paper traded only':(z.pct_of_account==null?'size shown in the private view':`up to ${z.pct_of_account}% of the account · stop ${z.stop_pct}%`)}</span><p style="margin-top:4px;color:var(--mut)">${z.why.join(' · ')}</p></div>`).join('')+'<p style="margin-top:8px;color:var(--mut)">A ceiling to think with, not an order. You decide the size.</p>':'<p>Not run for this week.</p>'},
+ {id:'you',step:8,name:'You',team:'Decision',kind:'you',pos:[12,10],
+  does:['Read the short list','Decide, and place any trade yourself','No agent on this floor can place, change or cancel a trade'],
+  week:()=>picks.filter(p=>p.review.verdict==='passed').map(p=>`<div class="card"><b>${p.symbol}</b> <span class="m">${acct(p)}${fillsTxt(p,', ')}</span></div>`).join('')+'<p style="margin-top:10px;color:var(--mut)">Research to look at, not advice. Every decision is yours.</p><p style="margin-top:8px"><a href="#" onclick="window.__openYou();return false" style="color:var(--cy)">See your accounts and the what-if</a></p>'},
+];
+function debateWeek(side){if(!DEB)return `<p><b>Built and tested, not run yet.</b> It needs real model calls: 2 per pick, ${picks.length*2} for this week, haiku. It runs only after you say yes.</p><p style="color:var(--mut)">Until then the Skeptic is the only voice against a pick.</p>`;
+  return DEB.map(d=>`<div class="card"><b>${d.symbol}</b> <span class="tag ${d.call==='clear'?'ok':d.call==='weak'?'excess':d.call==='unresolved'?'':'drift'}">${d.call.toUpperCase()}</span><p style="margin-top:4px">${d[side].case||'<i>thrown out: '+d[side].note+'</i>'}</p>${d.correction?`<p style="margin-top:4px;color:var(--am)">${d.correction}</p>`:''}</div>`).join('')}
+function scoreList(k){return picks.length?'<p>Scores on the chosen picks (0 to 1):</p>'+picks.map(p=>`<div class="card"><b>${p.symbol}</b> <span class="m mono">${(p.scores[k]??'n/a')===null?'n/a':(+p.scores[k]).toFixed(2)}</span></div>`).join(''):''}
+
+// ---------- PHONE VIEW: a plain list of the agents; the 3D room loads only if asked for ----------
+if(innerWidth<760&&QP.get('3d')!=='1'){
+  const T=['Survey','Needs','Research','Score','Write','Review','Grade','You decide'];
+  document.documentElement.classList.add('aslist');
+  document.getElementById('list').innerHTML=`<h1>Meet the agents</h1><p class="lead">${A.length-1} agents work in 8 steps, then a person decides. Most are plain code. The ones marked AI use a language model. Tap one to see what it did this week.</p><p><a href="?3d=1" style="color:var(--cy)">Open the 3D room (heavy on phones)</a></p>`
+   +T.map((t,i)=>`<h3>${i+1} · ${t.toUpperCase()}</h3>`+A.filter(a=>a.step===i+1).map(a=>{let w='';try{w=a.week()}catch(e){console.error(a.id,e)}
+      return `<details><summary>${a.name}<span class="k ${a.kind}">${a.kind==='ai'?'AI':a.kind==='code'?'code':'person'}</span></summary><div class="in"><ul>${a.does.map(x=>`<li>${x}</li>`).join('')}</ul>${w}</div></details>`}).join('')).join('');
+  await new Promise(()=>{});   // stop here: nothing below (three.js, the scene) runs
+}
+// ---------- SCENE ----------
+const THREE=await import('three');
+const [{OrbitControls},{CSS2DRenderer,CSS2DObject},{RoundedBoxGeometry},{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=await Promise.all(['controls/OrbitControls','renderers/CSS2DRenderer','geometries/RoundedBoxGeometry','postprocessing/EffectComposer','postprocessing/RenderPass','postprocessing/UnrealBloomPass','postprocessing/OutputPass'].map(m=>import(`three/addons/${m}.js`)));
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+// Retina: render at full resolution with pixel ratio 1 (the Reflector mis-restores the viewport when pixelRatio > 1)
+renderer.setPixelRatio(1);canvas.style.width='100%';canvas.style.height='100%';
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x05070d);scene.fog=new THREE.Fog(0x05070d,140,460);
+const camera=new THREE.PerspectiveCamera(42,1,.1,1000);
+// bloom: screens, eyes and trims glow like a real control room (?fx=0 turns it off on slow machines)
+const _q=new URLSearchParams(location.search),FX=_q.get('fx')!=='0';
+const QUALITY={pr:1.5,fx:FX,checked:_q.get('fx')!==null,perf:_q.get('perf')==='1'};   // ?fx=1 forces the glow on, ?fx=0 off, ?perf=1 shows fps
+const composer=FX?new EffectComposer(renderer):null,bloom=FX?new UnrealBloomPass(new THREE.Vector2(256,256),.45,.4,.86):null;
+if(FX){composer.addPass(new RenderPass(scene,camera));composer.addPass(bloom);composer.addPass(new OutputPass())}
+const labels=new CSS2DRenderer();labels.domElement.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:3';document.body.appendChild(labels.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+// keep the view inside the office, facing the board
+controls.enablePan=false;controls.minPolarAngle=Math.PI*.18;controls.maxPolarAngle=Math.PI*.44;controls.minDistance=6;controls.maxDistance=76;
+controls.minAzimuthAngle=-Math.PI*.38;controls.maxAzimuthAngle=Math.PI*.38;
+const hemi=new THREE.HemisphereLight(0x9fb4ff,0x05070d,.55);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(20,40,20);scene.add(sun);
+
+// ---------- THE OFFICE ----------
+// regime -> room mood (approximate regime from the desktop's backfill)
+const RL=(regime?regime.label:'').toLowerCase();
+const MOOD=/recession|crisis|stress|contraction/.test(RL)?{c:0xff5c7a,sky:['#12030a','#3a0d1c']}:/tighten|stagfl|slow|hawk/.test(RL)?{c:0xffb547,sky:['#0b0603','#3a2208']}:{c:0x3ee6c8,sky:['#020a0c','#0b3036']};
+hemi.color.setHex(0x6f8fd8);hemi.intensity=.45;const accent=new THREE.PointLight(MOOD.c,30,60);accent.position.set(0,14,-12);scene.add(accent);
+const W0=-42,W1=42,Z0=-24,Z1=30,H=11;
+// ---------- FLOOR: mirror-polished tiles, carpet under the consoles, aisle lights ----------
+// a true reflection pass under a tinted tile layer
+// (mirror reflection removed 11/29 for speed: it drew the whole room twice per frame)
+const tileC=document.createElement('canvas');tileC.width=tileC.height=512;{const t=tileC.getContext('2d');t.fillStyle='#070b14';t.fillRect(0,0,512,512);
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){const v=8+Math.floor(Math.random()*5);t.fillStyle=`rgb(${v},${v+3},${v+10})`;t.fillRect(i*128+2,j*128+2,124,124)}
+  t.strokeStyle='rgba(110,140,200,.22)';t.lineWidth=2;for(let i=0;i<=4;i++){t.beginPath();t.moveTo(i*128,0);t.lineTo(i*128,512);t.stroke();t.beginPath();t.moveTo(0,i*128);t.lineTo(512,i*128);t.stroke()}}
+const tileT=new THREE.CanvasTexture(tileC);tileT.wrapS=tileT.wrapT=THREE.RepeatWrapping;tileT.repeat.set((W1-W0)/12,(Z1-Z0)/12);tileT.colorSpace=THREE.SRGBColorSpace;tileT.anisotropy=8;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W1-W0,Z1-Z0),new THREE.MeshStandardMaterial({map:tileT,metalness:.25,roughness:.3}));
+floor.rotation.x=-Math.PI/2;floor.position.set(0,0,(Z0+Z1)/2);scene.add(floor);
+const grid={material:{}};  // kept for compatibility with older code paths
+// aisle lights down the centre and along the walls
+const aisleM=new THREE.MeshBasicMaterial({color:0x9fd4ff});
+for(let z=Z0+4;z<Z1;z+=3){[-24,24].forEach(x=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.03,12),aisleM);l.position.set(x,.02,z);scene.add(l)})}
+// ---------- CITY: high-rise view, towers with lit windows, streets far below ----------
+const cityFrom=scene.children.length;
+const skyC=document.createElement('canvas');skyC.width=4;skyC.height=512;{const sx=skyC.getContext('2d');const sg=sx.createLinearGradient(0,0,0,512);
+  sg.addColorStop(0,'#01020a');sg.addColorStop(.45,'#050a1c');sg.addColorStop(.62,MOOD.sky[0]);sg.addColorStop(.72,MOOD.sky[1]);sg.addColorStop(.8,'#0a0c14');sg.addColorStop(1,'#020308');sx.fillStyle=sg;sx.fillRect(0,0,4,512)}
+const skyT=new THREE.CanvasTexture(skyC);skyT.colorSpace=THREE.SRGBColorSpace;
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(420,32,16),new THREE.MeshBasicMaterial({map:skyT,side:THREE.BackSide,fog:false,depthWrite:false})));
+scene.background=null;
+// stars
+{const n=900,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,e=.15+Math.random()*1.25,r=400;pos[i*3]=Math.cos(a)*Math.cos(e)*r;pos[i*3+1]=Math.sin(e)*r;pos[i*3+2]=Math.sin(a)*Math.cos(e)*r}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xcfe0ff,size:1.4,sizeAttenuation:false,fog:false,transparent:true,opacity:.8})))}
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// window textures: a few variants of lit grids
+function winTex(lit,warm){const c=document.createElement('canvas');c.width=64;c.height=128;const x=c.getContext('2d');x.fillStyle='#070b14';x.fillRect(0,0,64,128);
+  for(let r=0;r<16;r++)for(let k=0;k<8;k++){if(Math.random()>lit)continue;const h=warm?(30+Math.random()*20):(195+Math.random()*30);
+    x.fillStyle=`hsl(${h},${warm?70:40}%,${45+Math.random()*35}%)`;x.fillRect(k*8+1.5,r*8+2,5,4.5)}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;return t}
+const WT=[winTex(.35,true),winTex(.55,true),winTex(.25,false),winTex(.45,false)];
+const GROUND=-60;
+const blinkers=[];
+function tower(x,z,w,d,h){const base=GROUND;let y=base,cw=w,cd=d;const tiers=1+Math.floor(rnd()*3);
+  for(let t=0;t<tiers;t++){const th=h*(t===0?.6:.25)*(.8+rnd()*.4);const tex=WT[Math.floor(rnd()*WT.length)].clone();tex.needsUpdate=true;tex.repeat.set(cw/4,th/8);
+    const mat=new THREE.MeshStandardMaterial({color:0x0b1222,emissive:0xffffff,emissiveMap:tex,emissiveIntensity:.9,metalness:.6,roughness:.4});
+    const b=new THREE.Mesh(new THREE.BoxGeometry(cw,th,cd),mat);b.position.set(x,y+th/2,z);scene.add(b);y+=th;cw*=.72;cd*=.72}
+  if(rnd()<.45){const sp=new THREE.Mesh(new THREE.CylinderGeometry(.08,.25,6+rnd()*8,6),new THREE.MeshStandardMaterial({color:0x1a2333}));sp.position.set(x,y+4,z);scene.add(sp);y+=8}
+  const red=new THREE.Mesh(new THREE.SphereGeometry(.45,8,6),new THREE.MeshBasicMaterial({color:0xff2a2a,fog:false}));red.position.set(x,y+.4,z);scene.add(red);blinkers.push({m:red,ph:rnd()*6})}
+// three rings of towers around the office; most rise from far below, a few reach above the floor
+for(let i=0;i<70;i++){const a=rnd()*Math.PI*2,r=95+rnd()*70;
+  const tall=rnd()<.18;tower(Math.cos(a)*r,Math.sin(a)*r-(Math.sin(a)<0?25:0),5+rnd()*9,5+rnd()*9,tall?90+rnd()*50:25+rnd()*55)}
+for(let i=0;i<60;i++){const a=rnd()*Math.PI*2,r=150+rnd()*90;tower(Math.cos(a)*r,Math.sin(a)*r,8+rnd()*12,8+rnd()*12,40+rnd()*110)}
+// streets far below: a grid of street lights and moving car lights
+{const lamps=[],N=40;for(let i=-N;i<=N;i++){for(const road of [-110,-60,60,110]){lamps.push(i*7,GROUND+.5,road,road,GROUND+.5,i*7)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(lamps,3));
+  scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffb46b,size:3,sizeAttenuation:false,fog:false})))}
+const cars=[];{const n=260,pos=new Float32Array(n*3),col=new Float32Array(n*3);
+  for(let i=0;i<n;i++){const road=[-110,-60,60,110][i%4],alongX=i%8<4,dir=i%2?1:-1;cars.push({road,alongX,dir,o:rnd()*560,sp:6+rnd()*10,lane:dir*1.4});
+    const white=dir>0;col[i*3]=1;col[i*3+1]=white?.95:.15;col[i*3+2]=white?.85:.12}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var carPts=new THREE.Points(g,new THREE.PointsMaterial({size:3.2,sizeAttenuation:false,vertexColors:true,fog:false}));scene.add(carPts)}
+// city glow haze at the horizon line
+const haze=new THREE.Mesh(new THREE.CylinderGeometry(300,300,60,48,1,true),new THREE.MeshBasicMaterial({color:MOOD.c,transparent:true,opacity:.05,side:THREE.BackSide,fog:false,depthWrite:false}));haze.position.y=GROUND+30;scene.add(haze);
+if(document.documentElement.classList.contains('embed'))scene.children.slice(cityFrom).forEach(o=>o.visible=false);   // front-page preview: no tiny lights to shimmer
+function animateCity(t){blinkers.forEach(b=>{b.m.visible=((t+b.ph)%2)<.5});
+  const a=carPts.geometry.attributes.position;cars.forEach((c,i)=>{const s=((c.o+t*c.sp*c.dir)%560+560)%560-280;
+    if(c.alongX)a.setXYZ(i,s,GROUND+.6,c.road+c.lane);else a.setXYZ(i,c.road+c.lane,GROUND+.6,s)});a.needsUpdate=true}
+// side walls: pillars + glass windows
+const pillarMat=new THREE.MeshStandardMaterial({color:0x111827,metalness:.4,roughness:.6});
+const glassMat=new THREE.MeshPhysicalMaterial({color:0x8fb3ff,transparent:true,opacity:.08,roughness:.05,metalness:0,side:THREE.DoubleSide,depthWrite:false});
+[W0,W1].forEach(x=>{for(let z=Z0;z<=Z1;z+=5){const pl=new THREE.Mesh(new THREE.BoxGeometry(.6,H,.6),pillarMat);pl.position.set(x,H/2,z);scene.add(pl)}
+  const gl=new THREE.Mesh(new THREE.PlaneGeometry(Z1-Z0,H),glassMat);gl.rotation.y=Math.PI/2;gl.position.set(x,H/2,(Z0+Z1)/2);scene.add(gl);
+  const sill=new THREE.Mesh(new THREE.BoxGeometry(.8,.4,Z1-Z0),pillarMat);sill.position.set(x,.2,(Z0+Z1)/2);scene.add(sill);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(.8,.5,Z1-Z0),pillarMat);top.position.set(x,H,(Z0+Z1)/2);scene.add(top)});
+// back wall + the big screen wall
+const back=new THREE.Mesh(new THREE.PlaneGeometry(W1-W0,24),new THREE.MeshStandardMaterial({color:0x0b101c,roughness:.8}));back.position.set(0,12,Z0);scene.add(back);
+const SCW=4096,SCH=1120,scr=document.createElement('canvas');scr.width=SCW;scr.height=SCH;const g2=scr.getContext('2d');
+const scrT=new THREE.CanvasTexture(scr);scrT.colorSpace=THREE.SRGBColorSpace;scrT.anisotropy=8;
+// ---------- THE BIG BOARD: a curved video wall of monitor tiles ----------
+const BR=46,BH=18.6,BW=70,BL=BW/BR,BY=11.6,BZ=Z0+1.5+BR;   // radius, height, arc width, arc angle, centre height, cylinder centre z
+const arcGeo=(r,h)=>new THREE.CylinderGeometry(r,r,h,96,1,true,Math.PI-BL/2,BL);
+scrT.wrapS=THREE.RepeatWrapping;scrT.repeat.x=-1;scrT.offset.x=1;   // inside of the cylinder: un-mirror
+const wallScr=new THREE.Mesh(arcGeo(BR,BH),new THREE.MeshBasicMaterial({map:scrT,side:THREE.BackSide,toneMapped:false}));wallScr.position.set(0,BY,BZ);scene.add(wallScr);
+// housing behind the tiles
+const housing=new THREE.Mesh(arcGeo(BR+.9,BH+2.4),new THREE.MeshStandardMaterial({color:0x0d1322,metalness:.75,roughness:.35,side:THREE.BackSide}));housing.position.set(0,BY,BZ);scene.add(housing);
+// glowing trim along top and bottom
+[BY+BH/2+.55,BY-BH/2-.55].forEach(y=>{const tr=new THREE.Mesh(arcGeo(BR-.05,.18),new THREE.MeshBasicMaterial({color:MOOD.c,side:THREE.BackSide}));tr.position.set(0,y,BZ);scene.add(tr)});
+// monitor bezels: vertical seams + one horizontal seam, so the wall reads as tiles
+const seamMat=new THREE.MeshBasicMaterial({color:0x1a2438,transparent:true,opacity:.35});   // hairline seams: a seamless LED wall, text never cut
+const COLS=10;for(let i=0;i<=COLS;i++){const a=Math.PI-BL/2+BL*i/COLS;const sm=new THREE.Mesh(new THREE.BoxGeometry(.035,BH+.3,.05),seamMat);if(i>0&&i<COLS)sm.visible=false;
+  sm.position.set(Math.sin(a)*(BR-.15),BY,BZ+Math.cos(a)*(BR-.15));sm.rotation.y=a;scene.add(sm)}
+const hSeam=new THREE.Mesh(arcGeo(BR-.12,.2),seamMat);hSeam.visible=false;hSeam.position.set(0,BY+BH*.18,BZ);hSeam.material.side=THREE.DoubleSide;scene.add(hSeam);
+// soft light the wall throws on the room
+const boardLight=new THREE.PointLight(0x6fa8ff,55,55);boardLight.position.set(0,10,Z0+10);scene.add(boardLight);
+// ---------- HOLOGRAM EARTH: dotted continents, where the picks and foreign holdings are based ----------
+// Rough continent outlines [lat, lon]; enough for a dotted hologram, not for navigation.
+const LAND=[
+ [[71,-156],[70,-141],[69,-130],[68,-115],[73,-95],[70,-85],[62,-78],[60,-64],[52,-56],[47,-53],[44,-66],[41,-70],[35,-76],[30,-81],[25,-80],[29,-83],[30,-89],[29,-95],[26,-97],[22,-98],[19,-96],[18,-91],[21,-87],[16,-88],[15,-83],[11,-84],[9,-79],[7,-78],[15,-92],[16,-95],[20,-105],[23,-110],[31,-113],[32,-117],[34,-120],[38,-123],[42,-124],[48,-125],[55,-131],[59,-139],[60,-147],[59,-152],[57,-157],[55,-162],[60,-165],[64,-166],[66,-163],[68,-166],[71,-156]],
+ [[83,-35],[82,-20],[76,-18],[70,-22],[65,-38],[60,-43],[64,-52],[70,-54],[76,-68],[79,-72],[82,-60],[83,-35]],
+ [[12,-72],[11,-64],[8,-60],[5,-52],[0,-50],[-5,-35],[-8,-35],[-13,-38],[-23,-41],[-25,-48],[-33,-52],[-35,-57],[-39,-62],[-42,-64],[-47,-66],[-52,-69],[-55,-67],[-53,-74],[-46,-75],[-37,-73],[-30,-71],[-18,-70],[-14,-76],[-6,-81],[-2,-80],[2,-78],[7,-77],[9,-76],[12,-72]],
+ [[71,26],[70,30],[66,40],[64,40],[60,30],[55,21],[54,10],[57,8],[58,6],[59,10],[62,5],[65,12],[69,16],[71,26]],
+ [[54,10],[54,20],[55,21],[60,30],[66,40],[68,44],[60,60],[50,55],[46,49],[41,41],[41,29],[40,26],[37,24],[38,21],[40,19],[45,13],[44,12],[40,15],[38,16],[41,9],[44,8],[43,3],[41,2],[37,-1],[36,-6],[37,-9],[43,-9],[44,-1],[47,-2],[48,-5],[50,2],[53,5],[54,10]],
+ [[60,60],[68,44],[70,60],[73,80],[76,100],[77,105],[73,113],[72,130],[70,160],[66,180],[62,175],[60,163],[57,160],[52,156],[59,150],[53,141],[45,136],[40,129],[35,129],[38,126],[37,122],[31,122],[25,119],[22,114],[21,108],[16,108],[10,106],[8,104],[13,100],[1,104],[6,100],[16,98],[16,94],[22,91],[22,88],[20,86],[15,80],[8,77],[20,73],[25,67],[25,57],[27,56],[30,48],[24,52],[22,59],[17,55],[12,44],[16,42],[28,34],[31,32],[36,36],[37,27],[41,29],[41,41],[46,49],[50,55],[60,60]],
+ [[37,10],[33,11],[31,20],[31,32],[22,37],[12,43],[11,51],[2,46],[-5,40],[-11,40],[-16,40],[-25,35],[-34,26],[-35,19],[-29,16],[-17,12],[-12,14],[-6,12],[5,9],[4,7],[6,-4],[4,-8],[8,-13],[10,-15],[15,-17],[21,-17],[28,-13],[32,-9],[36,-6],[35,0],[37,10]],
+ [[-11,132],[-12,137],[-17,141],[-11,142],[-19,147],[-25,153],[-33,152],[-38,148],[-39,146],[-38,140],[-35,137],[-32,134],[-32,128],[-34,118],[-31,115],[-22,114],[-20,119],[-15,125],[-14,129],[-11,132]],
+ [[58,-5],[57,-2],[55,-1],[53,0],[51,1],[50,-5],[52,-4],[54,-3],[55,-5],[58,-5]],
+ [[45,142],[42,141],[39,142],[35,140],[34,135],[33,130],[35,133],[37,137],[40,140],[45,142]],
+ [[7,117],[1,119],[-4,116],[-3,110],[1,109],[7,117]],[[5,95],[-6,106],[-4,103],[2,99],[5,95]],[[-12,49],[-25,47],[-25,44],[-16,44],[-12,49]],[[-35,174],[-41,176],[-46,167],[-41,173],[-35,174]]];
+function inPoly(lat,lon,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [yi,xi]=poly[i],[yj,xj]=poly[j];
+  if(((yi>lat)!==(yj>lat))&&(lon<(xj-xi)*(lat-yi)/(yj-yi)+xi))c=!c}return c}
+const ER=3.1;const ll2v=(lat,lon,r=ER)=>{const ph=(90-lat)*Math.PI/180,th=(lon+180)*Math.PI/180;return new THREE.Vector3(-r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th))};
+const holo=new THREE.Group();holo.position.set(27,7.2,-8);scene.add(holo);
+const earth=new THREE.Group();earth.rotation.z=.41;holo.add(earth);   // 23.4 degree tilt
+{const pts=[],N=16000;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,lat=Math.asin(y)*180/Math.PI,lon=((i*137.508)%360)-180;
+   if(LAND.some(pl=>inPoly(lat,lon,pl))){const v=ll2v(lat,lon);pts.push(v.x,v.y,v.z)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  earth.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x7fd3ff,size:.055,transparent:true,opacity:.95})))}
+const ocean=new THREE.Mesh(new THREE.SphereGeometry(ER*.985,48,32),new THREE.MeshBasicMaterial({color:0x0a2a4a,transparent:true,opacity:.55}));earth.add(ocean);
+const grat=new THREE.Mesh(new THREE.SphereGeometry(ER*1.002,24,12),new THREE.MeshBasicMaterial({color:0x2b6aa8,wireframe:true,transparent:true,opacity:.12}));earth.add(grat);
+const atmo=new THREE.Mesh(new THREE.SphereGeometry(ER*1.18,48,32),new THREE.ShaderMaterial({transparent:true,side:THREE.BackSide,depthWrite:false,blending:THREE.AdditiveBlending,
+  uniforms:{c:{value:new THREE.Color(0x5cc8ff)}},vertexShader:'varying vec3 n;void main(){n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform vec3 c;varying vec3 n;void main(){float i=pow(.72-dot(n,vec3(0.,0.,1.)),3.);gl_FragColor=vec4(c,1.)*i;}'}));holo.add(atmo);
+// places: company headquarters from the 11/27 Robinhood fundamentals pull
+const HQ={AMGN:[34.2,-118.8,'Thousand Oaks'],NVO:[55.8,12.4,'Denmark'],RY:[43.7,-79.4,'Toronto'],LLY:[39.8,-86.2,'Indianapolis'],JNJ:[40.5,-74.5,'New Jersey'],AZN:[52.2,.1,'Cambridge UK'],LIN:[51.3,-.6,'Surrey UK'],
+  TSM:[24.8,121,'Taiwan'],SKHY:[37.3,127.4,'Korea']};
+const HELD_ABROAD=[];
+const MARKET=[40.7,-74];   // New York
+const shown=(picks.filter(p=>p.review.verdict==='passed').length?picks.filter(p=>p.review.verdict==='passed'):picks).map(p=>p.symbol).filter(s=>HQ[s]);
+function marker(sym,color,big){const [la,lo,place]=HQ[sym];const v=ll2v(la,lo,ER*1.01);
+  const m=new THREE.Mesh(new THREE.SphereGeometry(big?.11:.07,12,10),new THREE.MeshBasicMaterial({color}));m.position.copy(v);earth.add(m);
+  const sp=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,big?.9:.45,6),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.8}));
+  sp.position.copy(v.clone().multiplyScalar(1+(big?.9:.45)/2/ER));sp.lookAt(0,0,0);sp.rotateX(Math.PI/2);earth.add(sp);
+  const d=document.createElement('div');d.className='lab mono';d.style.pointerEvents='none';d.style.borderColor='#'+color.toString(16).padStart(6,'0');
+  d.innerHTML=`<span style="color:#${color.toString(16).padStart(6,'0')}">●</span>${sym}<span style="color:var(--mut);font-size:9px;margin-left:4px">${big?place:'held'}</span>`;
+  const o=new CSS2DObject(d);o.position.copy(v.clone().multiplyScalar(1+(big?1.05:.55)/ER));earth.add(o);GLOBE_LABELS.push({o,v});return{o,v}}
+const GLOBE_LABELS=[];
+const pickMarks=shown.map(s=>marker(s,0x3ee6a8,true));
+const heldMarks=HELD_ABROAD.map(s=>marker(s,0x5cc8ff,false));
+// arcs from the market to each pick, with a pulse travelling along
+const mkt=ll2v(MARKET[0],MARKET[1],ER*1.01);
+{const nm=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),new THREE.MeshBasicMaterial({color:0xffb547}));nm.position.copy(mkt);earth.add(nm);
+ const d=document.createElement('div');d.className='lab mono';d.style.pointerEvents='none';d.style.borderColor='#ffb547';d.innerHTML='<span style="color:#ffb547">◆</span>NEW YORK';
+ const o=new CSS2DObject(d);o.position.copy(mkt.clone().multiplyScalar(1.12));earth.add(o);GLOBE_LABELS.push({o,v:mkt})}
+const arcs=pickMarks.map(pm=>{const mid=mkt.clone().add(pm.v).multiplyScalar(.5);const lift=1+mkt.distanceTo(pm.v)/ER*.55;mid.setLength(ER*lift);
+  const curve=new THREE.QuadraticBezierCurve3(mkt,mid,pm.v);const line=new THREE.Mesh(new THREE.TubeGeometry(curve,48,.018,6,false),new THREE.MeshBasicMaterial({color:0x3ee6a8,transparent:true,opacity:.55}));earth.add(line);
+  const pulse=new THREE.Mesh(new THREE.SphereGeometry(.06,10,8),new THREE.MeshBasicMaterial({color:0xeafff6}));earth.add(pulse);return{curve,pulse}});
+[4.1,4.7].forEach((r,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.025,8,128),new THREE.MeshBasicMaterial({color:i?0xa78bfa:0x5cc8ff,transparent:true,opacity:.45}));ring.rotation.x=Math.PI/2+(i?.3:-.15);holo.add(ring)});
+const beam=new THREE.Mesh(new THREE.CylinderGeometry(.08,1.9,7.2,24,1,true),new THREE.MeshBasicMaterial({color:0x5cc8ff,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));beam.position.y=-3.6;holo.add(beam);
+const pad=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.4,.3,40),new THREE.MeshStandardMaterial({color:0x111a2c,emissive:0x5cc8ff,emissiveIntensity:.25}));pad.position.y=-7.05;holo.add(pad);
+{const d=document.createElement('div');d.className='lab mono';d.style.pointerEvents='none';
+ d.innerHTML=`WORLD VIEW · <span style="color:#3ee6a8">● this week's picks</span>`;
+ const o=new CSS2DObject(d);o.position.set(0,-6.2,2.4);holo.add(o);window.__GLEG=o}
+const globe=earth,core={scale:{setScalar(){}}},orbiters=[];
+
+const wallLight=new THREE.PointLight(MOOD.c,40,40);wallLight.position.set(0,6,Z0+6);scene.add(wallLight);
+// ceiling light bars (hung low enough to read as a ceiling, high enough to not block the view)
+
+const TICK=[];
+const passed=picks.filter(p=>p.review.verdict==='passed').map(p=>p.symbol);
+if(SV){TICK.push(`SURVEYOR read ${Object.keys(SV.accounts).length} accounts`);needs.slice(0,6).forEach(n=>TICK.push(`PLANNER ${n.text}`))}
+if(RES)TICK.push(`SCOUT searched ${RES.searched}, found ${RES.found.length} for ${RES.targets.join(' + ')}`);
+picks.forEach(p=>TICK.push(`WRITER ${p.symbol} ${fillsTxt(p,' + ')||'case written'}`));
+picks.forEach(p=>TICK.push(`SKEPTIC ${p.symbol} ${(p.review.verdict||'').replace('_',' ')}`));
+TICK.push('NO AGENT CAN PLACE A TRADE · YOU DECIDE');
+if(ALERTS)ALERTS.alerts.forEach(x=>TICK.push(`RISK ${x.rule} ${x.text}`));
+if(DESK){TICK.push(`MOMENTUM BASELINE ${DESK.momentum.map(m=>m.symbol).join(' ')}`);const ss=DESK.stability.survey;if(ss&&ss.reproducible)TICK.push(`STABILITY ${ss.picks.map(r=>`${r.symbol} ${Math.round(r.share*100)}%`).join(' · ')}`)}
+const tickStr=TICK.join('     ◆     ')+'     ◆     ';
+function buildWorldMap(){if(window.__WMAP||typeof LAND==='undefined')return;const W=318,Hh=170,c=document.createElement('canvas');c.width=W*2;c.height=(Hh+150)*2;const x=c.getContext('2d');x.scale(2,2);
+  const pr=(la,lo)=>[(lo+180)/360*W,(90-la)/180*Hh];
+  for(let la=-58;la<=82;la+=3.2)for(let lo=-180;lo<180;lo+=3.2){if(LAND.some(pl=>inPoly(la,lo,pl))){const [px,py]=pr(la,lo);x.fillStyle='rgba(127,211,255,.8)';x.beginPath();x.arc(px+.9,py+.9,1.05,0,7);x.fill()}}
+  const dot=(sym,c2,r)=>{const [la,lo]=HQ[sym];const [px,py]=pr(la,lo);x.fillStyle=c2;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
+  const [mx,my]=pr(MARKET[0],MARKET[1]);
+  shown.forEach(sym=>{const [la,lo]=HQ[sym];const [px,py]=pr(la,lo);x.strokeStyle='rgba(62,230,168,.8)';x.lineWidth=1.5;x.beginPath();x.moveTo(mx,my);x.quadraticCurveTo((mx+px)/2,Math.min(my,py)-25,px,py);x.stroke()});
+  HELD_ABROAD.forEach(sym=>dot(sym,'#5cc8ff',3.5));shown.forEach(sym=>dot(sym,'#3ee6a8',5));x.fillStyle='#ffb547';x.beginPath();x.arc(mx,my,4.5,0,7);x.fill();
+  x.font='600 15px ui-monospace,Menlo,monospace';let y=Hh+30;
+  x.fillStyle='#3ee6a8';x.fillText('● picks: '+shown.join(' · '),4,y);y+=26;
+  if(HELD_ABROAD.length){x.fillStyle='#5cc8ff';x.fillText('● held abroad: '+HELD_ABROAD.length+' stocks',4,y);y+=26}
+  x.fillStyle='#ffb547';x.fillText('◆ New York (market)',4,y);y+=26;
+  if(SV){x.fillStyle='#cdd6e8';x.fillText('core intl: '+(SV.accounts.core.buckets['International']||0)+'%',4,y)}
+  window.__WMAP=c}
+// ---------- BIG BOARD: drawn at 2x (4096x1120) on a 2048x560 layout, so text stays sharp on the curved wall ----------
+const LW=2048,LH=560,BX=2;
+const TEAMHEX={SURVEYOR:'#5cc8ff',PLANNER:'#5cc8ff',SCOUT:'#5cc8ff',WRITER:'#a78bfa',SKEPTIC:'#ff5c7a',RISK:'#ff8a5c',MOMENTUM:'#9aa4b8',STABILITY:'#a78bfa',NO:'#3ee6a8'};
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function pill(g,x,y,text,c,solid){g.font='700 15px ui-monospace,Menlo,monospace';const w=g.measureText(text).width+18;rr(g,x,y-17,w,24,12);
+  if(solid){g.fillStyle=c;g.fill();g.fillStyle='#04070e'}else{g.fillStyle=c+'22';g.fill();g.strokeStyle=c;g.lineWidth=1.5;g.stroke();g.fillStyle=c}g.fillText(text,x+9,y);return w}
+// ticker strip, drawn once: colour tag per source + text
+const TKH=56,tkItems=TICK.map(s=>{const m=/^([A-Z]+)\s+(.*)$/.exec(s);return m?[m[1],m[2]]:['DESK',s]});
+const tkC=document.createElement('canvas');{const x=tkC.getContext('2d');x.font='600 26px ui-monospace,Menlo,monospace';
+  let w=0;tkItems.forEach(([tag,txt])=>{x.font='700 18px ui-monospace,Menlo,monospace';w+=x.measureText(tag).width+28+14;x.font='500 26px -apple-system,Segoe UI,sans-serif';w+=x.measureText(txt).width+70});
+  tkC.width=Math.ceil(w)*BX;tkC.height=TKH*BX;x.scale(BX,BX);let cx=0;
+  tkItems.forEach(([tag,txt])=>{const c=TEAMHEX[tag]||'#7f8ba3';x.font='700 18px ui-monospace,Menlo,monospace';const tw=x.measureText(tag).width+28;
+    rr(x,cx,14,tw,28,6);x.fillStyle=c;x.fill();x.fillStyle='#04070e';x.fillText(tag,cx+14,34);cx+=tw+14;
+    x.font='500 26px -apple-system,Segoe UI,sans-serif';x.fillStyle='#e6ecf7';x.fillText(txt,cx,37);cx+=x.measureText(txt).width+30;
+    x.fillStyle='#2a3550';x.fillRect(cx,20,2,18);cx+=40});
+  tkC._w=w}
+function etNow(){const d=new Date(),p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false,month:'short',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));
+  const hm=+p.hour*60+ +p.minute,open=!['Sat','Sun'].includes(p.weekday)&&hm>=570&&hm<960;return {txt:`${p.weekday.toUpperCase()} ${p.month.toUpperCase()} ${p.day} · ${p.hour}:${p.minute} ET`,open}}
+function drawScreen(t){buildWorldMap();const g=g2;g.setTransform(BX,0,0,BX,0,0);
+  const col='#'+MOOD.c.toString(16).padStart(6,'0');
+  const bg=g.createLinearGradient(0,0,0,LH);bg.addColorStop(0,'#060b16');bg.addColorStop(1,'#03060c');g.fillStyle=bg;g.fillRect(0,0,LW,LH);
+  // faint grid, like a terminal
+  g.strokeStyle='rgba(90,120,180,.06)';g.lineWidth=1;for(let x=0;x<LW;x+=32){g.beginPath();g.moveTo(x,0);g.lineTo(x,LH);g.stroke()}
+  // ---- status bar ----
+  g.fillStyle='rgba(12,20,36,.95)';g.fillRect(0,0,LW,44);g.fillStyle=col;g.fillRect(0,43,LW,1);
+  g.font='800 22px -apple-system,Segoe UI,sans-serif';g.fillStyle=col;g.fillText('YR',20,30);const yrW=g.measureText('YR ').width;
+  g.fillStyle='#e6ecf7';g.fillText('SIGNAL DESK',20+yrW,30);const ttlEnd=20+yrW+g.measureText('SIGNAL DESK').width;
+  g.fillStyle='#7f8ba3';g.font='600 15px ui-monospace,Menlo,monospace';{const sub=`WEEK OF ${WEEK} · PREVIEW · NOT ADVICE`,sx0=ttlEnd+22,room=960-sx0;let t2=sub;while(t2.length>8&&g.measureText(t2).width>room)t2=t2.slice(0,-2);g.fillText(t2===sub?sub:t2.trim()+'…',sx0,29)}
+  const et=etNow();let sx=980;
+  g.fillStyle=et.open?'#3ee6a8':'#7f8ba3';g.beginPath();g.arc(sx,23,6,0,7);g.fill();g.font='700 16px ui-monospace,Menlo,monospace';g.fillText(et.open?'MARKET OPEN':'MARKET CLOSED',sx+14,29);sx+=170;
+  const lv=(ALERTS&&ALERTS.level)||'green',lvc={green:'#3ee6a8',amber:'#ffb547',red:'#ff5c7a'}[lv];
+  sx+=pill(g,sx,29,`RISK ${lv.toUpperCase()}`,lvc,lv!=='green')+12;
+  const vd=SCB&&SCB.verdicts&&SCB.verdicts.desk;if(vd)sx+=pill(g,sx,29,vd.label==='too early'?`VERDICT TOO EARLY ${vd.weeks}/${vd.weeks_needed}`:`VERDICT ${vd.label.toUpperCase()}`,'#a78bfa',false)+12;
+  g.fillStyle='#cdd6e8';g.font='600 17px ui-monospace,Menlo,monospace';g.textAlign='right';g.fillText(et.txt,LW-20,29);g.textAlign='left';
+  // ---- panel frame with a title strip ----
+  const P=(x,y,w,h,title,meta,accent)=>{rr(g,x,y,w,h,10);const pg=g.createLinearGradient(0,y,0,y+h);pg.addColorStop(0,'rgba(22,34,58,.78)');pg.addColorStop(1,'rgba(12,20,36,.78)');g.fillStyle=pg;g.fill();
+    g.strokeStyle='rgba(120,150,200,.28)';g.lineWidth=1.5;g.stroke();
+    g.save();rr(g,x,y,w,h,10);g.clip();g.fillStyle='rgba(255,255,255,.035)';g.fillRect(x,y,w,38);g.fillStyle=accent||col;g.fillRect(x,y,4,38);g.restore();
+    g.fillStyle='#cdd6e8';g.font='700 16px ui-monospace,Menlo,monospace';g.fillText(title,x+18,y+25);
+    if(meta){g.fillStyle='#7f8ba3';g.font='500 14px ui-monospace,Menlo,monospace';g.textAlign='right';g.fillText(meta,x+w-14,y+25);g.textAlign='left'}};
+  // ---- 1. short list table ----
+  const WL=(DESK&&DESK.watchlist)||[],allIn=!RUN.active||RUN.revealed.length===passed.length,showList=RUN.active?RUN.revealed:passed;
+  const X1=14,Y1=56,W1=700,H1=360;P(X1,Y1,W1,H1,'THIS WEEK · SHORT LIST',`${passed.length} PICKS${WL.length?` + ${WL.length} WATCHLIST`:''}`,'#3ee6a8');
+  const hasFills=picks.some(p=>p.fills&&p.fills.length),hasStab=!!(DESK&&DESK.stability.survey&&DESK.stability.survey.reproducible);
+  const cols=[['#',X1+16],['SYMBOL',X1+46],...(hasFills?[['FILLS',X1+190]]:[]),['SIZE',X1+372],...(hasStab?[['STABLE',X1+446]]:[]),['DEBATE',X1+566]];
+  g.fillStyle='#5f6b84';g.font='700 13px ui-monospace,Menlo,monospace';cols.forEach(([h,x])=>g.fillText(h,x,Y1+62));
+  g.fillStyle='rgba(120,150,200,.2)';g.fillRect(X1+12,Y1+70,W1-24,1);
+  if(RUN.active&&!showList.length){g.fillStyle='#7f8ba3';g.font='600 28px -apple-system,sans-serif';g.fillText('Agents at work',X1+30,Y1+150);
+    g.fillStyle=col;g.font='800 40px -apple-system,sans-serif';g.fillText(RUN.label||'',X1+30,Y1+205);
+    g.fillStyle='#7f8ba3';g.font='500 20px -apple-system,sans-serif';g.fillText('The short list appears here when the review is done',X1+30,Y1+245)}
+  const RH=51,RY=Y1+104,stab=DESK&&DESK.stability.survey&&DESK.stability.survey.reproducible?DESK.stability.survey.picks:[];
+  const rowsT=showList.map(s=>({s,pk:picks.find(p=>p.symbol===s),w:null})).concat(allIn?WL.map(w=>({s:w.symbol,pk:null,w})):[]);
+  rowsT.forEach((r,i)=>{const y=RY+i*RH,sz=DESK&&DESK.sizing.find(z=>z.symbol===r.s),db=DEB&&DEB.find(d=>d.symbol===r.s),st=stab.find(x=>x.symbol===r.s),wl=!!r.w;
+    if(i%2===0){g.fillStyle='rgba(255,255,255,.025)';g.fillRect(X1+10,y-34,W1-20,RH-4)}
+    if(RUN.active&&!wl&&i===showList.length-1){g.fillStyle=`rgba(62,230,168,${.10+.08*Math.sin(t*5)})`;g.fillRect(X1+10,y-34,W1-20,RH-4)}
+    g.fillStyle=wl?'#5f6b84':'#7f8ba3';g.font='700 18px ui-monospace,Menlo,monospace';g.fillText(String(i+1),X1+18,y);
+    g.fillStyle=wl?'#8a96ad':'#ffffff';g.font=`800 ${wl?28:32}px -apple-system,Segoe UI,sans-serif`;g.fillText(r.s,X1+46,y+2);
+    {let f=(wl?r.w.fills:r.pk.fills).join(' + ').replace('International','Intl');g.font='500 17px -apple-system,sans-serif';while(g.measureText(f).width>172)f=f.slice(0,-1);g.fillStyle=wl?'#8a96ad':'#3ee6a8';g.fillText(f,X1+190,y-2)}
+    if(wl){pill(g,X1+372,y-1,'WATCH','#ffb547',false)}else{g.fillStyle='#e6ecf7';g.font='700 19px ui-monospace,Menlo,monospace';g.fillText(sz&&!sz.watchlist?(sz.pct_of_account==null?'sized':`≤${sz.pct_of_account}%`):'·',X1+372,y-2)}
+    if(st){g.fillStyle='rgba(255,255,255,.08)';rr(g,X1+446,y-15,92,12,6);g.fill();g.fillStyle=st.share>=.8?'#3ee6a8':st.share>=.5?'#ffb547':'#ff5c7a';rr(g,X1+446,y-15,Math.max(8,92*st.share),12,6);g.fill();
+      g.fillStyle='#9fb0cc';g.font='600 13px ui-monospace,Menlo,monospace';g.fillText(Math.round(st.share*100)+'%',X1+446,y+12)}
+    else if(hasStab){g.fillStyle='#5f6b84';g.font='600 14px ui-monospace,Menlo,monospace';g.fillText(wl?'paper':'n/a',X1+446,y-2)}
+    if(db){pill(g,X1+566,y-1,db.call.toUpperCase(),{clear:'#3ee6a8',contested:'#ffb547',weak:'#ff5c7a',unresolved:'#7f8ba3'}[db.call]||'#7f8ba3',false)}
+    else if(wl){g.fillStyle='#5f6b84';g.font='500 14px ui-monospace,Menlo,monospace';g.fillText(r.w.note?'over sector cap':'no write-up',X1+566,y-2)}});
+  // ---- 2. regime + what the portfolio needs + risk ----
+  const X2=X1+W1+14,W2=560;
+  if(!SV&&!RES&&SCB){const vd=SCB.verdicts&&SCB.verdicts.desk;P(X2,Y1,W2,H1,'PAPER SCORE · VS VOO',`MARKED ${SCB.as_of||''}`,'#5cc8ff');
+    [['desk','AI Desk'],['research_all','Research Bot'],['survey','Survey Bot'],['lifestyle','Lifestyle Bot'],['momentum','Momentum Bot'],['monkey','Random Monkey']].filter(([k])=>SCB.books[k]&&SCB.books[k].vs_voo!=null).forEach(([k,n],i)=>{const v=SCB.books[k].vs_voo,y=Y1+82+i*40;
+      g.fillStyle='#cdd6e8';g.font='600 22px -apple-system,sans-serif';g.fillText(n,X2+20,y);g.fillStyle=v>0.05?'#3ee6a8':v<-0.05?'#ff5c7a':'#9fb0cc';g.font='800 24px ui-monospace,Menlo,monospace';g.textAlign='right';g.fillText(`${v>0?'+':''}${v.toFixed(2)} pts`,X2+W2-24,y);g.textAlign='left'});
+    g.fillStyle='#7f8ba3';g.font='500 17px -apple-system,sans-serif';g.fillText(vd?`Week ${vd.weeks} of ${vd.weeks_needed} · ${vd.label}. Paper trades only.`:'Paper trades only.',X2+20,Y1+H1-20)}
+  else{P(X2,Y1,W2,150,'MARKET REGIME',regime?`DATA TO ${regime.as_of}`:'',col);
+  g.fillStyle=col;g.font='800 44px -apple-system,Segoe UI,sans-serif';g.fillText(regime?regime.label:'Not set',X2+20,Y1+102);
+  g.fillStyle='#7f8ba3';g.font='500 17px -apple-system,sans-serif';{let f=regime?`Favors ${(regime.best_sectors||[]).slice(0,3).join(', ')||'n/a'}`:'';while(f&&g.measureText(f+' · approximate').width>W2-40)f=f.slice(0,-2);g.fillText(f?f+' · approximate':'',X2+20,Y1+132)}
+  P(X2,Y1+164,W2,196,'WHAT THE PORTFOLIO NEEDS',SV?`${SV.accounts.core.holdings} HOLDINGS`:'PRIVATE PORTFOLIO','#5cc8ff');
+  if(SV){const b=SV.accounts.core.buckets;[['Technology',b['Technology']||0,'#ff5c7a','TOO MUCH'],['Healthcare',b['Healthcare']||0,'#3ee6a8','GAP'],['International',b['International']||0,'#3ee6a8','GAP']].forEach(([k,v,c,lab],i)=>{
+    const y=Y1+222+i*46;g.fillStyle='#cdd6e8';g.font='600 19px -apple-system,sans-serif';g.fillText(k,X2+20,y);
+    g.fillStyle='rgba(255,255,255,.07)';rr(g,X2+170,y-14,200,16,8);g.fill();g.fillStyle=c;rr(g,X2+170,y-14,Math.max(10,200*Math.min(1,v/60)),16,8);g.fill();
+    g.fillStyle='#e6ecf7';g.font='700 19px ui-monospace,Menlo,monospace';g.fillText(v+'%',X2+384,y);pill(g,X2+W2-112,y,lab,c,false)})}
+  else if(RES){RES.targets.slice(0,2).map(k=>[k,'#3ee6a8','GAP']).concat(RES.avoid.slice(0,1).map(k=>[k,'#ff5c7a','TOO MUCH'])).forEach(([k,c,lab],i)=>{const y=Y1+222+i*46;
+    g.fillStyle='#cdd6e8';g.font='600 22px -apple-system,sans-serif';g.fillText(k,X2+20,y);pill(g,X2+W2-112,y,lab,c,false)})}}
+  // ---- 3. the pipeline ----
+  const X3=X2+W2+14,W3=330;P(X3,Y1,W3,H1,'THE FLOOR · 8 STEPS',RUN.active?'REPLAY':'PIPELINE',col);
+  const st8=[['Survey',1],['Needs',1],['Research',1],['Score',5],['Write',1],['Review',4],['Grade',5],['You decide',3]];
+  const act=RUN.active?RUN.step:Math.floor(t/1.6)%st8.length;
+  g.strokeStyle='rgba(120,150,200,.3)';g.lineWidth=2;g.beginPath();g.moveTo(X3+34,Y1+66);g.lineTo(X3+34,Y1+66+7*37);g.stroke();
+  st8.forEach(([l,n],i)=>{const y=Y1+66+i*37,on=i===act;
+    if(on){g.fillStyle=col+'33';rr(g,X3+12,y-16,W3-24,32,8);g.fill()}
+    g.fillStyle=i<act?col:on?col:'#2a3550';g.beginPath();g.arc(X3+34,y,on?9:6,0,7);g.fill();if(on){g.strokeStyle=col;g.globalAlpha=.4+.4*Math.sin(t*5);g.beginPath();g.arc(X3+34,y,14,0,7);g.stroke();g.globalAlpha=1}
+    g.fillStyle=on?'#ffffff':'#9fb0cc';g.font=(on?'800 ':'600 ')+'19px -apple-system,sans-serif';g.fillText(`${i+1}  ${l}`,X3+56,y+6);
+    g.fillStyle='#5f6b84';g.font='600 13px ui-monospace,Menlo,monospace';g.textAlign='right';g.fillText(`${n} AGENT${n>1?'S':''}`,X3+W3-18,y+5);g.textAlign='left'});
+  // ---- 4. world view ----
+  const X4=X3+W3+14,W4=LW-X4-14;P(X4,Y1,W4,H1,'WORLD VIEW',HELD_ABROAD.length?'PICKS · HELD ABROAD':'THIS WEEK','#5cc8ff');
+  if(window.__WMAP)g.drawImage(window.__WMAP,X4+10,Y1+44,300,302);
+  // ---- earnings strip: picks, watchlist and your holdings reporting in the next month ----
+  {const EY=Y1+H1+8,EH=46;rr(g,14,EY,LW-28,EH,10);g.fillStyle='rgba(12,20,36,.9)';g.fill();g.strokeStyle='rgba(255,181,71,.35)';g.lineWidth=1.2;g.stroke();
+   g.fillStyle='#ffb547';g.font='800 15px ui-monospace,Menlo,monospace';g.fillText('EARNINGS · NEXT 31 DAYS',30,EY+29);
+   const held=new Set(SV?Object.keys(SV.sector_by_symbol):[]),wl=new Set(((DESK&&DESK.watchlist)||[]).map(w=>w.symbol));
+   let ex=290;if(!EARN||!EARN.events.length){g.fillStyle='#7f8ba3';g.font='500 17px -apple-system,sans-serif';g.fillText(EARN?'None of the picks or your holdings report in this window':'Pick earnings dates are on the Results page',ex,EY+29)}
+   else EARN.events.forEach(e=>{const role=passed.includes(e.symbol)?['PICK','#3ee6a8']:wl.has(e.symbol)?['WATCH','#ffb547']:held.has(e.symbol)?['YOU HOLD','#5cc8ff']:['','#7f8ba3'];
+     const d=new Date(e.date+'T12:00:00Z'),dd=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}).toUpperCase();
+     const days=Math.round((d-new Date())/864e5),soon=days<=7;
+     g.fillStyle=soon?'rgba(255,181,71,.16)':'rgba(255,255,255,.04)';rr(g,ex,EY+8,366,30,8);g.fill();
+     g.fillStyle='#ffffff';g.font='800 19px -apple-system,sans-serif';g.fillText(e.symbol,ex+12,EY+29);
+     g.fillStyle='#cdd6e8';g.font='600 14px ui-monospace,Menlo,monospace';const dt=`${dd} · ${e.timing==='am'?'PRE-OPEN':'POST-CLOSE'}`;g.fillText(dt,ex+66,EY+28);const pw=g.measureText(dt).width;
+     if(role[0]){pill(g,ex+76+pw,EY+28,role[0],role[1],false)}ex+=380});
+   g.fillStyle='#5f6b84';g.font='500 13px ui-monospace,Menlo,monospace';g.textAlign='right';g.fillText(EARN?`${EARN.checked.length} SYMBOLS CHECKED · ${EARN.pulled_at}`:'',LW-30,EY+29);g.textAlign='left'}
+  // ---- ticker ----
+  const TY=LH-TKH-14;g.fillStyle='rgba(12,20,36,.95)';rr(g,14,TY,LW-28,TKH,10);g.fill();g.strokeStyle='rgba(120,150,200,.25)';g.stroke();
+  g.fillStyle=col;rr(g,14,TY,128,TKH,10);g.fill();g.fillStyle='#04070e';g.font='800 18px ui-monospace,Menlo,monospace';g.fillText('RUN LOG',30,TY+35);
+  g.save();rr(g,150,TY,LW-164,TKH,10);g.clip();const off=(t*90)%tkC._w;
+  g.drawImage(tkC,150-off,TY,tkC._w,TKH);g.drawImage(tkC,150-off+tkC._w,TY,tkC._w,TKH);g.restore();
+  g.setTransform(1,0,0,1,0,0);scrT.needsUpdate=true;return act}
+
+// floor
+// zones
+// ---------- PROCESS WALL: how a pick gets made, with this week's real counts (results live on results.html) ----------
+const PTS=(SCH_&&SCH_.points)||[];
+const SCW2=1800,SCH2=720,scC=document.createElement('canvas');scC.width=SCW2;scC.height=SCH2;const scT=new THREE.CanvasTexture(scC);scT.colorSpace=THREE.SRGBColorSpace;scT.anisotropy=8;
+const RLANE=(OFF||[]).filter(r=>r.lane==='research'),RPASS=RLANE.filter(r=>r.review&&r.review.verdict==='passed'),RDROP=RLANE.filter(r=>r.review&&r.review.verdict&&r.review.verdict!=='passed');
+const nTraced=picks.concat(RLANE).reduce((a,p)=>{const m=/(\d+) of (\d+)/.exec((p.review||{}).fact_check_note||'');return m?[a[0]+ +m[1],a[1]+ +m[2]]:a},[0,0]);
+const TRACKS=[
+ ['FILLS A GAP',[[RES?RES.searched:0,'stocks scanned'],[RES?RES.found.length:0,'fill a gap'],[picks.length,'written up'],[picks.filter(p=>p.review.verdict==='passed').length,'passed review']],'#ffb547'],
+ ['BEST OVERALL',[[RES?RES.searched:(SNAP&&SNAP.candidates||[]).length,'stocks scanned'],[RLANE.length,'top scores'],[RLANE.length,'written up'],[RPASS.length,'passed review']],'#5cc8ff']].filter(t=>RES||t[0]!=='FILLS A GAP');
+function drawScore(){const g=scC.getContext('2d');g.fillStyle='#04070e';g.fillRect(0,0,SCW2,SCH2);g.fillStyle='#ffb547';g.fillRect(0,0,SCW2,4);
+  g.fillStyle='#e6ecf7';g.font='700 46px -apple-system,Segoe UI,sans-serif';g.fillText('How a pick gets made',40,72);
+  g.fillStyle='#9fb0cc';g.font='500 26px -apple-system,sans-serif';g.fillText(`${TRACKS.length>1?'Two searches':'One search'}, week of ${WEEK}. Most stocks never make it through.`,40,112);
+  TRACKS.forEach(([name,st,c],r)=>{const y=160+r*205;g.fillStyle=c;g.font='700 22px ui-monospace,Menlo,monospace';g.fillText(name,40,y+18);
+    st.forEach(([n,l],i)=>{const x=40+i*440,w=380;rr(g,x,y+36,w,130,16);g.fillStyle=i===3?c+'2e':'rgba(20,30,52,.75)';g.fill();g.strokeStyle=i===3?c:'rgba(120,150,200,.3)';g.lineWidth=2;g.stroke();
+      g.fillStyle='#fff';g.font='800 70px -apple-system,sans-serif';g.fillText(String(n),x+24,y+124);const nw=g.measureText(String(n)).width;g.fillStyle='#cdd6e8';g.font='600 27px -apple-system,sans-serif';g.fillText(l,x+40+nw,y+116);
+      if(i<3){g.fillStyle=c;g.font='700 34px -apple-system,sans-serif';g.fillText('→',x+w+14,y+112)}})});
+  g.fillStyle='rgba(20,30,52,.8)';g.fillRect(0,SCH2-130,SCW2,130);
+  g.fillStyle='#e6ecf7';g.font='700 32px -apple-system,sans-serif';g.fillText(RDROP.length?`The Skeptic dropped ${RDROP.map(r=>r.symbol).join(', ')}.`:'Nothing was dropped in review this week.',40,SCH2-76);
+  g.fillStyle='#9fb0cc';g.font='500 26px -apple-system,sans-serif';g.fillText(`${nTraced[0]} of ${nTraced[1]} numbers traced back to the data. A person makes the final call.`,40,SCH2-34);
+  scT.needsUpdate=true}
+const SC_R=1.05,SC_C=new THREE.Vector3(-35,6.2,14);   // angled into the back-left corner so the clamped orbit camera can face it
+const scG=new THREE.Group();scG.position.copy(SC_C);scG.rotation.y=SC_R;scene.add(scG);
+const SPW=22,SPH=SPW*SCH2/SCW2;
+const scFrame=new THREE.Mesh(new THREE.BoxGeometry(SPW+1,SPH+.6,.5),new THREE.MeshStandardMaterial({color:0x0d1322,metalness:.75,roughness:.35}));scFrame.position.z=-.3;scG.add(scFrame);
+const scScr=new THREE.Mesh(new THREE.PlaneGeometry(SPW,SPH),new THREE.MeshBasicMaterial({map:scT,toneMapped:false}));scScr.userData.id='__score';scG.add(scScr);
+const scTrim=new THREE.Mesh(new THREE.BoxGeometry(SPW+1,.14,.1),new THREE.MeshBasicMaterial({color:0xffb547}));scTrim.position.set(0,SPH/2+.3,0);scG.add(scTrim);
+const scLeg=new THREE.Mesh(new THREE.BoxGeometry(1.2,6.2-SPH/2,1.4),scFrame.material);scLeg.position.set(0,-SPH/2-(6.2-SPH/2)/2,-.3);scG.add(scLeg);
+const scLight=new THREE.PointLight(0xffb547,14,18);scLight.position.set(SC_C.x+5*Math.sin(SC_R),7,SC_C.z+5*Math.cos(SC_R));scene.add(scLight);
+drawScore(0);
+function openScore(){current=null;
+  pbody.innerHTML=`<div class="team mono">THE PROCESS</div><h2>How a pick gets made</h2>
+   ${TRACKS.map(([n,st,c])=>`<h4 class="mono" style="color:${c}">${n}</h4><div class="card">${st.map(([v,l])=>`<b>${v}</b> <span class="m">${l}</span>`).join(' <span class="m">→</span> ')}</div>`).join('')}
+   <h4 class="mono">DROPPED IN REVIEW</h4>${RDROP.map(r=>`<div class="card"><b>${r.symbol}</b> <span class="v-dropped mono">${r.review.verdict.replace(/_/g,' ')}</span><p style="margin-top:4px">${r.review.skeptic_note||r.review.fact_check_note||''}</p></div>`).join('')||'<p>Nothing this week.</p>'}
+   <p style="margin-top:12px">Dropped picks are still paper traded, so we can check whether dropping them was right. <a href="results.html" style="color:var(--cy)">See the results</a></p>`;
+  panel.classList.add('on');const n=new THREE.Vector3(Math.sin(SC_R),0,Math.cos(SC_R)),rt=new THREE.Vector3(Math.cos(SC_R),0,-Math.sin(SC_R)),tg=SC_C.clone().addScaledVector(rt,2).add(new THREE.Vector3(0,-2.4,0));
+  flyTo(tg.clone().addScaledVector(n,27).add(new THREE.Vector3(0,4,0)),tg)}
+window.__openScore=()=>openScore();
+function openYou(){}
+window.__openYou=()=>openYou();if(QP.get('view')==='you')setTimeout(openYou,300);if(QP.get('view')==='score')setTimeout(openScore,300);
+// ---------- DEBATE WALL: Bull vs Bear, threaded per pick (no TradingAgents UI shows the debate itself) ----------
+const DW=1800,DH=720,dC=document.createElement('canvas');dC.width=DW;dC.height=DH;const dT=new THREE.CanvasTexture(dC);dT.colorSpace=THREE.SRGBColorSpace;dT.anisotropy=8;
+function wrapText(g,text,x,y,w,lh,max){const words=(text||'').split(/\s+/);let line='',n=0;
+  for(const wd of words){const t=line?line+' '+wd:wd;if(g.measureText(t).width>w&&line){if(n===max-1){g.fillText(line.replace(/[,.;]?$/,'…'),x,y+n*lh);return}g.fillText(line,x,y+n*lh);n++;line=wd}else line=t}
+  if(line)g.fillText(line,x,y+n*lh)}
+function drawDebate(t){const g=dC.getContext('2d');g.fillStyle='#04070e';g.fillRect(0,0,DW,DH);g.fillStyle='#ff5c7a';g.fillRect(0,0,DW/2,4);g.fillStyle='#3ee6a8';g.fillRect(0,0,DW/2,4);g.fillStyle='#ff5c7a';g.fillRect(DW/2,0,DW/2,4);
+  g.fillStyle='#e6ecf7';g.font='700 40px -apple-system,Segoe UI,sans-serif';g.fillText('BULL VS BEAR · THE DEBATE',32,60);
+  g.fillStyle='#7f8ba3';g.font='500 21px ui-monospace,Menlo,monospace';g.fillText(DEB?'same facts, opposite sides · every number traced to the data · the referee is plain code':'built and tested · not run this week',32,94);
+  g.font='700 22px ui-monospace,Menlo,monospace';g.fillStyle='#3ee6a8';g.fillText('▲ BULL',300,134);g.fillStyle='#ff5c7a';g.fillText('BEAR ▼',DW-140,134);
+  if(!DEB){g.fillStyle='#cdd6e8';g.font='500 28px -apple-system,sans-serif';g.fillText('Runs after your OK: 2 haiku calls per pick.',60,260);dT.needsUpdate=true;return}
+  const RH2=(DH-170)/DEB.length;
+  DEB.forEach((d,i)=>{const y=150+i*RH2,CW=(DW-360)/2;
+    g.fillStyle='rgba(20,30,52,.5)';g.fillRect(20,y,DW-40,RH2-12);
+    // centre column: symbol + referee call
+    const cx=DW/2;g.fillStyle='#e6ecf7';g.font='700 46px -apple-system,sans-serif';g.textAlign='center';g.fillText(d.symbol,cx,y+58);
+    const cc={clear:'#3ee6a8',contested:'#ffb547',weak:'#ff5c7a',unresolved:'#7f8ba3'}[d.call]||'#7f8ba3';
+    g.fillStyle=cc;g.globalAlpha=d.call==='contested'?.75+.25*Math.sin(t*3+i):1;g.fillRect(cx-80,y+76,160,34);g.globalAlpha=1;g.fillStyle='#04070e';g.font='700 18px ui-monospace,Menlo,monospace';g.fillText(d.call.toUpperCase(),cx,y+99);g.textAlign='left';
+    // bull left, bear right; a thrown-out side says why
+    [['bull',40,'#3ee6a8'],['bear',cx+110,'#ff5c7a']].forEach(([side,x,c])=>{const sd=d[side];g.fillStyle=c;g.fillRect(x-14,y+14,4,RH2-40);
+      g.font='500 21px -apple-system,sans-serif';g.fillStyle=sd.case?'#e6ecf7':'#7f8ba3';
+      wrapText(g,sd.case||('thrown out: '+(d.correction?'checker could not read a date in words (fixed)':sd.note)),x,y+40,CW-40,27,Math.floor((RH2-40)/27))});
+    // a line connecting the two sides through the call
+    g.strokeStyle='rgba(205,214,232,.18)';g.lineWidth=2;g.beginPath();g.moveTo(cx-170,y+92);g.lineTo(cx-90,y+92);g.moveTo(cx+90,y+92);g.lineTo(cx+100,y+92);g.stroke()});
+  g.fillStyle='#7f8ba3';g.font='500 18px -apple-system,sans-serif';g.fillText('CONTESTED = both sides traced to the data: read both before deciding. CLEAR = the bear found nothing concrete. Research, not advice.',32,DH-20);
+  dT.needsUpdate=true}
+const DB_R=-1.05,DB_C=new THREE.Vector3(35,6.2,14);
+const dbG=new THREE.Group();dbG.position.copy(DB_C);dbG.rotation.y=DB_R;scene.add(dbG);
+const DPW=22,DPH=DPW*DH/DW;
+const dbFrame=new THREE.Mesh(new THREE.BoxGeometry(DPW+1,DPH+.6,.5),new THREE.MeshStandardMaterial({color:0x0d1322,metalness:.75,roughness:.35}));dbFrame.position.z=-.3;dbG.add(dbFrame);
+const dbScr=new THREE.Mesh(new THREE.PlaneGeometry(DPW,DPH),new THREE.MeshBasicMaterial({map:dT,toneMapped:false}));dbScr.userData.id='__debate';dbG.add(dbScr);
+[[0x3ee6a8,-DPW/4],[0xff5c7a,DPW/4]].forEach(([c,x])=>{const tr=new THREE.Mesh(new THREE.BoxGeometry(DPW/2+.5,.14,.1),new THREE.MeshBasicMaterial({color:c}));tr.position.set(x,DPH/2+.3,0);dbG.add(tr)});
+const dbLeg=new THREE.Mesh(new THREE.BoxGeometry(1.2,6.2-DPH/2,1.4),dbFrame.material);dbLeg.position.set(0,-DPH/2-(6.2-DPH/2)/2,-.3);dbG.add(dbLeg);
+const dbLight=new THREE.PointLight(0xff8a9a,12,18);dbLight.position.set(DB_C.x+5*Math.sin(DB_R),7,DB_C.z+5*Math.cos(DB_R));scene.add(dbLight);
+drawDebate(0);
+function openDebate(){current=null;
+  pbody.innerHTML=`<div class="team mono">REVIEW · BEHIND THE FIREWALL</div><h2>Bull vs Bear</h2><p style="color:var(--mut);margin-top:6px">Two AI agents argue the same facts from opposite sides. The Fact checker throws out any side that cites a number not in the data. The Referee is plain code and labels each pick; it never picks a winner by rhetoric.</p>`
+   +(DEB?DEB.map(d=>`<div class="card"><b>${d.symbol}</b> <span class="tag ${d.call==='clear'?'ok':d.call==='weak'?'excess':d.call==='unresolved'?'':'drift'}">${d.call.toUpperCase()}</span><p style="margin-top:6px"><b style="color:var(--up)">Bull:</b> ${d.bull.case||'<i>thrown out: '+d.bull.note+'</i>'}</p><p style="margin-top:6px"><b style="color:#ff5c7a">Bear:</b> ${d.bear.case||'<i>thrown out: '+d.bear.note+'</i>'}</p>${d.correction?`<p style="margin-top:6px;color:var(--am)">${d.correction}</p>`:''}</div>`).join(''):debateWeek('bull'));
+  panel.classList.add('on');
+  const n=new THREE.Vector3(Math.sin(DB_R),0,Math.cos(DB_R)),rt=new THREE.Vector3(Math.cos(DB_R),0,-Math.sin(DB_R)),tg=DB_C.clone().addScaledVector(rt,3.2).add(new THREE.Vector3(0,1.2,0));
+  flyTo(tg.clone().addScaledVector(n,27).add(new THREE.Vector3(0,4,0)),tg)}
+window.__openDebate=()=>openDebate();if(QP.get('view')==='debate')setTimeout(openDebate,300);
+// ---------- MISSION CONTROL: tiered console rows facing the board ----------
+// [x, tier, z] per agent; rows curve slightly toward the board
+const ROW_Z=[-10,0,10,20],ROW_Y=[0,1.2,2.4,3.6];
+const SEAT={surveyor:[-10,0],planner:[0,0],scout:[10,0],monkey:[-22,0],momentum:[22,0],paper:[-31,0,-2],stability:[31,0,-2],postmortem:[-24,0,-5],
+  fit:[-18,1],fund:[-9,1],tech:[0,1],macro:[9,1],writer:[18,1],
+  bull:[-13,2],skeptic:[-6.5,2],facts:[0,2],score:[6.5,2],bear:[13,2],risk:[-9,3],you:[0,3],sizer:[9,3]};
+const seatPos=id=>{const [x,r,z]=SEAT[id];return new THREE.Vector3(x,ROW_Y[r],z??ROW_Z[r]+.025*x*x)};
+const carpetC=document.createElement('canvas');carpetC.width=carpetC.height=128;{const c=carpetC.getContext('2d');c.fillStyle='#0d1528';c.fillRect(0,0,128,128);
+  for(let i=0;i<2200;i++){const v=12+Math.random()*14;c.fillStyle=`rgb(${v},${v+6},${v+22})`;c.fillRect(Math.random()*128,Math.random()*128,1.5,1.5)}
+  c.strokeStyle='rgba(90,120,190,.25)';c.lineWidth=1;for(let i=0;i<128;i+=16){c.beginPath();c.moveTo(i,0);c.lineTo(i,128);c.stroke()}}
+const carpetT=new THREE.CanvasTexture(carpetC);carpetT.wrapS=carpetT.wrapT=THREE.RepeatWrapping;carpetT.repeat.set(12,2);carpetT.colorSpace=THREE.SRGBColorSpace;
+const ROWS=[['SURVEY AND RESEARCH',0x5cc8ff],['SCORING AND WRITING',0xa78bfa],['REVIEW · BEHIND THE FIREWALL',0xff5c7a],['DECISION',0x3ee6a8]];
+ROWS.forEach(([t,c],r)=>{const w=r===3?30:(r===1?46:r===0?52:30);
+  if(ROW_Y[r]>0){const step=new THREE.Mesh(new THREE.BoxGeometry(w,ROW_Y[r],6.5),new THREE.MeshStandardMaterial({color:0x0c1220,metalness:.5,roughness:.5}));step.position.set(0,ROW_Y[r]/2,ROW_Z[r]+1.2);scene.add(step)}
+  const carpet=new THREE.Mesh(new THREE.PlaneGeometry(w,6.5),new THREE.MeshStandardMaterial({map:carpetT,roughness:1,metalness:0}));carpet.rotation.x=-Math.PI/2;carpet.position.set(0,ROW_Y[r]+.015,ROW_Z[r]+1.2);scene.add(carpet);
+  const edge=new THREE.Mesh(new THREE.BoxGeometry(w,.06,.08),new THREE.MeshBasicMaterial({color:c}));edge.position.set(0,ROW_Y[r]+.03,ROW_Z[r]-2.05);scene.add(edge);
+  });   // row names removed 12/16: the steps bar already names them
+// the firewall: a glass pane between the research rows and the review row
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(30,3.4),new THREE.MeshBasicMaterial({color:0xff5c7a,transparent:true,opacity:.045,side:THREE.DoubleSide,depthWrite:false}));
+wall.position.set(0,ROW_Y[2]+1.7,ROW_Z[2]-2.4);scene.add(wall);
+const wallE=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(30,3.4)),new THREE.LineBasicMaterial({color:0xff5c7a,transparent:true,opacity:.55}));wallE.position.copy(wall.position);scene.add(wallE);
+
+// ---------- ROBOT ----------
+// A seated robot facing -z (toward its desk and the board). Returns handles for animation.
+const RB=(w,h,d,r)=>new RoundedBoxGeometry(w,h,d,4,r);
+const shell=new THREE.MeshPhysicalMaterial({color:0xe9eef7,metalness:.25,roughness:.28,clearcoat:.8,clearcoatRoughness:.2});
+const darkJ=new THREE.MeshStandardMaterial({color:0x2b3448,metalness:.7,roughness:.35});
+const faceM=new THREE.MeshPhysicalMaterial({color:0x05070d,metalness:.4,roughness:.08,clearcoat:1});
+function makeRobot(col,teamCol,kind){
+  const R=new THREE.Group();
+  const glow=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:1.6});
+  const teamGlow=new THREE.MeshStandardMaterial({color:teamCol,emissive:teamCol,emissiveIntensity:1.1});
+  // legs (seated: thighs forward, shins down)
+  [-.2,.2].forEach(x=>{const th=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.45,4,10),shell);th.rotation.x=Math.PI/2;th.position.set(x,.72,-.18);R.add(th);
+    const kn=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),darkJ);kn.position.set(x,.72,-.48);R.add(kn);
+    const sh=new THREE.Mesh(new THREE.CapsuleGeometry(.1,.42,4,10),shell);sh.position.set(x,.42,-.5);R.add(sh);
+    const ft=new THREE.Mesh(RB(.2,.1,.32,.04),darkJ);ft.position.set(x,.08,-.58);R.add(ft)});
+  // pelvis + torso
+  const pelvis=new THREE.Mesh(RB(.62,.26,.5,.1),darkJ);pelvis.position.set(0,.8,.05);R.add(pelvis);
+  const torso=new THREE.Mesh(RB(.82,.9,.56,.2),shell);torso.position.set(0,1.38,.05);torso.rotation.x=-.08;R.add(torso);
+  const chest=new THREE.Mesh(RB(.5,.32,.06,.05),faceM);chest.position.set(0,1.5,-.24);chest.rotation.x=-.08;R.add(chest);
+  const chestBar=new THREE.Mesh(RB(.34,.05,.02,.02),teamGlow);chestBar.position.set(0,1.53,-.28);chestBar.rotation.x=-.08;R.add(chestBar);
+  const chestDot=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),glow);chestDot.position.set(.15,1.42,-.28);R.add(chestDot);
+  // arms reaching to the keyboard
+  const arms=[];
+  [-1,1].forEach(sd=>{const sh=new THREE.Group();sh.position.set(sd*.5,1.68,.05);R.add(sh);
+    sh.add(new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),darkJ));
+    const up=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.34,4,10),shell);up.position.set(0,-.24,0);sh.add(up);
+    const el=new THREE.Group();el.position.set(0,-.46,0);sh.add(el);
+    el.add(new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),darkJ));
+    const fo=new THREE.Mesh(new THREE.CapsuleGeometry(.08,.34,4,10),shell);fo.position.set(0,-.22,0);el.add(fo);
+    const hand=new THREE.Mesh(RB(.16,.1,.2,.04),darkJ);hand.position.set(0,-.46,0);el.add(hand);
+    const pad=new THREE.Mesh(RB(.36,.13,.38,.06),teamShell(teamCol));pad.position.set(sd*.04,.13,0);sh.add(pad);
+    sh.rotation.x=-.55;el.rotation.x=-1.05;sh.rotation.z=sd*.12;arms.push({sh,el,sd})});
+  // neck + head
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.16,12),darkJ);neck.position.set(0,1.9,.05);R.add(neck);
+  const head=new THREE.Group();head.position.set(0,2.18,.05);R.add(head);
+  const skull=new THREE.Mesh(RB(.72,.52,.56,.2),shell);head.add(skull);
+  const face=new THREE.Mesh(RB(.6,.36,.06,.12),faceM);face.position.set(0,-.01,-.27);head.add(face);
+  const eyes=[-.13,.13].map(x=>{const e=new THREE.Mesh(RB(.13,.07,.02,.03),glow);e.position.set(x,.03,-.31);head.add(e);return e});
+  const mouth=new THREE.Mesh(RB(.16,.02,.02,.01),glow);mouth.position.set(0,-.1,-.31);head.add(mouth);
+  [-1,1].forEach(sd=>{const ear=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.08,16),darkJ);ear.rotation.z=Math.PI/2;ear.position.set(sd*.39,0,0);head.add(ear);
+    const rim=new THREE.Mesh(new THREE.TorusGeometry(.07,.015,8,20),teamGlow);rim.rotation.y=Math.PI/2;rim.position.set(sd*.44,0,0);head.add(rim)});
+  const ant=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.26,6),darkJ);ant.position.set(.18,.38,.05);head.add(ant);
+  const tip=new THREE.Mesh(new THREE.SphereGeometry(.05,12,10),glow);tip.position.set(.18,.53,.05);head.add(tip);
+  // visor brow in the team colour, and a team stripe down the back
+  const brow=new THREE.Mesh(RB(.5,.035,.02,.012),teamGlow);brow.position.set(0,.2,-.29);head.add(brow);
+  const stripe=new THREE.Mesh(RB(.08,.6,.02,.02),teamGlow);stripe.position.set(0,1.4,.34);R.add(stripe);
+  // AI agents wear a floating halo so AI and plain code read apart at a glance
+  let halo=null;if(kind==='ai'){halo=new THREE.Mesh(new THREE.TorusGeometry(.3,.028,10,40),new THREE.MeshStandardMaterial({color:0xffb547,emissive:0xffb547,emissiveIntensity:2.2}));
+    halo.rotation.x=Math.PI/2;halo.position.set(0,.55,.05);head.add(halo)}
+  if(kind==='you'){const badge=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.03,24),new THREE.MeshStandardMaterial({color:0xffd27a,metalness:.9,roughness:.2,emissive:0x6b4a10,emissiveIntensity:.6}));
+    badge.rotation.x=Math.PI/2;badge.position.set(-.18,1.5,-.27);R.add(badge)}
+  return{R,head,eyes,mouth,tip,glow,arms,torso,skull,halo}}
+const _ts={};function teamShell(c){return _ts[c]||(_ts[c]=new THREE.MeshPhysicalMaterial({color:c,metalness:.35,roughness:.32,clearcoat:.9,clearcoatRoughness:.15}))}
+// desks + bots
+const COL={code:0x5cc8ff,ai:0xffb547,you:0x3ee6a8};
+const desks=[];
+A.forEach(a=>{
+  const g=new THREE.Group();g.position.copy(seatPos(a.id));scene.add(g);
+  const col=COL[a.kind];
+  const top=new THREE.Mesh(new THREE.BoxGeometry(3.4,.18,1.8),new THREE.MeshStandardMaterial({color:0x1b2436,metalness:.5,roughness:.4}));top.position.y=1.1;g.add(top);
+  [[-1.5,-.7],[1.5,-.7],[-1.5,.7],[1.5,.7]].forEach(([lx,lz])=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.1,1.1,.1),new THREE.MeshStandardMaterial({color:0x2a3550}));l.position.set(lx,.55,lz);g.add(l)});
+  const scr=new THREE.Mesh(new THREE.BoxGeometry(1.6,1,.06),new THREE.MeshStandardMaterial({color:0x0b1222,emissive:col,emissiveIntensity:.35}));scr.position.set(0,1.75,-.55);scr.rotation.x=-.12;g.add(scr);
+  // bot
+  const teamC={Survey:0x5cc8ff,Research:0xa78bfa,Review:0xff5c7a,Baseline:0x9aa4b8,Decision:0x3ee6a8,Desk:0xffb547,Risk:0xff8a5c}[a.team]||0x5cc8ff;
+  const bot=makeRobot(col,teamC,a.kind);bot.R.position.set(0,0,1.55);g.add(bot.R);
+  const kb=new THREE.Mesh(RB(1.1,.05,.36,.03),new THREE.MeshStandardMaterial({color:0x111827,emissive:col,emissiveIntensity:.15}));kb.position.set(0,1.22,.45);g.add(kb);
+  const body=bot.torso,head=bot.skull;
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.5,.05,8,48),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.7}));ring.rotation.x=Math.PI/2;ring.position.y=.04;ring.position.z=.4;g.add(ring);
+  // cubicle: two side partitions with a glass top and team-colour trim, plus a low panel in front of the desk
+  const team={Survey:0x5cc8ff,Research:0xa78bfa,Review:0xff5c7a,Baseline:0x9aa4b8,Decision:0x3ee6a8,Desk:0xffb547,Risk:0xff8a5c}[a.team]||0x5cc8ff;
+  const panelMat=new THREE.MeshStandardMaterial({color:0x182235,metalness:.3,roughness:.7});
+  const glassP=new THREE.MeshStandardMaterial({color:0x9ec5ff,transparent:true,opacity:.12,metalness:.1,roughness:.1,depthWrite:false});
+  const trimM=new THREE.MeshBasicMaterial({color:team});
+  [-2.35,2.35].forEach(sx=>{const lo=new THREE.Mesh(new THREE.BoxGeometry(.12,1.3,4.2),panelMat);lo.position.set(sx,.65,.5);g.add(lo);
+    const hi=new THREE.Mesh(new THREE.BoxGeometry(.06,.7,4.2),glassP);hi.position.set(sx,1.65,.5);g.add(hi);
+    const tr=new THREE.Mesh(new THREE.BoxGeometry(.14,.05,4.2),trimM);tr.position.set(sx,2.02,.5);g.add(tr)});
+  const front=new THREE.Mesh(new THREE.BoxGeometry(4.7,1.1,.1),panelMat);front.position.set(0,.55,-1.6);g.add(front);
+  const ftr=new THREE.Mesh(new THREE.BoxGeometry(4.7,.05,.12),trimM);ftr.position.set(0,1.1,-1.6);g.add(ftr);
+  const chairM=new THREE.MeshStandardMaterial({color:0x232f45,metalness:.4,roughness:.5});
+  const seat=new THREE.Mesh(RB(.95,.14,.85,.06),chairM);seat.position.set(0,.62,1.62);g.add(seat);
+  const backr=new THREE.Mesh(RB(.95,1.05,.12,.06),chairM);backr.position.set(0,1.2,2.08);backr.rotation.x=.12;g.add(backr);
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.55,8),chairM);post.position.set(0,.3,1.62);g.add(post);
+  const light={intensity:0};   // per-desk lights replaced by one shared focus light (speed)
+  const arm=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1,8),new THREE.MeshStandardMaterial({color:0x2a3550}));arm.position.set(1.3,1.7,-.4);g.add(arm);
+  const shade=new THREE.Mesh(new THREE.ConeGeometry(.28,.3,16,1,true),new THREE.MeshStandardMaterial({color:0x1b2436,emissive:col,emissiveIntensity:.6,side:THREE.DoubleSide}));shade.position.set(1.3,2.25,-.4);g.add(shade);
+  const d=document.createElement('div');d.className='lab agent mono';d.innerHTML=`<span class="n">${a.step}</span>${a.name}${a.kind==='ai'?' · AI':''}`;d.onclick=()=>open(a.id);
+  const o=new CSS2DObject(d);o.position.set(0,3,0);g.add(o);
+  const mc=document.createElement('canvas');mc.width=256;mc.height=160;const mt=new THREE.CanvasTexture(mc);mt.colorSpace=THREE.SRGBColorSpace;
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(1.48,.9),new THREE.MeshBasicMaterial({map:mt,toneMapped:false}));face.position.set(0,1.75,-.515);face.rotation.x=-.12;g.add(face);
+  desks.push({a,g,bot,ring,light,shade,scr,mc,mt,teamC,lab:o,wave:0,hit:[top,body,head,scr,face]});
+});
+// Risk Watcher beacon: colour follows the risk light, pulses when not green
+const LVC={green:0x3ee6a8,amber:0xffb547,red:0xff5c7a}[(ALERTS&&ALERTS.level)||'green'];
+const beacon=new THREE.Mesh(new THREE.SphereGeometry(.42,20,14),new THREE.MeshBasicMaterial({color:LVC,transparent:true,opacity:.95}));
+beacon.position.set(0,4.1,-.4);byIdPre('risk').add(beacon);
+const beaconPole=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.9,8),new THREE.MeshStandardMaterial({color:0x2a3550}));beaconPole.position.set(0,3,-.4);byIdPre('risk').add(beaconPole);
+const beaconL=new THREE.PointLight(LVC,10,14);beaconL.position.set(0,4.1,-.4);byIdPre('risk').add(beaconL);
+function byIdPre(id){return desks.find(d=>d.a.id===id).g}
+// what each desk's own monitor shows: its real result for this week (two short lines)
+function deskStat(id){const sv=SV,pp=passed,ds=DESK,sc=SCB;
+  const traced=picks.reduce((a,p)=>{const m=/(\d+) of (\d+)/.exec(p.review.fact_check_note||'');return m?[a[0]+ +m[1],a[1]+ +m[2]]:a},[0,0]);
+  const debN=k=>DEB?DEB.filter(d=>d.call===k).length:0,stab=ds&&ds.stability.survey&&ds.stability.survey.reproducible?ds.stability.survey.picks:null;
+  return ({surveyor:[sv?`${Object.keys(sv.accounts).length} accounts`:'portfolio',sv?`${Object.values(sv.accounts).reduce((a,x)=>a+x.holdings,0)} holdings`:'private'],
+   planner:['gaps',RES?RES.targets.join(' + '):'private'],scout:RES?[`${RES.found.length} of ${RES.searched}`,'fill a gap']:[`${(SNAP&&SNAP.candidates||[]).length} found`,'from the scans'],
+   fund:['quality',picks[0]?`${picks[0].symbol} ${(+picks[0].scores.fundamentals).toFixed(2)}`:''],tech:['trend',picks[0]?`${picks[0].symbol} ${(+picks[0].scores.technicals).toFixed(2)}`:''],
+   macro:regime?['regime',regime.label.split(' ')[0]]:['regime','not read this week'],fit:['overlap','checked'],writer:[`${picks.length} cases`,'written'],
+   skeptic:[`${pp.length} of ${picks.length}`,'passed'],facts:[`${traced[0]}/${traced[1]}`,'numbers traced'],score:['grading','nightly vs VOO'],
+   monkey:['random',(OFF||[]).filter(r=>r.lane==='monkey').slice(0,3).map(r=>r.symbol).join(' ')],momentum:['trend only',ds?ds.momentum.slice(0,3).map(m=>m.symbol).join(' '):''],
+   paper:[sc?`${Object.keys(sc.books).length} books`:'no books',sc?`desk ${sgn(sc.books.desk?sc.books.desk.pct_return:0)}`:''],
+   stability:['robust',stab?stab.map(r=>`${r.symbol} ${Math.round(r.share*100)}`).slice(0,2).join(' '):'not run'],
+   bull:[DEB?`${debN('contested')} contested`:'not run','case for'],bear:[DEB?`${debN('contested')} contested`:'not run','case against'],
+   postmortem:[PM?`${PM.laggers.length} laggers`:'waiting','to explain'],risk:[ALERTS?ALERTS.level.toUpperCase():'GREEN',ALERTS?`${ALERTS.alerts.length} flags`:''],
+   sizer:[ds?`${ds.sizing.filter(z=>!z.watchlist).length} sized`:'',ds&&ds.sizing[0]?`${ds.sizing[0].symbol}${ds.sizing[0].pct_of_account==null?'':' ≤'+ds.sizing[0].pct_of_account+'%'}`:''],
+   you:[`${pp.length} picks`,ds&&ds.watchlist&&ds.watchlist.length?`+${ds.watchlist.length} watch`:'your call']})[id]||['','']}
+function drawDeskScreen(d,t,work){const g=d.mc.getContext('2d'),W=256,H=160,tc='#'+d.teamC.toString(16).padStart(6,'0');
+  g.fillStyle='#050a14';g.fillRect(0,0,W,H);g.fillStyle=tc;g.fillRect(0,0,W,22);
+  g.fillStyle='#04070e';g.font='700 13px ui-monospace,Menlo,monospace';g.fillText(d.a.name.toUpperCase().slice(0,22),8,16);
+  const [l1,l2]=deskStat(d.a.id),lvl=d.a.id==='risk'&&ALERTS?{green:'#3ee6a8',amber:'#ffb547',red:'#ff5c7a'}[ALERTS.level]:'#e6ecf7';
+  g.fillStyle=lvl;g.font='700 30px -apple-system,Segoe UI,sans-serif';g.fillText(String(l1).slice(0,14),10,62);
+  g.fillStyle='#9fb0cc';g.font='500 18px ui-monospace,Menlo,monospace';g.fillText(String(l2).slice(0,22),10,88);
+  // activity trace: busier while this agent works in the replay (decorative, not a price chart)
+  g.strokeStyle=work?tc:'rgba(160,180,210,.45)';g.lineWidth=2;g.beginPath();
+  for(let x=0;x<=W;x+=4){const y=128+Math.sin(x*.09+t*(work?7:2)+d.g.position.x)*(work?16:6)*Math.sin(x*.023+t*.7);x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  g.fillStyle=work?tc:'#2a3550';g.fillRect(0,H-6,W*((t*.25+d.g.position.x*.01)%1),6);
+  d.mt.needsUpdate=true}
+const focusLight=new THREE.PointLight(0x9fd0ff,0,12);scene.add(focusLight);
+// data flow paths
+const PATH=['surveyor','planner','scout','writer','skeptic','you'];
+const byId=Object.fromEntries(desks.map(d=>[d.a.id,d]));
+const flows=[];
+for(let i=0;i<PATH.length-1;i++){const p0=byId[PATH[i]].g.position.clone().add(new THREE.Vector3(0,.08,0)),p1=byId[PATH[i+1]].g.position.clone().add(new THREE.Vector3(0,.08,0));
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([p0,p1]),new THREE.LineDashedMaterial({color:0x5cc8ff,dashSize:.6,gapSize:.4,transparent:true,opacity:.6}));line.computeLineDistances();scene.add(line);
+  for(let k=0;k<3;k++){const dot=new THREE.Mesh(new THREE.SphereGeometry(.16,10,8),new THREE.MeshBasicMaterial({color:0x9be7ff}));scene.add(dot);flows.push({dot,p0,p1,o:k/3})}}
+['fund','tech','macro','fit'].forEach(id=>{const p0=byId[id].g.position.clone().add(new THREE.Vector3(0,.08,0)),p1=byId.scout.g.position.clone().add(new THREE.Vector3(0,.08,0));
+  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints([p0,p1]),new THREE.LineDashedMaterial({color:0xa78bfa,dashSize:.3,gapSize:.3,transparent:true,opacity:.4}));line.computeLineDistances();scene.add(line)});
+const fcLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([byId.writer.g.position.clone().add(new THREE.Vector3(0,.08,0)),byId.facts.g.position.clone().add(new THREE.Vector3(0,.08,0))]),new THREE.LineDashedMaterial({color:0xff5c7a,dashSize:.3,gapSize:.3,transparent:true,opacity:.45}));fcLine.computeLineDistances();scene.add(fcLine);
+
+// ---------- PANEL + STEPS ----------
+const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
+const ORDER=A.map(a=>a.id);let current=null;
+function open(id){const d=byId[id],a=d.a;current=id;
+  const badge=a.kind==='ai'?'<span class="ai mono">USES AI</span>':a.kind==='code'?'<span class="code mono">PLAIN CODE</span>':'';
+  const i=ORDER.indexOf(id);
+  pbody.innerHTML=`<div class="team mono">STEP ${a.step} · ${a.team.toUpperCase()}</div><h2>${a.name} ${badge}</h2>
+   <h4 class="mono">WHAT I CAN DO</h4><ul>${a.does.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h4 class="mono">WHAT I DID THIS WEEK</h4>${a.week()}
+   <div class="nav"><button id="prev" ${i?'':'disabled'}>← ${i?A[i-1].name:''}</button><button id="next" ${i<A.length-1?'':'disabled'}>${i<A.length-1?A[i+1].name:''} →</button></div>`;
+  document.getElementById('prev').onclick=()=>i&&open(ORDER[i-1]);document.getElementById('next').onclick=()=>i<A.length-1&&open(ORDER[i+1]);
+  panel.classList.add('on');pbody.scrollTop=0;
+  document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',b.dataset.id===id||(b.dataset.step==a.step&&!A.some(x=>x.id===b.dataset.id&&x.id===id))));
+  const p=d.g.position;const ph=innerWidth<760?0:1.2;flyTo(new THREE.Vector3(p.x-3.6,p.y+3.3,p.z-2.6),new THREE.Vector3(p.x+ph,p.y+1.9,p.z+1.5))}
+document.getElementById('px').onclick=()=>{panel.classList.remove('on');current=null;flyTo(HOME.pos.clone(),HOME.tgt.clone())};
+const steps=document.getElementById('steps');
+[['surveyor',1,'Survey'],['planner',2,'Needs'],['scout',3,'Research'],['fund',4,'Score'],['writer',5,'Write'],['skeptic',6,'Review'],['score',7,'Grade'],['you',8,'You decide']].forEach(([id,n,t])=>{
+  const b=document.createElement('button');b.dataset.id=id;b.dataset.step=n;b.innerHTML=`<b>${n}</b>${t}`;b.onclick=()=>open(id);steps.appendChild(b)});
+
+// ---------- PICKING + CAMERA ----------
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null,hover=null;
+const hitList=desks.flatMap(d=>d.hit.map(m=>(m.userData.id=d.a.id,m)));ocean.userData.id='__globe';hitList.push(ocean);hitList.push(scScr);hitList.push(dbScr);
+function setM(e){mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1}
+canvas.addEventListener('pointermove',e=>{setM(e);ray.setFromCamera(mouse,camera);const h=ray.intersectObjects(hitList)[0];hover=h?h.object.userData.id:null;canvas.style.cursor=hover?'pointer':'grab'});
+canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+canvas.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5&&hover){if(hover==='__globe')openGlobe();else if(hover==='__score')openScore();else if(hover==='__debate')openDebate();else open(hover)}});
+function openGlobe(){}
+window.__openGlobe=()=>openGlobe();
+// ---------- THE INTAKE VORTEX on the hologram pedestal: every agent's calls stream into it; paper-trader bots are spikes on the rim ----------
+// Same data as prototype/results.html. ?globe=1 brings back the hologram Earth instead.
+const VORTEX=QP.get('globe')!=='1';
+const VX={active:false};
+if(VORTEX){
+  earth.visible=false;atmo.visible=false;
+  const VRO=3.9,VRI=.35,VDEPTH=2.6;
+  const VS=1.35,vg=new THREE.Group();vg.scale.setScalar(VS);vg.position.y=-.3;holo.add(vg);
+  const LASTP=PTS[PTS.length-1]||{books:{}},vooP=((LASTP.books.voo||{}).pct)||0;
+  const VBOTS=[['desk','AI Desk',0x5cc8ff],['survey','Survey Bot',0xffb547],['research_all','Research Bot',0xa78bfa],['lifestyle','Lifestyle Bot',0x2dd4bf],['momentum','Momentum Bot',0xff8fd8],['monkey','Random Monkey',0x9aa5b8]];
+  const VPOS=[];const VF=(LEDG.fills||[]).filter(f=>f.book==='voo'),VR=LEDG.bench_refs||{};
+  // side runs start at their own VOO price (ledger.bench_refs), same rule as bots/paper_trader.py
+  const vFor=sid=>{const vp=((LASTP.books.voo||{}).positions)||[],own=vp.find(q=>q.snapshot_id===sid);if(own)return own.pct;const q=vp[0],f=q&&VF.find(x=>x.snapshot_id===q.snapshot_id);return f&&VR[sid]?(f.index*(1+q.pct/100)/VR[sid]-1)*100:vooP};
+  VBOTS.forEach(([id,nm,c])=>{const bk=LASTP.books[id];if(bk)bk.positions.forEach(q=>VPOS.push({bot:id,nm,c,symbol:q.symbol,pct:q.pct,vs:q.pct-vFor(q.snapshot_id)}))});
+  const vsg=v=>v>.05?1:v<-.05?-1:0;
+  const shareUp=VPOS.length?VPOS.filter(p=>p.vs>.05).length/VPOS.length:.5,allFlat=VPOS.every(p=>!vsg(p.vs));
+  // swirling disc that drains into the centre
+  const N=6000,dg=new THREE.BufferGeometry(),at={a0:new Float32Array(N),aA:new Float32Array(N),aS:new Float32Array(N),aY:new Float32Array(N),aZ:new Float32Array(N)};
+  for(let i=0;i<N;i++){at.a0[i]=Math.random();at.aA[i]=Math.random()*Math.PI*2;at.aS[i]=.35+Math.random()*.9;at.aY[i]=Math.random()-.5;at.aZ[i]=.6+Math.random()*1.8}
+  dg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3));for(const k in at)dg.setAttribute(k,new THREE.BufferAttribute(at[k],1));
+  VX.U={uT:{value:0},uBoost:{value:0},uUp:{value:allFlat?-1:shareUp}};
+  const disc=new THREE.Points(dg,new THREE.ShaderMaterial({uniforms:VX.U,transparent:true,depthWrite:false,
+    vertexShader:`attribute float a0,aA,aS,aY,aZ;uniform float uT,uBoost,uUp;varying vec3 vC;varying float vA;
+    void main(){float k=fract(a0+uT*.018*aS*(1.+uBoost*2.5));float r=mix(${VRO.toFixed(2)},${VRI.toFixed(2)},pow(k,1.6));
+    float ang=aA+uT*aS*.25+3.6/(r+.3);float y=-${VDEPTH.toFixed(2)}*pow(1.-r/${VRO.toFixed(2)},2.2)+aY*.25*(r/${VRO.toFixed(2)});
+    vec4 mv=modelViewMatrix*vec4(cos(ang)*r,y,sin(ang)*r,1.);gl_Position=projectionMatrix*mv;gl_PointSize=aZ*(1.+uBoost*.4)*150./-mv.z;
+    vec3 rim=uUp<0.?vec3(.36,.78,1.):(fract(aA*7.13)<uUp?vec3(.24,.9,.62):vec3(1.,.33,.46));rim=mix(rim,vec3(.36,.78,1.),.25*(1.-smoothstep(1.3,3.2,r)));
+    vC=mix(vec3(1.,.82,.45),rim,smoothstep(.4,2.9,r));vA=smoothstep(${VRI.toFixed(2)},.9,r)*smoothstep(${VRO.toFixed(2)},${(VRO-.8).toFixed(2)},r)*.6;}`,
+    fragmentShader:`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vC,vA*smoothstep(.5,.0,d));}`}));
+  vg.add(disc);
+  const vcore=new THREE.Mesh(new THREE.SphereGeometry(.32,20,14),new THREE.MeshBasicMaterial({color:0xffd590}));vcore.position.y=-VDEPTH+.1;vg.add(vcore);VX.core=vcore;
+  // spikes: one per paper position, grouped by bot, around the far side of the rim
+  VX.spikes=[];const slots=VPOS.length+VBOTS.length;let s=0;
+  VBOTS.forEach(([id,nm,c])=>{const mine=VPOS.filter(p=>p.bot===id);if(!mine.length)return;const a1=Math.PI*.15+Math.PI*1.7*s/slots;
+    mine.forEach(p=>{const ang=Math.PI*.15+Math.PI*1.7*s/slots,sg=vsg(p.vs),col=sg>0?0x3ee6a8:sg<0?0xff5c7a:0x9aa5b8,h=.45+Math.min(2.6,Math.abs(p.vs)*.3);
+      const x=Math.cos(ang)*(VRO+.25),z=Math.sin(ang)*(VRO+.25);
+      const m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,h,6),new THREE.MeshBasicMaterial({color:col}));m.position.set(x,h/2*(sg<0?-1:1),z);vg.add(m);
+      const tp=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),new THREE.MeshBasicMaterial({color:col}));tp.position.set(x,h*(sg<0?-1:1),z);vg.add(tp);
+      const bs=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),new THREE.MeshBasicMaterial({color:c}));bs.position.set(x,0,z);vg.add(bs);
+      VX.spikes.push({tp,h,ph:s});s++});
+    const a2=Math.PI*.15+Math.PI*1.7*(s-1)/slots,arc=new THREE.Mesh(new THREE.RingGeometry(VRO+.45,VRO+.53,40,1,a1-.04,a2-a1+.08),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));
+    arc.rotation.x=Math.PI/2;vg.add(arc);
+    const mid=(a1+a2)/2,d=document.createElement('div');d.className='lab mono';d.style.pointerEvents='none';d.style.fontSize='9px';d.style.borderColor='#'+c.toString(16).padStart(6,'0');
+    d.innerHTML=`<span style="color:#${c.toString(16).padStart(6,'0')}">●</span>${nm}`;const o=new CSS2DObject(d);o.position.set(Math.cos(mid)*(VRO+1.2),-.2,Math.sin(mid)*(VRO+1.2));vg.add(o);(VX.labs=VX.labs||[]).push(o);s++});
+  // feed lines: from each agent's desk up and over into the vortex rim
+  const FEED={scout:0x5cc8ff,tech:0x7ee0ff,fund:0xa78bfa,macro:0xffb547,fit:0x8fb3ff,writer:0xffd37a,skeptic:0xff5c7a,facts:0x3ee6a8,bull:0x3ee6a8,bear:0xff5c7a,momentum:0xff8fd8,monkey:0x9aa5b8,paper:0x5cc8ff,surveyor:0x8fb3ff};
+  const hp=new THREE.Vector3();holo.getWorldPosition(hp);
+  VX.feeds=desks.filter(d=>FEED[d.a.id]!==undefined).map((d,i,all)=>{
+    const p0=d.g.position.clone().add(new THREE.Vector3(0,2.6,0));const toDesk=Math.atan2(p0.z-hp.z,p0.x-hp.x);
+    const end=hp.clone().add(new THREE.Vector3(Math.cos(toDesk)*VRO*VS,-.3,Math.sin(toDesk)*VRO*VS));
+    const c1=p0.clone().add(new THREE.Vector3(0,7,0)),c2=end.clone().add(new THREE.Vector3(Math.cos(toDesk)*4,5,Math.sin(toDesk)*4));
+    const curve=new THREE.CubicBezierCurve3(p0,c1,c2,end),col=FEED[d.a.id];
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(60)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.18}));scene.add(line);
+    return{id:d.a.id,curve,line,col}});
+  const PK=VX.feeds.length*10,pg=new THREE.BufferGeometry(),pp=new Float32Array(PK*3),pc=new Float32Array(PK*3);
+  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pc,3));
+  VX.pk=[];for(let i=0;i<PK;i++){const f=VX.feeds[i%VX.feeds.length],c=new THREE.Color(f.col);VX.pk.push({f,u:Math.random(),v:.1+Math.random()*.1});pc.set([c.r,c.g,c.b],i*3)}
+  const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.7)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+  scene.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.55,map:dotTex,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending})));VX.pp=pp;VX.pg=pg;
+  // legend under the pedestal
+  window.__GLEG.element.innerHTML=`THE INTAKE · every agent's calls feed the vortex · spikes = each bot's picks vs VOO <span style="color:#3ee6a8">ahead</span> / <span style="color:#ff5c7a">behind</span> · <a href="results.html" style="color:#5cc8ff;pointer-events:auto">see the results</a>`;
+  window.__GLEG.element.style.pointerEvents='auto';
+  VX.tick=(t,act)=>{const run=RUN.active;VX.U.uT.value=t;VX.U.uBoost.value+=((run?1:0)-VX.U.uBoost.value)*.05;vcore.scale.setScalar(1+Math.sin(t*2)*.12+VX.U.uBoost.value*.5);
+    const hot=new Set(desks.filter(d=>STEP_N[d.a.id]===act+1).map(d=>d.a.id));
+    VX.feeds.forEach(f=>{const h=run&&hot.has(f.id);f.hot=h;f.line.material.opacity=h?.85:.3+.06*Math.sin(t*2)});
+    const dt=1/60;VX.pk.forEach((k,i)=>{k.u+=k.v*dt*(k.f.hot?4:1)*(run?1.6:1);if(k.u>=1)k.u=0;const q=k.f.curve.getPoint(k.u);VX.pp.set([q.x,q.y,q.z],i*3)});VX.pg.attributes.position.needsUpdate=true;
+    VX.spikes.forEach(sp=>sp.tp.scale.setScalar(1+.25*Math.sin(t*3+sp.ph)))};
+  VX.active=true;
+  openGlobe=()=>{location.href='results.html'};
+}
+const HOME={pos:new THREE.Vector3(0,35,60),tgt:new THREE.Vector3(0,4,-4)};
+let flight=null;function flyTo(p,t){flight={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now()}}
+function resize(){const pr=Math.min(devicePixelRatio||1,QUALITY.pr);renderer.setSize(Math.round(innerWidth*pr),Math.round(innerHeight*pr),false);if(FX){composer.setSize(Math.round(innerWidth*pr),Math.round(innerHeight*pr));bloom.resolution.set(Math.round(innerWidth*pr)/2,Math.round(innerHeight*pr)/2)}labels.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  if(innerWidth<760)HOME.pos.set(2,70,70)}
+addEventListener('resize',resize);resize();camera.position.copy(HOME.pos);controls.target.copy(HOME.tgt);
+if(document.documentElement.classList.contains('embed')){const d=camera.position.clone().sub(controls.target),r=Math.min(76,d.length()*1.25),a=Math.atan2(d.x,d.z),p=Math.PI*.33;controls.target.y+=3.5;camera.position.set(controls.target.x+r*Math.sin(p)*Math.sin(a),controls.target.y+r*Math.cos(p),controls.target.z+r*Math.sin(p)*Math.cos(a));controls.autoRotate=false;controls.update();window.__hold={p:camera.position.clone(),t:controls.target.clone()}}
+addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('px').click();if(current&&e.key==='ArrowRight')document.getElementById('next').click();if(current&&e.key==='ArrowLeft')document.getElementById('prev').click()});
+window.__floor={open,A,camera,controls,renderer};
+
+const clock=new THREE.Clock();
+const STEP_OF=['surveyor','planner','scout','fund','writer','skeptic','score','you'];
+const STEP_N={surveyor:1,planner:2,scout:3,fund:4,tech:4,macro:4,fit:4,writer:5,skeptic:6,facts:6,score:7,monkey:7,you:8,stability:4,bull:6,bear:6,momentum:7,paper:7,postmortem:7,risk:8,sizer:8};
+let frameN=0;
+(function tick(){requestAnimationFrame(tick);const t=clock.getElapsedTime();frameN++;
+  const act=(frameN%(RUN.active?2:3)===0||window.__ACT===undefined)?(window.__ACT=drawScreen(t)):window.__ACT;{const lv=(ALERTS&&ALERTS.level)||'green',k=lv==='green'?1:.55+.45*Math.abs(Math.sin(t*(lv==='red'?5:2.5)));beacon.material.opacity=k;beaconL.intensity=10*k}if(frameN%15===0)drawDebate(t);
+  animateCity(t);if(VX.active)VX.tick(t,act);
+  earth.rotation.y=-1.4+t*.12;
+  { // hide globe labels whose spot is on the far side
+    const c=new THREE.Vector3();holo.getWorldPosition(c);
+    const near0=camera.position.distanceTo(c)<26,near=near0&&earth.visible;window.__GLEG.visible=near0;(VX.labs||[]).forEach(o=>o.visible=near0);
+    GLOBE_LABELS.forEach(L=>{const w=L.v.clone().applyMatrix4(earth.matrixWorld);L.o.visible=near&&w.clone().sub(c).dot(camera.position.clone().sub(w))>0})}arcs.forEach((a,i)=>a.pulse.position.copy(a.curve.getPoint(((t*.35+i*.33)%1))));
+  orbiters.forEach((ob,i)=>{const a=t*.45+ob.ph;ob.o.position.set(Math.cos(a)*4.2,Math.sin(a*1.3)*.8,Math.sin(a)*4.2)});
+  {const fd=desks.find(d=>d.a.id===current||d.a.id===hover)||(RUN.active&&desks.find(d=>STEP_N[d.a.id]===act+1));if(fd){focusLight.position.copy(fd.g.position).add(new THREE.Vector3(0,3,0));focusLight.intensity=16}else focusLight.intensity=0}
+  desks.forEach((d,i)=>{const on=d.a.id===current||d.a.id===hover;const work=STEP_N[d.a.id]===act+1;if((frameN+i)%12===0||(work&&frameN%3===0))drawDeskScreen(d,t,work);d.lab.visible=on||(!current&&!hover&&work);if(d.bot.halo){d.bot.halo.rotation.z=t*1.6;d.bot.halo.position.y=.55+Math.sin(t*2+i)*.04}d.light.intensity=work||on?14:3;d.shade.material.emissiveIntensity=work||on?2:.4;d.scr.material.emissiveIntensity=work?.9+Math.sin(t*20)*.2:on?.8:.3;const b=d.bot;
+    // look at own screen, glance up at the board now and then
+    const glance=Math.max(0,Math.sin(t*.35+i*1.7))>.92;b.head.rotation.x=glance?-.25:.18;b.head.rotation.y=Math.sin(t*.5+i)*.18+(on?Math.sin(t*3)*.1:0);
+    // typing: forearms tap in turn (faster while working)
+    const sp=work?14:5;b.arms.forEach((ar,k)=>{ar.el.rotation.x=-1.05+Math.sin(t*sp+k*Math.PI+i)*.07});
+    // wave when selected
+    if(d.a.id===current){d.wave=Math.min(1,d.wave+.04)}else d.wave=Math.max(0,d.wave-.04);
+    const R1=b.arms[1];R1.sh.rotation.x=-.55-d.wave*2.2;R1.sh.rotation.z=.12+d.wave*.5;R1.el.rotation.z=d.wave*Math.sin(t*8)*.5;
+    // eyes: blink, brighter when working or selected; antenna pulse
+    const blink=(t*.8+i*.37)%3.2<.08?.15:1;b.eyes.forEach(e=>e.scale.y=blink);
+    b.glow.emissiveIntensity=(work||on?2.6:1.3)+Math.sin(t*4+i)*.2;b.tip.scale.setScalar(1+Math.sin(t*5+i)*.25);
+    d.ring.material.opacity=on?1:.45;d.ring.scale.setScalar(on?1.15+Math.sin(t*5)*.05:1);});
+  flows.forEach(f=>{const k=(t*.25+f.o)%1;f.dot.position.lerpVectors(f.p0,f.p1,k)});
+  if(flight){const k=Math.min(1,(performance.now()-flight.s)/1000),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;camera.position.lerpVectors(flight.p0,flight.p1,e);controls.target.lerpVectors(flight.t0,flight.t1,e);if(k>=1)flight=null}
+  controls.target.x=THREE.MathUtils.clamp(controls.target.x,W0+6,W1-6);controls.target.z=THREE.MathUtils.clamp(controls.target.z,Z0+2,Z1-4);controls.target.y=THREE.MathUtils.clamp(controls.target.y,0,16);
+  controls.update();
+  // never let the camera leave the room or go under the floor
+  camera.position.x=THREE.MathUtils.clamp(camera.position.x,W0+1.5,W1-1.5);camera.position.z=THREE.MathUtils.clamp(camera.position.z,Z0+3,Z1+28);camera.position.y=THREE.MathUtils.clamp(camera.position.y,2,40);
+  if(window.__hold){camera.position.copy(window.__hold.p);camera.lookAt(window.__hold.t)}   // preview: one steady wide shot
+  if(QUALITY.fx)composer.render();else renderer.render(scene,camera);labels.render(scene,camera);
+  // adaptive quality: after 4 s, if the machine renders under 45 fps, drop the glow and render at 1x
+  if(!QUALITY.t0&&frameN>45)QUALITY.t0=performance.now(),QUALITY.f0=frameN;
+  const el=QUALITY.t0?performance.now()-QUALITY.t0:0;if(el>1000&&QUALITY.perf&&frameN%30===0){document.title=`fps ${(1000*(frameN-QUALITY.f0)/el).toFixed(0)} · calls ${renderer.info.render.calls} · fx ${QUALITY.fx}`}
+  if(!QUALITY.checked&&el>4000){QUALITY.checked=true;const fps=1000*(frameN-QUALITY.f0)/el;if(fps<45){QUALITY.fx=false;QUALITY.pr=1;resize()}}
+})();
+
+// ---------- RUN THE AGENTS: replay of this week's real run ----------
+const SAY={};desks.forEach(d=>{const el=document.createElement('div');el.className='say';const o=new CSS2DObject(el);o.position.set(0,3.9,1.4);o.visible=false;d.g.add(o);SAY[d.a.id]={o,el}});
+function say(id,html){const s=SAY[id];if(!s)return;s.el.innerHTML=html;s.o.visible=true}
+function hush(){Object.values(SAY).forEach(s=>s.o.visible=false)}
+const nHold=SV?Object.values(SV.accounts).reduce((a,x)=>a+x.holdings,0):0;
+const tr=picks.reduce((a,p)=>{const m=/(\d+) of (\d+)/.exec(p.review.fact_check_note||'');return m?[a[0]+ +m[1],a[1]+ +m[2]]:a},[0,0]);
+const SCRIPT=[
+ {step:0,label:'1 · Survey',ids:['surveyor'],lines:{surveyor:SV?`Reading ${Object.keys(SV.accounts).length} accounts · <b>${nHold}</b> holdings`:'Reading the portfolio (private)'}},
+ {step:1,label:'2 · Needs',ids:['planner'],lines:{planner:SV?`Core: Tech <b>${SV.accounts.core.buckets.Technology}%</b>, Healthcare <b>${SV.accounts.core.buckets.Healthcare||0}%</b>, Intl <b>${SV.accounts.core.buckets.International||0}%</b>. Look in <b>${SV.plan.research_targets.join(' + ')}</b>`:RES?`Look in <b>${RES.targets.join(' + ')}</b>, skip <b>${RES.avoid.join(', ')}</b>`:'Comparing each account with its job'}},
+ {step:2,label:'3 · Research',ids:['scout'],lines:{scout:RES?`Searched <b>${RES.searched}</b> · found <b>${RES.found.length}</b> that fill the gaps`:'Running the scans'}},
+ {step:3,label:'4 · Score',ids:['fund','tech','macro','fit','stability'],lines:{stability:DESK&&DESK.stability.survey&&DESK.stability.survey.reproducible?`Shook the weights 500 times: ${DESK.stability.survey.picks.map(r=>`<b>${r.symbol}</b> ${Math.round(r.share*100)}%`).join(', ')}`:'Shaking the weights',fund:'Quality and value',tech:'Trend and RSI',macro:regime?`Regime: <b>${regime.label}</b>`:'Regime',fit:'Overlap with the portfolio'}},
+ {step:4,label:'5 · Write',ids:['writer'],lines:{writer:`Writing the case for <b>${picks.map(p=>p.symbol).join(', ')}</b>`}},
+ {step:5,label:'6 · Review',ids:['skeptic','facts','bull','bear'],lines:{bull:DEB?'Case for each pick':'Not run yet: waiting for your OK',bear:DEB?'Case against each pick':'Not run yet: waiting for your OK',skeptic:`Arguing against each pick · <b>${passed.length}</b> survive`,facts:`Traced <b>${tr[0]} of ${tr[1]}</b> numbers`}},
+ {step:6,label:'7 · Grade',ids:['score','monkey','momentum','paper','postmortem'],lines:{postmortem:PM&&PM.laggers.length?`${PM.laggers.length} laggers · top cause <b>${PM.lesson.cause}</b>`:'No laggers to explain yet',momentum:DESK?`Trend only: <b>${DESK.momentum.map(m=>m.symbol).join(', ')}</b>`:'Trend-only book',paper:SCB?`<b>${Object.keys(SCB.books).length}</b> fake-money books open`:'Opening paper books',score:'Saving pick-day prices to grade vs VOO',monkey:`Drew ${(OFF||[]).filter(r=>r.lane==='monkey').map(r=>r.symbol).slice(0,3).join(', ')||'5'} at random`}},
+ {step:7,label:'8 · Risk check',ids:['risk','sizer'],lines:{risk:ALERTS?`Light <b>${ALERTS.level.toUpperCase()}</b> · ${ALERTS.alerts.length} flag${ALERTS.alerts.length===1?'':'s'}${ALERTS.alerts[0]?': '+ALERTS.alerts[0].text:''}`:'Watching the books',sizer:DESK?DESK.sizing.map(z=>`<b>${z.symbol}</b>${z.pct_of_account==null?'':' ≤'+z.pct_of_account+'%'}`).join(' · '):'Sizing the picks'}},
+];
+function lookAt(ids){const c=new THREE.Vector3();ids.forEach(id=>c.add(byId[id].g.position));c.multiplyScalar(1/ids.length);
+  const spread=ids.length>2?8:ids.length>1?4:0;flyTo(new THREE.Vector3(c.x,c.y+9+spread*.4,c.z+13+spread),new THREE.Vector3(c.x,c.y+2.5,c.z-5))}
+function clearRun(){RUN.timers.forEach(clearTimeout);RUN.timers=[]}
+const runBtn=document.getElementById('runBtn'),skipBtn=document.getElementById('skipBtn');
+function finish(){clearRun();hush();RUN.step=7;RUN.label='Done';RUN.revealed=[];
+  passed.forEach((sym,i)=>RUN.timers.push(setTimeout(()=>{RUN.revealed=passed.slice(0,i+1)},i*900)));
+  // finale: face the big board and let the picks land there
+  flyTo(new THREE.Vector3(innerWidth<760?0:-7,13,30),new THREE.Vector3(innerWidth<760?0:-14,10,-22));
+  RUN.timers.push(setTimeout(()=>{say('you',`Short list ready: <b>${passed.join(', ')}</b>${(DESK&&DESK.watchlist||[]).length?` + watchlist ${DESK.watchlist.map(w=>w.symbol).join(', ')}`:''}. Your call.`);showTop3();
+    runBtn.disabled=false;runBtn.innerHTML='<span class="dot"></span>RUN AGAIN';skipBtn.style.display='none'},passed.length*900+700))}
+function showTop3(){current=null;const top=picks.filter(p=>passed.includes(p.symbol));
+  pbody.innerHTML=`<div class="team mono">RUN COMPLETE · WEEK OF ${WEEK}</div><h2>This week's short list</h2>
+   <p style="color:var(--mut);margin-top:6px">Survey → needs → research → score → write → review. ${tr[0]} of ${tr[1]} numbers traced, ${passed.length} of ${picks.length} passed the Skeptic.</p>
+   ${top.map((p,i)=>`<div class="card"><b>${i+1}. ${p.symbol}</b> <span class="m">${acct(p)}${fillsTxt(p,' + ')}</span>
+     <p style="margin-top:6px">${p.writer.reason}</p><p style="margin-top:6px;color:var(--mut)"><b style="color:var(--txt)">Wrong if:</b> ${p.writer.risk}</p></div>`).join('')}
+   ${(DESK&&DESK.watchlist||[]).length?`<h4 class="mono">WATCHLIST · PICKS 4 AND 5</h4>`+DESK.watchlist.map((w,i)=>`<div class="card"><b>${top.length+i+1}. ${w.symbol}</b> <span class="m">${w.fills&&w.fills.length?fillsTxt(w,' + ')+' · ':''}paper traded, no suggested size${w.note?' · '+w.note:''}</span></div>`).join(''):''}
+   <p style="margin-top:12px;color:var(--mut)">Research to decide on, not advice. No agent can place a trade; any buy is yours.</p>`;
+  panel.classList.add('on');pbody.scrollTop=0}
+function runAgents(){clearRun();hush();panel.classList.remove('on');current=null;RUN.active=true;RUN.revealed=[];RUN.step=0;
+  runBtn.disabled=true;runBtn.innerHTML='<span class="dot"></span>AGENTS RUNNING';skipBtn.style.display='inline-block';
+  let t0=400;SCRIPT.forEach(sc=>{RUN.timers.push(setTimeout(()=>{hush();RUN.step=sc.step;RUN.label=sc.label;lookAt(sc.ids);sc.ids.forEach(id=>say(id,sc.lines[id]||''))},t0));t0+=3600});
+  RUN.timers.push(setTimeout(finish,t0))}
+runBtn.onclick=runAgents;skipBtn.onclick=finish;
+window.__run=runAgents;
+function resetView(){if(!RUN.timers.length){panel.classList.remove('on');current=null}flyTo(HOME.pos.clone(),HOME.tgt.clone())}
+document.getElementById('resetBtn').onclick=resetView;document.getElementById('wealthBtn').onclick=openScore;document.getElementById('debateBtn').onclick=openDebate;{const y=document.getElementById('youBtn');y.hidden=!SV;y.onclick=openYou}canvas.addEventListener('dblclick',resetView);
+if(QP.get('agent'))open(QP.get('agent'));
+if(QP.get('run'))setTimeout(runAgents,800);
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+ "regime": {
+  "label": "Hawkish Tightening",
+  "best_sectors": [
+   "Utilities",
+   "Energy Minerals",
+   "Electronic Technology",
+   "Technology Services"
+  ],
+  "worst_sectors": [
+   "Communications"
+  ],
+  "as_of": "2026-10"
+ }
+}

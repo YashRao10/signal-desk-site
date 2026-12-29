@@ -1,0 +1,133 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>YR Signal Desk: atlas</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#03050a;color:#dbe7ff;font:14px/1.5 system-ui}
+#stage{position:fixed;inset:0;background:radial-gradient(circle at 45% 55%,#0b1730,#03050a 70%);cursor:grab;touch-action:none}#stage canvas{display:block}
+.glass{background:#050a14d9;border:1px solid #1d2b4a;border-radius:12px}
+nav{position:fixed;z-index:3;left:50%;top:12px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;white-space:nowrap}
+nav a{color:#dbe7ff;text-decoration:none;padding:6px 12px;border-radius:7px;font-weight:600}nav a.on{background:#14304a}
+#head{position:fixed;left:20px;top:64px;max-width:300px;pointer-events:none}#head a{color:#8ab4ff;pointer-events:auto}#head b{font-size:22px}#head div{color:#8a9bc0;font-size:12px}
+#side{position:fixed;right:14px;top:64px;bottom:14px;width:300px;padding:12px;display:flex;flex-direction:column;gap:8px}
+#now{font-weight:700;font-size:17px}#where{color:#8a9bc0;font-size:12px;min-height:1em}
+#log{flex:1;min-height:0;font:11px/1.7 ui-monospace,Menlo,monospace;color:#8a9bc0;overflow:auto;white-space:pre-wrap}
+#log .head{color:#fff;font-weight:700;margin-top:6px}#log .good,.ok{color:#4ade80}#log .bad,.warn{color:#fbbf24}
+button{background:#121a2c;color:#dbe7ff;border:1px solid #2b3d66;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+#open{position:fixed;left:20px;bottom:18px}#funds{position:fixed;left:20px;bottom:66px;max-width:320px;font:11px/1.7 ui-monospace,Menlo,monospace;color:#8a9bc0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-100%);padding:1px 7px;border-radius:6px;border:1px solid #2b3d66;background:#050a14e6;font:600 12px ui-monospace,Menlo,monospace;white-space:nowrap;cursor:pointer}
+.tag.on{border-color:#5cc8ff;color:#fff}.tag.good{border-color:#4ade80;color:#4ade80}.tag.bad{border-color:#fbbf24;color:#fbbf24}.tag.area{font-weight:500;font-size:11px;color:#c7a9ff;border-color:#4b3a78}
+#tables{position:fixed;z-index:2;inset:60px 0 0 0;overflow:auto;background:#05070df2;padding:14px}#tables[hidden]{display:none}#tables>div{max-width:860px;margin:0 auto}
+h2{margin:0 0 8px}small{color:#8a9bc0}section{border:1px solid #1d2b4a;border-radius:12px;padding:16px;margin:14px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid #16213a;vertical-align:top}summary{cursor:pointer;margin-top:8px;color:#8ab4ff}
+@media(max-width:760px){nav a{padding:5px 6px;font-size:11px}#side{left:8px;right:8px;width:auto;top:auto;height:30vh;bottom:8px}#head{left:12px;top:56px}#head div,#funds{display:none}#open{left:12px;bottom:calc(30vh + 16px)}}
+</style>
+<div id="stage" role="img" aria-label="A globe with this week's picks at their headquarters"></div>
+<nav class="glass"><a href="index.html">Home</a><a href="results.html">Results</a><a href="agents.html">Meet the agents</a><a href="timeline.html">Timeline</a><a class="on" href="atlas.html">Atlas</a></nav>
+<div id="head"><b>Atlas</b><div>This week's picks at their headquarters, each checked against its SEC filings. Green matched on both figures, amber did not; that can mean different definitions, not a wrong number. Drag to turn, scroll to zoom. A replay, not a live fetch.</div></div>
+<div id="side" class="glass"><div id="now">loading the globe…</div><div id="where"></div><div id="log"></div></div>
+<div id="funds"></div><button id="open">Show the number tables</button>
+<div id="tables" hidden><div><p>"Matches" means within 5% under the definition named. "No match" means the definitions or dates may differ; it does not say either number is wrong.</p><section><h2>AMGN <small>12 months to 2026-09-30</small></h2>
+<table><tr><th></th><th>From filings</th><th>Against the desk's scanner data</th></tr>
+<tr><td>Profit margin</td><td>net 24.1% · operating 32.4%</td><td class=ok>matches (operating margin)</td></tr>
+<tr><td>Return on equity</td><td>latest 65.4% · average 78.4%</td><td class=warn>no match found</td></tr></table>
+<details><summary>Show the filing lines used</summary><table><tr><td>Sales</td><td>10-K filed 2026-02-13<br><small>0000318154-26-000010</small></td><td><small>RevenueFromContractWithCustomerExcludingAssessedTax<br>2025-01-01 to 2025-12-31</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>RevenueFromContractWithCustomerExcludingAssessedTax<br>2026-01-01 to 2026-09-30</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>RevenueFromContractWithCustomerExcludingAssessedTax<br>2025-01-01 to 2025-09-30</small></td></tr><tr><td>Profit</td><td>10-K filed 2026-02-13<br><small>0000318154-26-000010</small></td><td><small>NetIncomeLoss<br>2025-01-01 to 2025-12-31</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>NetIncomeLoss<br>2026-01-01 to 2026-09-30</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>NetIncomeLoss<br>2025-01-01 to 2025-09-30</small></td></tr><tr><td>Operating profit</td><td>10-K filed 2026-02-13<br><small>0000318154-26-000010</small></td><td><small>OperatingIncomeLoss<br>2025-01-01 to 2025-12-31</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>OperatingIncomeLoss<br>2026-01-01 to 2026-09-30</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>OperatingIncomeLoss<br>2025-01-01 to 2025-09-30</small></td></tr><tr><td>Equity</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>StockholdersEquity<br>as of 2026-09-30</small></td></tr><tr><td>Equity</td><td>10-Q filed 2026-11-03<br><small>0000318154-26-000155</small></td><td><small>StockholdersEquity<br>as of 2025-09-30</small></td></tr></table></details></section><section><h2>MU <small>12 months to 2026-12-03</small></h2>
+<table><tr><th></th><th>From filings</th><th>Against the desk's scanner data</th></tr>
+<tr><td>Profit margin</td><td>net 69.3% · operating 79.7%</td><td class=warn>no match found</td></tr>
+<tr><td>Return on equity</td><td>latest 68.9% · average 104.5%</td><td class=warn>no match found</td></tr></table>
+<details><summary>Show the filing lines used</summary><table><tr><td>Sales</td><td>10-K filed 2026-10-09<br><small>0000723125-26-000023</small></td><td><small>RevenueFromContractWithCustomerExcludingAssessedTax<br>2025-08-29 to 2026-09-03</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>RevenueFromContractWithCustomerExcludingAssessedTax<br>2026-09-04 to 2026-12-03</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>RevenueFromContractWithCustomerExcludingAssessedTax<br>2025-08-29 to 2025-11-27</small></td></tr><tr><td>Profit</td><td>10-K filed 2026-10-09<br><small>0000723125-26-000023</small></td><td><small>NetIncomeLoss<br>2025-08-29 to 2026-09-03</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>NetIncomeLoss<br>2026-09-04 to 2026-12-03</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>NetIncomeLoss<br>2025-08-29 to 2025-11-27</small></td></tr><tr><td>Operating profit</td><td>10-K filed 2026-10-09<br><small>0000723125-26-000023</small></td><td><small>OperatingIncomeLoss<br>2025-08-29 to 2026-09-03</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>OperatingIncomeLoss<br>2026-09-04 to 2026-12-03</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>OperatingIncomeLoss<br>2025-08-29 to 2025-11-27</small></td></tr><tr><td>Equity</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>StockholdersEquity<br>as of 2026-12-03</small></td></tr><tr><td>Equity</td><td>10-Q filed 2026-12-17<br><small>0000723125-26-000044</small></td><td><small>StockholdersEquity<br>as of 2025-11-27</small></td></tr></table></details></section><section><h2>ADBE <small>12 months to 2026-08-28</small></h2>
+<table><tr><th></th><th>From filings</th><th>Against the desk's scanner data</th></tr>
+<tr><td>Profit margin</td><td>net 28.0% · operating 35.7%</td><td class=ok>matches (operating margin)</td></tr>
+<tr><td>Return on equity</td><td>latest 61.9% · average 61.9%</td><td class=ok>matches (latest equity)</td></tr></table>
+<details><summary>Show the filing lines used</summary><table><tr><td>Sales</td><td>10-K filed 2026-01-15<br><small>0000796343-26-000003</small></td><td><small>Revenues<br>2024-11-30 to 2025-11-28</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>Revenues<br>2025-11-29 to 2026-08-28</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>Revenues<br>2024-11-30 to 2025-08-29</small></td></tr><tr><td>Profit</td><td>10-K filed 2026-01-15<br><small>0000796343-26-000003</small></td><td><small>NetIncomeLoss<br>2024-11-30 to 2025-11-28</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>NetIncomeLoss<br>2025-11-29 to 2026-08-28</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>NetIncomeLoss<br>2024-11-30 to 2025-08-29</small></td></tr><tr><td>Operating profit</td><td>10-K filed 2026-01-15<br><small>0000796343-26-000003</small></td><td><small>OperatingIncomeLoss<br>2024-11-30 to 2025-11-28</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>OperatingIncomeLoss<br>2025-11-29 to 2026-08-28</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>OperatingIncomeLoss<br>2024-11-30 to 2025-08-29</small></td></tr><tr><td>Equity</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>StockholdersEquity<br>as of 2026-08-28</small></td></tr><tr><td>Equity</td><td>10-Q filed 2026-09-22<br><small>0000796343-26-000156</small></td><td><small>StockholdersEquity<br>as of 2025-08-29</small></td></tr></table></details></section><section><h2>NVO</h2><p class=warn>Not checked: no readable annual and quarterly figures from this source.</p></section><section><h2>MA <small>12 months to 2026-09-30</small></h2>
+<table><tr><th></th><th>From filings</th><th>Against the desk's scanner data</th></tr>
+<tr><td>Profit margin</td><td>net 46.7% · operating 58.6%</td><td class=ok>matches (net margin)</td></tr>
+<tr><td>Return on equity</td><td>latest 251.1% · average n/a</td><td class=ok>matches (latest equity)</td></tr></table>
+<details><summary>Show the filing lines used</summary><table><tr><td>Sales</td><td>10-K filed 2026-02-11<br><small>0001141391-26-000013</small></td><td><small>Revenues<br>2025-01-01 to 2025-12-31</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-10-29<br><small>0001141391-26-000124</small></td><td><small>Revenues<br>2026-01-01 to 2026-09-30</small></td></tr><tr><td>Sales</td><td>10-Q filed 2026-10-29<br><small>0001141391-26-000124</small></td><td><small>Revenues<br>2025-01-01 to 2025-09-30</small></td></tr><tr><td>Profit</td><td>10-K filed 2026-02-11<br><small>0001141391-26-000013</small></td><td><small>ProfitLoss<br>2025-01-01 to 2025-12-31</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-10-29<br><small>0001141391-26-000124</small></td><td><small>ProfitLoss<br>2026-01-01 to 2026-09-30</small></td></tr><tr><td>Profit</td><td>10-Q filed 2026-10-29<br><small>0001141391-26-000124</small></td><td><small>ProfitLoss<br>2025-01-01 to 2025-09-30</small></td></tr><tr><td>Operating profit</td><td>10-K filed 2026-02-11<br><small>0001141391-26-000013</small></td><td><small>OperatingIncomeLoss<br>2025-01-01 to 2025-12-31</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-10-29<br><small>0001141391-26-000124</small></td><td><small>OperatingIncomeLoss<br>2026-01-01 to 2026-09-30</small></td></tr><tr><td>Operating profit</td><td>10-Q filed 2026-10-29<br><small>0001141391-26-000124</small></td><td><small>OperatingIncomeLoss<br>2025-01-01 to 2025-09-30</small></td></tr><tr><td>Equity</td><td>10-Q filed 2026-10-29<br><small>0001141391-26-000124</small></td><td><small>StockholdersEquity<br>as of 2026-09-30</small></td></tr></table></details></section></div></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import*as THREE from 'three';
+import{feature}from 'https://cdn.jsdelivr.net/npm/topojson-client@3/+esm';
+const D=[{"symbol": "AMGN", "docs": [{"form": "10-K", "filed": "2026-02-13", "lines": ["Sales to 2025-12-31", "Profit to 2025-12-31", "Operating profit to 2025-12-31"]}, {"form": "10-Q", "filed": "2026-11-03", "lines": ["Sales to 2026-09-30", "Sales to 2025-09-30", "Profit to 2026-09-30", "Profit to 2025-09-30", "Operating profit to 2026-09-30", "Operating profit to 2025-09-30", "Equity to 2026-09-30", "Equity to 2025-09-30"]}], "checks": [{"ok": true, "text": "margin: matches (operating margin)"}, {"ok": false, "text": "return on equity: no match"}], "hq": [34.2, -118.9, "Thousand Oaks"]}, {"symbol": "MU", "docs": [{"form": "10-K", "filed": "2026-10-09", "lines": ["Sales to 2026-09-03", "Profit to 2026-09-03", "Operating profit to 2026-09-03"]}, {"form": "10-Q", "filed": "2026-12-17", "lines": ["Sales to 2026-12-03", "Sales to 2025-11-27", "Profit to 2026-12-03", "Profit to 2025-11-27", "Operating profit to 2026-12-03", "Operating profit to 2025-11-27", "Equity to 2026-12-03", "Equity to 2025-11-27"]}], "checks": [{"ok": false, "text": "margin: no match"}, {"ok": false, "text": "return on equity: no match"}], "hq": [43.6, -116.2, "Boise"]}, {"symbol": "ADBE", "docs": [{"form": "10-K", "filed": "2026-01-15", "lines": ["Sales to 2025-11-28", "Profit to 2025-11-28", "Operating profit to 2025-11-28"]}, {"form": "10-Q", "filed": "2026-09-22", "lines": ["Sales to 2026-08-28", "Sales to 2025-08-29", "Profit to 2026-08-28", "Profit to 2025-08-29", "Operating profit to 2026-08-28", "Operating profit to 2025-08-29", "Equity to 2026-08-28", "Equity to 2025-08-29"]}], "checks": [{"ok": true, "text": "margin: matches (operating margin)"}, {"ok": true, "text": "return on equity: matches (latest equity)"}], "hq": [37.3, -121.9, "San Jose"]}, {"symbol": "NVO", "docs": [], "checks": [], "hq": [55.8, 12.5, "Bagsv\u00e6rd, Denmark"]}, {"symbol": "MA", "docs": [{"form": "10-K", "filed": "2026-02-11", "lines": ["Sales to 2025-12-31", "Profit to 2025-12-31", "Operating profit to 2025-12-31"]}, {"form": "10-Q", "filed": "2026-10-29", "lines": ["Sales to 2026-09-30", "Sales to 2025-09-30", "Profit to 2026-09-30", "Profit to 2025-09-30", "Operating profit to 2026-09-30", "Operating profit to 2025-09-30", "Equity to 2026-09-30"]}], "checks": [{"ok": true, "text": "margin: matches (net margin)"}, {"ok": true, "text": "return on equity: matches (latest equity)"}], "hq": [41.0, -73.7, "Purchase NY"]}],H={"areas": [], "funds": [], "log": {}},$=id=>document.getElementById(id),stage=$('stage'),log=$('log'),now=$('now'),where=$('where');
+$('open').onclick=()=>{const t=$('tables');t.hidden=!t.hidden;$('open').textContent=t.hidden?'Show the number tables':'Back to the globe';$('open').style.zIndex=4};
+if(H.funds.length)$('funds').textContent='Funds you hold (no single headquarters): '+H.funds.join(' ');
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(34,1,.1,30);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(2.5,devicePixelRatio*1.25));stage.appendChild(R.domElement);
+let zoom=1;
+const size=()=>{const w=innerWidth,h=innerHeight,narrow=w<=760;R.setSize(w,h);cam.aspect=w/h;
+ const k=zoom*(narrow?1.6:1);cam.position.set(0,-1.5*k,.7+2.6*k);cam.lookAt(0,0,.7);
+ cam.setViewOffset(w,h,narrow?0:150,narrow?h*.14:0,w,h)};size();addEventListener('resize',size);
+stage.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.45,Math.min(1.8,zoom*(1+e.deltaY*.001)));size()},{passive:false});
+const globe=new THREE.Group();scene.add(globe);
+const vec=(lat,lon,r=1)=>{const a=lat*Math.PI/180,o=lon*Math.PI/180;return new THREE.Vector3(Math.cos(a)*Math.sin(o),Math.sin(a),Math.cos(a)*Math.cos(o)).multiplyScalar(r)};
+const lineOf=(pts,color,opacity=1)=>new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color,transparent:true,opacity}));
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(.996,128,96),new THREE.MeshBasicMaterial({color:0x07101f})));
+for(let lat=-60;lat<=60;lat+=30)globe.add(lineOf([...Array(181)].map((_,i)=>vec(lat,i*2,1)),0x16294a,.8));
+for(let lon=0;lon<360;lon+=30)globe.add(lineOf([...Array(91)].map((_,i)=>vec(i*2-90,lon,1)),0x16294a,.8));
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.05,64,48),new THREE.MeshBasicMaterial({color:0x2a6fd6,transparent:true,opacity:.07,side:THREE.BackSide})));
+const starPts=[];for(let i=0;i<700;i++){const a=i*2.39996,y=1-2*(i+.5)/700,r=Math.sqrt(1-y*y);starPts.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r).multiplyScalar(12+(i%7)))}
+scene.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(starPts),new THREE.PointsMaterial({color:0x6f86b8,size:.035,transparent:true,opacity:.7})));
+try{const world=await(await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json')).json();
+ for(const f of feature(world,world.objects.countries).features){const g=f.geometry;if(!g)continue;
+  for(const poly of g.type==='Polygon'?[g.coordinates]:g.coordinates)for(const ring of poly)globe.add(lineOf(ring.map(([lon,lat])=>vec(lat,lon,1.001)),0x3d7fc4,.75))}}
+catch(e){console.warn('coastlines did not load',e)}
+const sheet=new THREE.PlaneGeometry(.07,.09),edge=new THREE.EdgesGeometry(sheet),up=new THREE.Vector3(0,0,1),labels=[];
+const tagFor=(text,cls)=>{const t=document.createElement('div');t.className='tag '+cls;t.textContent=text;stage.appendChild(t);return t};
+const say=(t,cls)=>{const d=document.createElement('div');d.textContent=t;if(cls)d.className=cls;log.appendChild(d);while(log.childElementCount>300)log.firstChild.remove();log.scrollTop=log.scrollHeight};
+let run=0,aimed=false;
+const aim={x:0,y:0};let held=0,resume=0;const face=(lat,lon)=>{if(performance.now()<held)return;aim.x=lat*Math.PI/180;const y=-lon*Math.PI/180;aim.y=y+Math.round((globe.rotation.y-y)/(2*Math.PI))*2*Math.PI};
+const picks=D.map((d,i)=>{const [lat,lon,city]=d.hq||[-20,i*40,'location not set'],n=vec(lat,lon),top=1.14+(i%3)*.09;
+ const pin=new THREE.Mesh(new THREE.SphereGeometry(.014,20,16),new THREE.MeshBasicMaterial({color:0x8a9bc0}));pin.position.copy(n);
+ globe.add(pin,lineOf([n.clone(),n.clone().multiplyScalar(top)],0x5cc8ff,.55));
+ const docs=d.docs.map((doc,j)=>{const g=new THREE.Group(),face_=new THREE.Mesh(sheet,new THREE.MeshBasicMaterial({color:0x0c1830,transparent:true,opacity:.92,side:THREE.DoubleSide})),
+   rim=new THREE.LineSegments(edge,new THREE.LineBasicMaterial({color:0x2b3d66}));
+  g.add(face_,rim);g.position.copy(n).multiplyScalar(top+j*.085);g.quaternion.setFromUnitVectors(up,n);globe.add(g);return{doc,g,face:face_,rim}});
+ const k={d,lat,lon,city,n,pin,docs,first:true,tag:tagFor(d.symbol,''),tip:n.clone().multiplyScalar(top+docs.length*.085+.02)};labels.push(k);return k});
+for(const a of H.areas){const n=vec(a.lat,a.lon),h=1+.03+a.symbols.length*.022;
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(.009,.009,h-1,12),new THREE.MeshBasicMaterial({color:0x8b5cf6,transparent:true,opacity:.85}));
+ bar.position.copy(n).multiplyScalar((1+h)/2);bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),n);
+ const dot=new THREE.Mesh(new THREE.SphereGeometry(.016,16,12),new THREE.MeshBasicMaterial({color:0xc7a9ff}));dot.position.copy(n).multiplyScalar(h);globe.add(bar,dot);
+ const tag=tagFor(a.area+(a.symbols.length>1?' · '+a.symbols.length:''),'area');
+ tag.onclick=()=>{run++;held=0;face(a.lat,a.lon);clearTimeout(resume);resume=setTimeout(go,12000);now.textContent=a.area;where.textContent=a.symbols.length+' held here';log.textContent='';a.symbols.forEach(s=>{say(s,'head');const t=H.log[s]||[];if(!t.length)say('  not in the trade log');t.forEach(x=>say('  '+x))})};
+ labels.push({n,tag,tip:n.clone().multiplyScalar(h+.02),size:a.symbols.length})}
+const bot=new THREE.Mesh(new THREE.SphereGeometry(.02,20,16),new THREE.MeshBasicMaterial({color:0xffffff}));
+bot.add(new THREE.Mesh(new THREE.SphereGeometry(.042,20,16),new THREE.MeshBasicMaterial({color:0x5cc8ff,transparent:true,opacity:.3,blending:THREE.AdditiveBlending})));
+globe.add(bot);const trail=new THREE.Group();globe.add(trail);
+let drag=null;stage.addEventListener('pointerdown',e=>{if(e.target!==R.domElement)return;drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)});
+stage.onpointerup=stage.onpointercancel=()=>drag=null;
+stage.onpointermove=e=>{if(!drag)return;held=performance.now()+6000;aim.y+=(e.clientX-drag[0])*.005;aim.x=Math.max(-1.3,Math.min(1.3,aim.x+(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]};
+const p=new THREE.Vector3(),n2=new THREE.Vector3();
+R.setAnimationLoop(()=>{globe.rotation.x+=(aim.x-globe.rotation.x)*.06;globe.rotation.y+=(aim.y-globe.rotation.y)*.06;globe.updateMatrixWorld();
+ const used=[];
+ for(const k of labels){n2.copy(k.n).applyQuaternion(globe.quaternion);p.copy(k.tip).applyMatrix4(globe.matrixWorld).project(cam);
+  if(n2.z<=.15){k.tag.style.display='none';continue}k.tag.style.display='';
+  const x=(p.x+1)/2*innerWidth,w=k.tag.offsetWidth+4;let y=(1-p.y)/2*innerHeight;
+  while(used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<20))y-=20;used.push([x,y,w]);
+  k.tag.style.left=x+'px';k.tag.style.top=y+'px'}
+ R.render(scene,cam)});
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?0:ms));
+const fly=async(from,to,ms,me,keep)=>{const a=from.length(),b=to.length(),lift=from.distanceTo(to)*.35,pts=[];
+ for(let i=0;i<=40;i++){const f=i/40;pts.push(from.clone().normalize().lerp(to.clone().normalize(),f).normalize().multiplyScalar(a+(b-a)*f+Math.sin(Math.PI*f)*lift))}
+ if(keep)trail.add(lineOf(pts,0x5cc8ff,.8));
+ for(const q of pts){if(me!==run)return;bot.position.copy(q);await wait(ms/40)}};
+const tint=(x,fill,rim)=>{x.face.material.color.set(fill);x.rim.material.color.set(rim)};
+async function go(){const me=++run;clearTimeout(resume);log.textContent='';trail.clear();
+ picks.forEach(k=>{k.pin.material.color.set(0x8a9bc0);k.tag.className='tag';k.docs.forEach(x=>tint(x,0x0c1830,0x2b3d66))});
+ let at=vec(picks[0].lat,picks[0].lon);bot.position.copy(at);
+ for(const k of picks){now.textContent=k.d.symbol;where.textContent=k.city;face(k.lat,k.lon);k.tag.className='tag on';
+  await fly(at,k.n,900,me,true);if(me!==run)return;say(k.d.symbol+' · '+k.city,'head');at=k.n;
+  for(const x of k.docs){await fly(at,x.g.position,350,me);if(me!==run)return;at=x.g.position.clone();tint(x,0x1d4a73,0x8fd8ff);say(x.doc.form+' filed '+x.doc.filed);
+   for(const l of x.doc.lines){await wait(90);if(me!==run)return;say('  '+l)}}
+  if(!k.docs.length)say('  no readable filings','bad');
+  k.d.checks.forEach(c=>say(c.text,c.ok?'good':'bad'));
+  const ok=k.d.checks.length&&k.d.checks.every(c=>c.ok),col=ok?0x4ade80:0xfbbf24;
+  k.pin.material.color.set(col);k.tag.className='tag '+(ok?'good':'bad');k.docs.forEach(x=>tint(x,ok?0x10331f:0x33280d,col));
+  await wait(900);if(me!==run)return;await fly(at,k.n,250,me);at=k.n}
+ const full=D.filter(d=>d.checks.length&&d.checks.every(c=>c.ok)).length+' of '+D.length+' picks match fully';
+ now.textContent=full;where.textContent='';say(full,'head');await wait(2500);if(me!==run)return;
+ for(const a of H.areas){const n=vec(a.lat,a.lon),top=n.clone().multiplyScalar(1.03+a.symbols.length*.022);
+  now.textContent=a.area;where.textContent=a.symbols.length+' held here';face(a.lat,a.lon);
+  await fly(at,top,700,me,true);if(me!==run)return;at=top;say(a.area+': '+a.symbols.join(' '),'head');await wait(900);if(me!==run)return;
+  while(trail.children.length>12){const old=trail.children[0];trail.remove(old);old.geometry.dispose();old.material.dispose()}}
+ await wait(1500);if(me===run){if(calm)return;go()}}
+face(picks[0].lat,picks[0].lon);globe.rotation.set(aim.x,aim.y,0);go();
+</script>

@@ -1,0 +1,106 @@
+{
+ "snapshot_id": "2026-W49",
+ "as_of": "2026-12-15",
+ "pool_size": 30,
+ "pool_missing": [],
+ "voo_pct": -5.51,
+ "pool_avg_pct": -4.68,
+ "screen_effect": 0.83,
+ "books": {
+  "desk": {
+   "symbols": [
+    "LLY"
+   ],
+   "pct": -3.24,
+   "portfolios": 30,
+   "beats_pct": 68.3,
+   "range": {
+    "p5": -12.44,
+    "p25": -7.32,
+    "p50": -4.36,
+    "p75": -2.89,
+    "p95": 4.41
+   },
+   "pick_effect": 1.44
+  },
+  "survey": {
+   "symbols": [
+    "AMGN",
+    "NVO",
+    "RY"
+   ],
+   "pct": -3.75,
+   "portfolios": 4060,
+   "beats_pct": 65.7,
+   "range": {
+    "p5": -10.3,
+    "p25": -6.72,
+    "p50": -4.87,
+    "p75": -2.94,
+    "p95": 1.63
+   },
+   "pick_effect": 0.93
+  },
+  "research_all": {
+   "symbols": [
+    "XOM",
+    "LLY",
+    "V",
+    "JNJ",
+    "MA"
+   ],
+   "pct": -5.16,
+   "portfolios": 142506,
+   "beats_pct": 43.8,
+   "range": {
+    "p5": -8.78,
+    "p25": -6.35,
+    "p50": -4.81,
+    "p75": -3.1,
+    "p95": -0.23
+   },
+   "pick_effect": -0.48
+  },
+  "momentum": {
+   "symbols": [
+    "PG",
+    "MA",
+    "AMGN",
+    "KO",
+    "V"
+   ],
+   "pct": -2.76,
+   "portfolios": 142506,
+   "beats_pct": 78.5,
+   "range": {
+    "p5": -8.78,
+    "p25": -6.35,
+    "p50": -4.81,
+    "p75": -3.1,
+    "p95": -0.23
+   },
+   "pick_effect": 1.93
+  },
+  "monkey": {
+   "symbols": [
+    "NEE",
+    "SKHY",
+    "KO",
+    "JNJ",
+    "TSM"
+   ],
+   "pct": -6.0,
+   "portfolios": 142506,
+   "beats_pct": 30.1,
+   "range": {
+    "p5": -8.78,
+    "p25": -6.35,
+    "p50": -4.81,
+    "p75": -3.1,
+    "p95": -0.23
+   },
+   "pick_effect": -1.31
+  }
+ },
+ "note": "One week, not proof of skill."
+}
