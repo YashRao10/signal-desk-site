@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "level": "red",
  "alerts": [
   {
@@ -7,7 +7,7 @@
    "rule": "STOP",
    "book": "desk",
    "symbol": "MU",
-   "text": "MU is -11.0% from entry, past the -8% stop. Review the thesis."
+   "text": "MU is -12.8% from entry, past the -8% stop. Review the thesis."
   },
   {
    "level": "amber",
@@ -21,14 +21,14 @@
    "rule": "WARN",
    "book": "research_all",
    "symbol": "JNJ",
-   "text": "JNJ is -5.7% from entry."
+   "text": "JNJ is -6.4% from entry."
   },
   {
    "level": "red",
    "rule": "STOP",
    "book": "research_all",
    "symbol": "MU",
-   "text": "MU is -11.0% from entry, past the -8% stop. Review the thesis."
+   "text": "MU is -12.8% from entry, past the -8% stop. Review the thesis."
   },
   {
    "level": "amber",
@@ -42,35 +42,35 @@
    "rule": "WARN",
    "book": "lifestyle",
    "symbol": "RPM",
-   "text": "RPM is -5.1% from entry."
+   "text": "RPM is -6.6% from entry."
   },
   {
    "level": "amber",
    "rule": "TRAIL",
    "book": "monkey",
    "symbol": "SKHY",
-   "text": "SKHY gave back 16.4 points from its best mark (+14.7%)."
+   "text": "SKHY gave back 17.5 points from its best mark (+14.7%)."
   },
   {
    "level": "amber",
    "rule": "WARN",
    "book": "monkey",
    "symbol": "JNJ",
-   "text": "JNJ is -5.7% from entry."
+   "text": "JNJ is -6.4% from entry."
   },
   {
    "level": "amber",
    "rule": "TRAIL",
    "book": "monkey",
    "symbol": "TSM",
-   "text": "TSM gave back 10.0 points from its best mark (+7.0%)."
+   "text": "TSM gave back 10.3 points from its best mark (+7.0%)."
   },
   {
    "level": "red",
    "rule": "STOP",
    "book": "monkey",
    "symbol": "SKHY",
-   "text": "SKHY is -10.7% from entry, past the -8% stop. Review the thesis."
+   "text": "SKHY is -11.7% from entry, past the -8% stop. Review the thesis."
   }
  ],
  "by_book": {
