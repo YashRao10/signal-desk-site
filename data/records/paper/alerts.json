@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "level": "red",
  "alerts": [
   {
@@ -7,7 +7,14 @@
    "rule": "STOP",
    "book": "desk",
    "symbol": "MU",
-   "text": "MU is -12.8% from entry, past the -8% stop. Review the thesis."
+   "text": "MU is -15.0% from entry, past the -8% stop. Review the thesis."
+  },
+  {
+   "level": "amber",
+   "rule": "TRAIL",
+   "book": "desk",
+   "symbol": "MU",
+   "text": "MU gave back 11.7 points from its best mark (-3.3%)."
   },
   {
    "level": "amber",
@@ -21,14 +28,28 @@
    "rule": "WARN",
    "book": "research_all",
    "symbol": "JNJ",
-   "text": "JNJ is -6.4% from entry."
+   "text": "JNJ is -6.7% from entry."
   },
   {
    "level": "red",
    "rule": "STOP",
    "book": "research_all",
    "symbol": "MU",
-   "text": "MU is -12.8% from entry, past the -8% stop. Review the thesis."
+   "text": "MU is -15.0% from entry, past the -8% stop. Review the thesis."
+  },
+  {
+   "level": "amber",
+   "rule": "TRAIL",
+   "book": "research_all",
+   "symbol": "MU",
+   "text": "MU gave back 11.7 points from its best mark (-3.3%)."
+  },
+  {
+   "level": "amber",
+   "rule": "WARN",
+   "book": "survey",
+   "symbol": "RY",
+   "text": "RY is -5.1% from entry."
   },
   {
    "level": "amber",
@@ -38,46 +59,53 @@
    "text": "Health Technology is 67% of the book (limit 40%)."
   },
   {
-   "level": "amber",
-   "rule": "WARN",
+   "level": "red",
+   "rule": "STOP",
    "book": "lifestyle",
    "symbol": "RPM",
-   "text": "RPM is -6.6% from entry."
+   "text": "RPM is -8.1% from entry, past the -8% stop. Review the thesis."
+  },
+  {
+   "level": "amber",
+   "rule": "TRAIL",
+   "book": "lifestyle",
+   "symbol": "RPM",
+   "text": "RPM gave back 10.1 points from its best mark (+2.0%)."
   },
   {
    "level": "amber",
    "rule": "TRAIL",
    "book": "monkey",
    "symbol": "SKHY",
-   "text": "SKHY gave back 17.5 points from its best mark (+14.7%)."
+   "text": "SKHY gave back 18.2 points from its best mark (+14.7%)."
   },
   {
    "level": "amber",
    "rule": "WARN",
    "book": "monkey",
    "symbol": "JNJ",
-   "text": "JNJ is -6.4% from entry."
+   "text": "JNJ is -6.7% from entry."
   },
   {
    "level": "amber",
    "rule": "TRAIL",
    "book": "monkey",
    "symbol": "TSM",
-   "text": "TSM gave back 10.3 points from its best mark (+7.0%)."
+   "text": "TSM gave back 11.0 points from its best mark (+7.0%)."
   },
   {
    "level": "red",
    "rule": "STOP",
    "book": "monkey",
    "symbol": "SKHY",
-   "text": "SKHY is -11.7% from entry, past the -8% stop. Review the thesis."
+   "text": "SKHY is -12.3% from entry, past the -8% stop. Review the thesis."
   }
  ],
  "by_book": {
   "desk": "red",
   "research_all": "red",
   "survey": "amber",
-  "lifestyle": "amber",
+  "lifestyle": "red",
   "momentum": "green",
   "monkey": "red"
  }

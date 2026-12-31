@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "tally": {
   "STOCK": 1,
   "SECTOR": 3,
@@ -15,8 +15,8 @@
   {
    "symbol": "MU",
    "snapshot_id": "2026-W52",
-   "pct": -12.79,
-   "vs_voo": -12.54,
+   "pct": -14.97,
+   "vs_voo": -13.85,
    "causes": [
     "STOCK"
    ],
@@ -25,8 +25,8 @@
   {
    "symbol": "JNJ",
    "snapshot_id": "2026-W49",
-   "pct": -6.38,
-   "vs_voo": -6.54,
+   "pct": -6.68,
+   "vs_voo": -5.95,
    "causes": [
     "SECTOR"
    ],
@@ -35,8 +35,8 @@
   {
    "symbol": "RY",
    "snapshot_id": "2026-W49",
-   "pct": -3.84,
-   "vs_voo": -4.0,
+   "pct": -5.13,
+   "vs_voo": -4.41,
    "causes": [
     "EARNINGS",
     "TREND"
@@ -46,8 +46,8 @@
   {
    "symbol": "LLY",
    "snapshot_id": "2026-W49",
-   "pct": -3.79,
-   "vs_voo": -3.94,
+   "pct": -4.76,
+   "vs_voo": -4.03,
    "causes": [
     "SECTOR"
    ],
@@ -56,8 +56,8 @@
   {
    "symbol": "NVO",
    "snapshot_id": "2026-W49",
-   "pct": -3.04,
-   "vs_voo": -3.2,
+   "pct": -3.29,
+   "vs_voo": -2.56,
    "causes": [
     "SECTOR"
    ],
