@@ -353,6 +353,175 @@
    "weight": 1.0,
    "opened_at": "2026-12-21T23:52:20+00:00",
    "index": 100.4046
+  },
+  {
+   "book": "desk",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "AMGN",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "desk",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "SNDK",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "desk",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "CL",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "desk",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "ADBE",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "desk",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "BMY",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "research_all",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "AMGN",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "research_all",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "SNDK",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "research_all",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "CL",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "research_all",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "ADBE",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "research_all",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "BMY",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "momentum",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "V",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "momentum",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "MA",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "momentum",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "AMGN",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "momentum",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "AMZN",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "momentum",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "COP",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "monkey",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "EBAY",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "monkey",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "MA",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "monkey",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "TMUS",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "monkey",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "COP",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "monkey",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "TD",
+   "weight": 0.2,
+   "opened_at": "2027-01-02T08:24:16+00:00"
+  },
+  {
+   "book": "voo",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "symbol": "VOO",
+   "weight": 1.0,
+   "opened_at": "2027-01-02T08:24:16+00:00",
+   "index": 99.2863
   }
  ],
  "bench_refs": {

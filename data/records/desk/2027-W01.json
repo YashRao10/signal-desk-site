@@ -1,0 +1,173 @@
+{
+ "snapshot_id": "2027-W01",
+ "week": "2027-01-04",
+ "made_at": "2027-01-02T04:37:26Z",
+ "stability": {
+  "research": {
+   "reproducible": true,
+   "runs": 500,
+   "spread": 0.5,
+   "top_n": 5,
+   "picks": [
+    {
+     "symbol": "AMGN",
+     "share": 1.0,
+     "label": "robust"
+    },
+    {
+     "symbol": "SNDK",
+     "share": 0.792,
+     "label": "mostly"
+    },
+    {
+     "symbol": "CL",
+     "share": 0.852,
+     "label": "robust"
+    },
+    {
+     "symbol": "ADBE",
+     "share": 0.658,
+     "label": "mostly"
+    },
+    {
+     "symbol": "BMY",
+     "share": 0.614,
+     "label": "mostly"
+    }
+   ],
+   "challengers": [
+    {
+     "symbol": "MA",
+     "share": 0.34
+    },
+    {
+     "symbol": "SHW",
+     "share": 0.336
+    },
+    {
+     "symbol": "AMAT",
+     "share": 0.148
+    }
+   ]
+  }
+ },
+ "sizing": [],
+ "momentum": [
+  {
+   "pick_id": "2027-W01-momentum-V",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "made_at": "2027-01-02T04:37:26Z",
+   "lane": "momentum",
+   "symbol": "V",
+   "slot": 1,
+   "composite_score": 3.968,
+   "sector": "Finance",
+   "scores": {
+    "trend": 3.968
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2027-W01-momentum-MA",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "made_at": "2027-01-02T04:37:26Z",
+   "lane": "momentum",
+   "symbol": "MA",
+   "slot": 2,
+   "composite_score": 3.967,
+   "sector": "Finance",
+   "scores": {
+    "trend": 3.967
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2027-W01-momentum-AMGN",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "made_at": "2027-01-02T04:37:26Z",
+   "lane": "momentum",
+   "symbol": "AMGN",
+   "slot": 3,
+   "composite_score": 3.963,
+   "sector": "Health Technology",
+   "scores": {
+    "trend": 3.963
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2027-W01-momentum-AMZN",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "made_at": "2027-01-02T04:37:26Z",
+   "lane": "momentum",
+   "symbol": "AMZN",
+   "slot": 4,
+   "composite_score": 3.94,
+   "sector": "Retail Trade",
+   "scores": {
+    "trend": 3.94
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  },
+  {
+   "pick_id": "2027-W01-momentum-COP",
+   "snapshot_id": "2027-W01",
+   "week": "2027-01-04",
+   "made_at": "2027-01-02T04:37:26Z",
+   "lane": "momentum",
+   "symbol": "COP",
+   "slot": 5,
+   "composite_score": 3.904,
+   "sector": "Energy Minerals",
+   "scores": {
+    "trend": 3.904
+   },
+   "writer": {
+    "reason": null,
+    "risk": null
+   },
+   "review": {
+    "verdict": null,
+    "skeptic_note": null,
+    "fact_check_note": null
+   }
+  }
+ ],
+ "watchlist": []
+}

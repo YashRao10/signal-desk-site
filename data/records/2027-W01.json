@@ -1,0 +1,232 @@
+[
+ {
+  "pick_id": "2027-W01-research-AMGN",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "research",
+  "symbol": "AMGN",
+  "slot": 1,
+  "composite_score": 0.8224,
+  "sector": "Health Technology",
+  "scores": {
+   "fundamentals": 0.8743,
+   "technicals": 0.8425,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "Figures are shown in the private view.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "7 of 7 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2027-W01-research-SNDK",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "research",
+  "symbol": "SNDK",
+  "slot": 2,
+  "composite_score": 0.7928,
+  "sector": "Electronic Technology",
+  "scores": {
+   "fundamentals": 1.0,
+   "technicals": 0.597,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "The stock came up in a quality on sale scan.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "5 of 5 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2027-W01-research-CL",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "research",
+  "symbol": "CL",
+  "slot": 3,
+  "composite_score": 0.7871,
+  "sector": "Consumer Non-Durables",
+  "scores": {
+   "fundamentals": 0.8157,
+   "technicals": 0.8,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "CL appeared on a quality on sale screen.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "9 of 9 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2027-W01-research-ADBE",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "research",
+  "symbol": "ADBE",
+  "slot": 4,
+  "composite_score": 0.7853,
+  "sector": "Technology Services",
+  "scores": {
+   "fundamentals": 1.0,
+   "technicals": 0.573,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "Adobe screened in on quality while the shares trade at a discount.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "10 of 10 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2027-W01-research-BMY",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "research",
+  "symbol": "BMY",
+  "slot": 5,
+  "composite_score": 0.7839,
+  "sector": "Health Technology",
+  "scores": {
+   "fundamentals": 1.0,
+   "technicals": 0.5685,
+   "macro_fit": null
+  },
+  "writer": {
+   "reason": "Figures are shown in the private view.",
+   "risk": "Figures are shown in the private view."
+  },
+  "review": {
+   "verdict": "passed",
+   "skeptic_note": "Figures are shown in the private view.",
+   "fact_check_note": "5 of 5 numbers traced to the snapshot"
+  }
+ },
+ {
+  "pick_id": "2027-W01-monkey-EBAY",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "monkey",
+  "symbol": "EBAY",
+  "slot": 1,
+  "composite_score": null,
+  "sector": "Retail Trade",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2027-W01-monkey-MA",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "monkey",
+  "symbol": "MA",
+  "slot": 2,
+  "composite_score": null,
+  "sector": "Finance",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2027-W01-monkey-TMUS",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "monkey",
+  "symbol": "TMUS",
+  "slot": 3,
+  "composite_score": null,
+  "sector": "Communications",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2027-W01-monkey-COP",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "monkey",
+  "symbol": "COP",
+  "slot": 4,
+  "composite_score": null,
+  "sector": "Energy Minerals",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ },
+ {
+  "pick_id": "2027-W01-monkey-TD",
+  "snapshot_id": "2027-W01",
+  "week": "2027-01-04",
+  "made_at": "2027-01-02T04:37:26Z",
+  "lane": "monkey",
+  "symbol": "TD",
+  "slot": 5,
+  "composite_score": null,
+  "sector": "Finance",
+  "scores": {},
+  "writer": {
+   "reason": null,
+   "risk": null
+  },
+  "review": {
+   "verdict": null,
+   "skeptic_note": null,
+   "fact_check_note": null
+  }
+ }
+]

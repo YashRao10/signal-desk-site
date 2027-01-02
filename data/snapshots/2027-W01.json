@@ -1,0 +1,219 @@
+{
+ "snapshot_id": "2027-W01",
+ "taken_at": "2027-01-02T00:00:00Z",
+ "source": {
+  "scans_version": ""
+ },
+ "candidates": [
+  {
+   "symbol": "AMZN",
+   "sector": "Retail Trade",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AVGO",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "META",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "V",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "XOM",
+   "sector": "Energy Minerals",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "MA",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "IBM",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "NFLX",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AMGN",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "PEP",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "TMUS",
+   "sector": "Communications",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "COP",
+   "sector": "Energy Minerals",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "APP",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "SONY",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ACN",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "MS",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "AMAT",
+   "sector": "Producer Manufacturing",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "LRCX",
+   "sector": "Producer Manufacturing",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "TD",
+   "sector": "Finance",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "CRM",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "BMY",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "SYK",
+   "sector": "Health Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "SNDK",
+   "sector": "Electronic Technology",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "TT",
+   "sector": "Producer Manufacturing",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "SHW",
+   "sector": "Process Industries",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ADBE",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "CL",
+   "sector": "Consumer Non-Durables",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "CDNS",
+   "sector": "Technology Services",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "ROST",
+   "sector": "Retail Trade",
+   "calendar": {
+    "earnings_date": null
+   }
+  },
+  {
+   "symbol": "EBAY",
+   "sector": "Retail Trade",
+   "calendar": {
+    "earnings_date": null
+   }
+  }
+ ]
+}
